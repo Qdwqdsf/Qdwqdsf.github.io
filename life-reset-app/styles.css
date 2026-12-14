@@ -1148,7 +1148,8 @@ img, svg {
   font-weight: 900;
   font-style: italic;
   font-variant-numeric: tabular-nums;
-  line-height: 0.86;
+  line-height: 0.98;
+  padding-top: 6px;
   letter-spacing: -0.045em;
   color: var(--ink);
 }
@@ -1509,8 +1510,9 @@ img, svg {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-2);
-  margin-top: 3px;
+  color: #fff;
+  margin-top: 4px;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9);
 }
 
 .quest-meta-stat {
