@@ -3367,3 +3367,44 @@ img, svg {
   border: 1px solid rgba(232, 184, 75, 0.45);
   flex-shrink: 0;
 }
+
+/* v7: avatar variety, exercise demo animation, journal multi-photo */
+.avatar-pick-grid-6 { grid-template-columns: repeat(3, 1fr); }
+.avatar-thumb { display:flex; flex-direction:column; align-items:center; gap:4px; background:var(--card-2,#1A1A1E); border:1px solid var(--border,#2A2A2F); border-radius:12px; padding:6px 4px; color:var(--ink-2); font-size:10px; min-height:44px; cursor:pointer; }
+.avatar-thumb img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+.avatar-thumb.active { border-color:var(--brand,#FF6A00); color:var(--ink); box-shadow:0 0 0 1px var(--brand,#FF6A00); }
+.avatar-thumb.sm { padding:3px; border-radius:50%; }
+.avatar-thumb.sm img { width:34px; height:34px; }
+.ex-demo { background:linear-gradient(180deg,#141417,#0B0B0D); border:1px solid var(--border,#2A2A2F); border-radius:14px; padding:8px 10px 6px; overflow:hidden; }
+.ex-demo-svg { width:100%; height:110px; display:block; }
+.ex-ground { stroke:#2A2A2F; stroke-width:2; }
+.ex-head { fill:#F3EDE2; }
+.ex-limb { stroke:#FF6A00; stroke-width:5; stroke-linecap:round; }
+.ex-torso { stroke:#F3EDE2; }
+.ex-pulse { fill:none; stroke:rgba(255,106,0,.35); stroke-width:2; transform-origin:100px 55px; animation:exPulse 2s ease-in-out infinite; }
+.ex-figure { transform-origin:100px 96px; animation:exBob 2s ease-in-out infinite; }
+.ex-arm-l,.ex-arm-r { transform-origin:100px 42px; animation:exArm 2s ease-in-out infinite; }
+.ex-arm-r { animation-delay:-1s; }
+.ex-leg-l,.ex-leg-r { transform-origin:100px 62px; animation:exLeg 2s ease-in-out infinite; }
+.ex-leg-r { animation-delay:-1s; }
+.ex-demo-legs .ex-figure,.ex-demo-core .ex-figure { animation:exSquat 2.4s ease-in-out infinite; }
+.ex-demo-chest .ex-arm-l,.ex-demo-chest .ex-arm-r,.ex-demo-shoulders .ex-arm-l,.ex-demo-shoulders .ex-arm-r { animation:exPress 1.8s ease-in-out infinite; }
+.ex-demo-back .ex-arm-l,.ex-demo-back .ex-arm-r,.ex-demo-arms .ex-arm-l,.ex-demo-arms .ex-arm-r { animation:exPull 1.8s ease-in-out infinite; }
+.ex-demo-cardio .ex-figure { animation:exBob .7s ease-in-out infinite; }
+.ex-demo-cardio .ex-arm-l,.ex-demo-cardio .ex-arm-r,.ex-demo-cardio .ex-leg-l,.ex-demo-cardio .ex-leg-r { animation-duration:.7s; }
+.ex-demo-mobility .ex-figure { animation:exSway 3.2s ease-in-out infinite; }
+.ex-demo-label { text-align:center; font-size:10px; letter-spacing:.14em; color:var(--ink-2); padding:2px 0 4px; }
+@keyframes exBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes exSquat { 0%,100%{transform:translateY(0) scaleY(1)} 50%{transform:translateY(9px) scaleY(.9)} }
+@keyframes exSway { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+@keyframes exArm { 0%,100%{transform:rotate(14deg)} 50%{transform:rotate(-20deg)} }
+@keyframes exPress { 0%,100%{transform:rotate(-32deg)} 50%{transform:rotate(26deg)} }
+@keyframes exPull { 0%,100%{transform:rotate(30deg)} 50%{transform:rotate(-14deg)} }
+@keyframes exLeg { 0%,100%{transform:rotate(10deg)} 50%{transform:rotate(-12deg)} }
+@keyframes exPulse { 0%,100%{transform:scale(.82);opacity:.5} 50%{transform:scale(1.12);opacity:.12} }
+@media (prefers-reduced-motion: reduce) { .ex-figure,.ex-arm-l,.ex-arm-r,.ex-leg-l,.ex-leg-r,.ex-pulse{animation:none} }
+.journal-photo-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+.journal-photo-grid.cover { border-radius:14px 14px 0 0; overflow:hidden; }
+.journal-photo-cell { position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:10px; background:#141417; }
+.journal-photo-cell img { width:100%; height:100%; object-fit:cover; display:block; }
+.journal-photo-remove { position:absolute; top:5px; right:5px; width:24px; height:24px; border-radius:50%; border:none; background:rgba(7,7,8,.72); color:#F3EDE2; display:flex; align-items:center; justify-content:center; cursor:pointer; }
