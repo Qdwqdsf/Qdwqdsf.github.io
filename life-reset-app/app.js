@@ -452,7 +452,7 @@
     { id: 'sr_wp_cyber', minXp: 500, type: 'wallpaper', itemKey: 'night-city', titleZh: '壁紙：霓虹夜城', titleEn: 'Wallpaper: Night City', descZh: '套用到主頁頂卡與每日卡牌', descEn: 'Applies to Home hero & Tarot', rewardXp: 50, art: './assets-v2/hero-night-city.jpg' },
     { id: 'sr_pack_silver', minXp: 750, type: 'cardpack', itemKey: 'pack-2', packCount: 2, titleZh: '白銀卡牌包 (+2張)', titleEn: 'Silver Card Pack (+2)', descZh: '隨機解鎖 2 張勵志卡牌', descEn: 'Unlocks 2 collectible cards', rewardXp: 60, art: './assets-v2/achievement-wisdom-book.jpg' },
     { id: 'sr_frame_gold', minXp: 1000, type: 'frame', itemKey: 'gold-crown', titleZh: '黃金榮耀頭像框', titleEn: 'Gold Crown Frame', descZh: '雙層金色冠軍光環邊框', descEn: 'Double gold champion rim', rewardXp: 80, art: './assets-v2/achievement-season-trophy.jpg' },
-    { id: 'sr_pack_gold', minXp: 1200, type: 'cardpack', itemKey: 'pack-gold-2', packCount: 2, titleZh: '黃金秘藏卡包 (+2張)', titleEn: 'Gold Vault Pack (+2)', descZh: '解鎖 2 張高稀有度卡牌', descEn: 'Unlocks 2 high-tier cards', rewardXp: 75, art: './assets-v2/season-badge.jpg' },
+    { id: 'sr_pack_gold', minXp: 1200, type: 'cardpack', itemKey: 'pack-gold-2', packCount: 2, titleZh: '黃金秘藏卡包 (+2張)', titleEn: 'Gold Vault Pack (+2)', descZh: '解鎖 2 張高稀有度卡牌', descEn: 'Unlocks 2 high-tier cards', rewardXp: 75, art: './assets-v2/season-gold.jpg' },
     { id: 'sr_wp_rogue', minXp: 1400, type: 'wallpaper', itemKey: 'rogue-ember', titleZh: '壁紙：烈焰行者', titleEn: 'Wallpaper: Rogue Ember', descZh: '套用到主頁頂卡與每日卡牌', descEn: 'Applies to Home hero & Tarot', rewardXp: 100, art: './assets-v2/insight-rogue-hero.jpg' },
     { id: 'sr_title_iron', minXp: 1900, type: 'title', itemKey: 'iron-master', titleZh: '稱號：鐵血自律大師', titleEn: 'Title: Iron Master', descZh: '白金級專屬進階稱號', descEn: 'Platinum-tier elite title', rewardXp: 120, art: './assets-v2/achievement-boss-sword.jpg' },
     { id: 'sr_frame_platinum', minXp: 2400, type: 'frame', itemKey: 'platinum-pulse', titleZh: '白金星脈頭像框', titleEn: 'Platinum Pulse Frame', descZh: '冰藍星光脈衝高階邊框', descEn: 'Crisp Platinum aura rim', rewardXp: 135, art: './assets-v2/rating-side-character.jpg' },
@@ -4287,13 +4287,14 @@
     if (/meditat|breath|cold|冥想|呼吸|冷水/.test(text)) return './assets-v2/quest-meditation.jpg';
     if (/wake|water|morning|hydrate|detox|scroll|bedtime|diet|sugar|meal|起床|水|手機|糖|餐|睡/.test(text)) return './assets-v2/quest-wake-water.jpg';
     if (/focus|study|vocab|notes|project|pomo|inbox|專注|讀書|學習|詞彙|筆記/.test(text)) return './assets-v2/quest-focus-study.jpg';
-    if (/journal|diary|social|gratitude|voice|comfort|日記|覆盤|社交|感恩/.test(text)) return './assets-v2/hero-night-city.jpg';
+    if (/confidence|social|gratitude|voice|comfort|posture|eye_contact|help_someone|mirror|社交|自信|問候|朗讀|眼神|舒適圈|演講|感恩/.test(text)) return './assets-v2/quest-confidence.jpg';
+    if (/journal|diary|日記|覆盤/.test(text)) return './assets-v2/hero-night-city.jpg';
     const byStat = {
       strength: './assets-v2/quest-pushup.jpg',
       wisdom: './assets-v2/quest-reading.jpg',
       discipline: './assets-v2/quest-wake-water.jpg',
       focus: './assets-v2/quest-focus-study.jpg',
-      confidence: './assets-v2/hero-night-city.jpg'
+      confidence: './assets-v2/quest-confidence.jpg'
     };
     return byStat[q.stat] || './assets-v2/hero-night-city.jpg';
   }
@@ -4346,9 +4347,9 @@
       ach_checkin5: './assets-v2/rating-side-character.jpg',
       ach_stat60: './assets-v2/insight-rogue-hero.jpg',
       ach_stat80: './assets-v2/character-female.jpg',
-      ach_league_gold: './assets-v2/season-badge.jpg',
+      ach_league_gold: './assets-v2/season-gold.jpg',
       ach_duel_win: './assets-v2/achievement-season-trophy.jpg',
-      ach_sync_social: './assets-v2/profile-avatar-male.jpg',
+      ach_sync_social: './assets-v2/quest-confidence.jpg',
       ach_hardmode3: './assets-v2/boss.jpg'
     };
     return map[id] || './assets-v2/achievement-sunrise.jpg';
@@ -4695,7 +4696,7 @@
                   ${zh ? '用 66 日<span class="kw">重塑</span>你嘅行動系統' : 'Rebuild Your <span class="kw">66-Day</span> System'}
                 </h1>
                 <p class="sub-text" style="margin:0;">
-                  ${zh ? '把每日紀律轉化為 XP、五維能力、等級同 Boss 試煉。完全離線本地儲存。' : 'Turn daily discipline into XP, 5 core stats, levels, and boss trials. 100% local & offline.'}
+                  ${zh ? '將每日自律化成 XP、五維能力、等級同 Boss 試煉。全離線本地儲存，資料只留喺你部機。' : 'Turn daily habits into XP, 5 core stats, levels, and boss trials. 100% local & offline.'}
                 </p>
               </div>
               <div class="chip-row">
@@ -4774,8 +4775,8 @@
         { id: '35+', zh: '35 歲以上', en: '35+', subZh: '平衡效能與健康', subEn: 'Peak longevity' }
       ];
       const roleOpts = [
-        { id: 'student', zh: '學生 Student', en: 'Student', subZh: '兼顧課業、專注與作息', subEn: 'Study, focus & energy' },
-        { id: 'worker', zh: '上班族 Working Pro', en: 'Working Pro', subZh: '在忙碌工時後維持訓練', subEn: 'Consistency around work' },
+        { id: 'student', zh: '學生', en: 'Student', subZh: '兼顧課業、專注與作息', subEn: 'Study, focus & energy' },
+        { id: 'worker', zh: '上班族', en: 'Working Pro', subZh: '在忙碌工時後維持訓練', subEn: 'Consistency around work' },
         { id: 'creator', zh: '創作者 / 自由工作者', en: 'Creator / Freelancer', subZh: '自訂節奏、高強度產出', subEn: 'Self-structured deep work' }
       ];
       body = `
@@ -4951,8 +4952,8 @@
           </svg>
           <p class="sub-text" style="margin:0;font-size:13px;">
             ${zh
-              ? `行為心理學研究顯示，新習慣平均需約 66 日先會由「意志力硬撐」變為自動反應。以你目前嘅${actLabel}，只要頭 21 日每日完成最少 2 項任務，就可以安全跨過撞牆期。${dietNote}`
-              : `Habit research shows new behaviors average ~66 days to become automatic. From your ${actLabel}, clearing at least 2 quests/day carries you past the Day 21 friction dip. ${dietNote}`}
+              ? `研究指出，新習慣平均要約 66 日先會由「靠意志死撐」變成自然反應。以你而家嘅${actLabel}，頭 21 日穩住每日最少 2 項任務，就最易跨過樽頸期。${dietNote}`
+              : `Research shows new habits take around 66 days on average to shift from willpower to autopilot. From your ${actLabel}, hitting at least 2 quests/day for the first 21 days carries you past the steepest friction. ${dietNote}`}
           </p>
         </div>
 
@@ -5017,8 +5018,8 @@
       ];
       body = `
         <div>
-          <div class="eyebrow eyebrow-brand">${zh ? '屏幕干擾與阻力診斷' : 'SCREEN & FRICTION'}</div>
-          <h2 class="ob-question">${zh ? '每日睇幾多屏幕？最大阻礙係咩？' : 'Screen time & biggest daily blocker'}</h2>
+          <div class="eyebrow eyebrow-brand">${zh ? '螢幕干擾與阻力診斷' : 'SCREEN & FRICTION'}</div>
+          <h2 class="ob-question">${zh ? '每日花幾多時間喺螢幕？最大阻力係咩？' : 'How much leisure screen time? What holds you back most?'}</h2>
         </div>
         <div class="ob-slider-card">
           <div class="row-between">
@@ -5098,7 +5099,7 @@
       body = `
         <div>
           <div class="eyebrow eyebrow-brand">${zh ? '強度、規則與提醒排程' : 'INTENSITY, RULES & REMINDERS'}</div>
-          <h2 class="ob-question">${zh ? '最後設定每日任務量與提醒時間' : 'Set daily load, Hard Mode & reminder'}</h2>
+          <h2 class="ob-question">${zh ? '設定每日任務量、硬核模式與提醒' : 'Choose daily pace, Hard Mode & reminders'}</h2>
         </div>
         <div class="field">
           <span class="field-label">${zh ? '每日任務強度' : 'Program Intensity'}</span>
@@ -5111,7 +5112,7 @@
         <button type="button" class="choice-card ${d.hardMode ? 'selected' : ''}" data-action="ob-hardmode" style="border-color:${d.hardMode ? 'var(--cream)' : 'rgba(239,68,68,0.45)'};">
           <div>
             <div style="font-weight:800;">${zh ? '開啟硬核模式 Hard Mode' : 'Enable Hard Mode'}</div>
-            <div class="muted-text">${zh ? '鎖定任務修改、跳過扣雙倍 XP、只得 1 日豁免，斷日會重設 DAY 1（保留總 XP）。' : 'Locks quest edits, 1 skip day only, missed day resets Day to 1 (keeps XP).'}</div>
+            <div class="muted-text">${zh ? '鎖定任務修改、跳過扣雙倍 XP、只得 1 日豁免，斷日會重設 DAY 1（保留總 XP）。' : 'Locks quest edits, 2x skip XP penalty, 1 skip day only; missed day resets Day to 1 (keeps XP).'}</div>
           </div>
           <span class="badge-pill ${d.hardMode ? 'badge-danger' : ''}">${d.hardMode ? 'ON' : 'OFF'}</span>
         </button>
@@ -5278,8 +5279,8 @@
             const tgt = Number(q.target) || 1;
             const unitTxt = tgt > 1 ? ` · ${tgt}${zh ? (q.unitZh || '次') : (q.unitEn || '')}` : '';
             return `
-              <div class="quest-img-card" style="height:82px;">
-                <img class="quest-img-bg" src="${getQuestImage(q)}" alt="">
+              <div class="quest-img-card" style="min-height:88px;">
+                <img class="quest-img-bg" src="${getQuestImage(q)}" alt="" onerror="this.src='./assets-v2/hero-night-city.jpg';this.onerror=null;">
                 <div class="quest-grad"></div>
                 <div class="quest-card-inner">
                   <div class="quest-top-row">
@@ -5320,9 +5321,9 @@
     const plan = ui.paywallPlan === 'monthly' ? 'monthly' : 'annual';
     const features = [
       { zh: '每日任務系統、XP 升級與五維能力雷達圖', en: 'Daily quests, XP progression & 5-stat radar' },
-      { zh: '7 大專注與健康工具（AI 卡路里、Focus Lock、番茄鐘、書摘、冥想）', en: '7 focus & health tools (AI Calorie, Focus Lock, Pomodoro, Books, Meditation)' },
+      { zh: '9 大專注與健康工具（卡路里、番茄鐘、書摘、冥想、Focus Lock、飲水、睡眠等）', en: '9 focus & health tools (Calories, Pomodoro, Books, Meditation, Focus Lock, Water, Sleep & more)' },
       { zh: 'Hard Mode 鐵血模式與 8 位多階段 Boss 試煉', en: 'Hard Mode discipline rules & 8 multi-phase Boss trials' },
-      { zh: '42 張勵志收藏卡牌、10 件裝備與 50 項實時成就', en: '42 collectible cards, 10 gear items & 50 achievements' },
+      { zh: `${CARDS.length} 張勵志收藏卡牌、${GEAR_ITEMS.length} 件裝備與 ${ACHIEVEMENTS.length} 項實時成就`, en: `${CARDS.length} collectible cards, ${GEAR_ITEMS.length} gear items & ${ACHIEVEMENTS.length} live achievements` },
       { zh: '本地賽季 14 項獎勵、好友對決與跨裝置同步碼', en: 'Season League (14 rewards), friend duels & sync codes' },
       { zh: 'Apple Health 匯入基線與 70% 達標追蹤卡', en: 'Apple Health baseline import & 70% challenge tracker' }
     ];
@@ -5609,25 +5610,29 @@
             return `
               <div class="quest-card-wrap ${done ? 'is-done' : ''} ${skipped ? 'is-skipped' : ''}">
                 <div class="quest-img-card ${target > 1 ? 'has-counter' : ''} ${justChecked ? 'just-done-flash' : ''}">
-                  <img class="quest-img-bg" src="${getQuestImage(q)}" alt="">
+                  <img class="quest-img-bg" src="${getQuestImage(q)}" alt="" onerror="this.src='./assets-v2/hero-night-city.jpg';this.onerror=null;">
                   <div class="quest-grad"></div>
                   <div class="quest-card-inner">
                     <div class="quest-top-row">
                       <div class="row-start" style="gap:5px;min-width:0;flex-wrap:wrap;flex:1;">
-                        <span class="img-chip" style="color:${STAT_META[q.stat].color};">${statIcon(q.stat, 12)} ${STAT_META[q.stat].short}</span>
-                        <span class="img-chip" style="color:var(--brand-2);">+${earnedVal} XP</span>
-                        <span class="img-chip diff-chip-${diff}">${diffLabel}</span>
                         ${skipped
-                          ? `<span class="img-chip" style="color:#FCA5A5;border-color:rgba(239,68,68,0.5);">SKIPPED</span>`
-                          : (streak > 0 ? `<span class="img-chip">${icon('flame', 12)} ${streak}D</span>` : '')}
-                        ${!done && !skipped && prev.bonusPct > 0 ? `<span class="img-chip" style="color:var(--gold);border-color:rgba(232,184,75,0.45);">+${prev.bonusPct}% GEAR</span>` : ''}
+                          ? `<span class="img-chip quest-mini-chip" style="color:#FCA5A5;border-color:rgba(239,68,68,0.5);">SKIPPED</span>`
+                          : (streak > 0 ? `<span class="img-chip quest-streak-pill">${icon('flame', 12)} ${streak}D</span>` : '')}
+                        ${!done && !skipped && prev.bonusPct > 0 ? `<span class="img-chip quest-mini-chip" style="color:var(--gold);border-color:rgba(232,184,75,0.45);">+${prev.bonusPct}% GEAR</span>` : ''}
                       </div>
                       <button class="quest-more-btn" style="flex-shrink:0;" data-action="quest-menu" data-id="${q.id}" aria-label="Quest actions">${icon('more', 16)}</button>
                     </div>
                     <div class="quest-bottom-row">
                       <div style="min-width:0;flex:1;">
                         <div class="quest-img-title">${escapeHtml(zh ? q.titleZh : q.titleEn)}</div>
-                        <div class="quest-img-meta">${STAT_META[q.stat].en} · ${actual}/${target} ${escapeHtml(unitTxt)} · +${earnedVal} XP</div>
+                        <div class="quest-img-meta">
+                          <span class="quest-meta-stat" style="color:${STAT_META[q.stat].color};">${statIcon(q.stat, 12)} ${STAT_META[q.stat].short}</span>
+                          <span class="quest-meta-sep">·</span>
+                          <span class="quest-meta-xp">+${earnedVal} XP</span>
+                          <span class="quest-meta-sep">·</span>
+                          <span class="quest-meta-diff diff-chip-${diff}" style="border:none;background:none;padding:0;">${diffLabel}</span>
+                          ${target > 1 ? `<span class="quest-meta-sep">·</span><span>${actual}/${target} ${escapeHtml(unitTxt)}</span>` : ''}
+                        </div>
                         ${target > 1 ? `
                           <div class="quest-counter-bar ${nudged ? 'nudge-pulse' : ''}">
                             <button type="button" class="quest-step-btn" data-action="step-quest" data-id="${q.id}" data-dir="-1" ${isFuture || skipped || actual <= 0 ? 'disabled' : ''} aria-label="Decrease ${escapeHtml(zh ? q.titleZh : q.titleEn)}">-</button>
@@ -5738,7 +5743,8 @@
     const overallNow = getOverallRating();
     const overallDay1 = Math.round(STAT_KEYS.reduce((a, k) => a + (state.baselineStats[k] || 28), 0) / 5);
     const overallDay66 = Math.round(STAT_KEYS.reduce((a, k) => a + (state.projectedStats[k] || 75), 0) / 5);
-    const filledSegs = clamp(Math.round(lv.progressPct / 10), 1, 10);
+    const totalSegs = 12;
+    const filledSegs = clamp(Math.round((lv.progressPct / 100) * totalSegs), 1, totalSegs);
 
     const getVal = (k) => {
       if (mode === 'day1') return state.baselineStats[k] || 28;
@@ -5779,7 +5785,7 @@
           </div>
         </div>
         <div class="seg-progress">
-          ${Array.from({ length: 10 }, (_, i) => `<span class="seg-bar-item ${i < filledSegs ? 'filled' : ''}"></span>`).join('')}
+          ${Array.from({ length: totalSegs }, (_, i) => `<span class="seg-bar-item ${i < filledSegs ? 'filled' : ''}"></span>`).join('')}
         </div>
       </section>
 
@@ -5790,12 +5796,12 @@
           const delta = val - base;
           return `
             <div class="rating-stat-row">
-              <div class="row-start">
-                ${statIcon(k, 18)}
-                <span class="eyebrow" style="color:var(--ink);font-size:12px;">${STAT_META[k].en}</span>
-              </div>
               <div class="row-start" style="gap:10px;">
-                ${delta > 0 ? `<span class="delta-up">▲ +${delta}</span>` : `<span class="muted-text">—</span>`}
+                ${statIcon(k, 18)}
+                <span class="rating-stat-name">${STAT_META[k].en}</span>
+              </div>
+              <div class="rating-stat-right">
+                <span class="rating-delta-slot">${delta > 0 ? `<span class="delta-up">▲ +${delta}</span>` : `<span class="muted-text">—</span>`}</span>
                 <span class="rating-stat-num">${val}</span>
               </div>
             </div>
@@ -6182,7 +6188,7 @@
         <button type="button" class="ach-cell ${ok ? `unlocked rar-${rar}` : 'locked'}" data-action="ach-detail" data-id="${ach.id}" aria-label="${escapeHtml(zh ? ach.titleZh : ach.titleEn)}">
           ${ok
             ? `<img src="${getAchievementImage(ach.id)}" alt="">`
-            : `<span class="ach-lock-icon">${icon('lock', 15)}</span>${prog.current > 0 ? `<span class="ach-mini-bar"><span style="width:${prog.pct}%"></span></span>` : ''}`}
+            : `${prog.current > 0 ? `<span class="ach-lock-icon">${icon('lock', 15)}</span><span class="ach-mini-bar"><span style="width:${prog.pct}%"></span></span>` : `<span class="ach-q-mark">?</span>`}`}
         </button>
       `;
     });
@@ -6526,15 +6532,24 @@
 
         ${isFriendsTab ? renderFriendsChallengesView() : `
         <section class="season-hero">
-          <img class="season-badge-img" src="./assets-v2/season-badge.jpg" alt="Season division crest">
-          <div class="eyebrow eyebrow-gold">RANK #${yourRank} OF ${board.length}</div>
-          <h2 class="big-num" style="font-size:34px;color:var(--gold);">${current.nameEn.toUpperCase()} ${current.hasSub === false ? '' : subTier}</h2>
-          <div class="sub-text">${zh ? current.nameZh : current.nameEn} · ${state.totalXp} XP</div>
-          <div style="width:100%;margin-top:6px;">
-            <div class="progress-track"><div class="progress-fill gold" style="width:${pct}%"></div></div>
-            <div class="row-between muted-text" style="margin-top:6px;font-size:11px;">
-              <span>${next ? (zh ? `距離 ${next.nameZh} 還欠 ${xpToNext} XP` : `${xpToNext} XP to ${next.nameEn}`) : (zh ? '已達傳奇頂峰' : 'Max Legend Tier')}</span>
-              <span>${daysLeft}d left</span>
+          <img class="season-hero-bg" src="./assets-v2/season-gold.jpg" alt="Season division crest" onerror="this.style.display='none'">
+          <div class="season-hero-scrim"></div>
+          <div class="season-hero-inner">
+            <div class="row-between">
+              <span class="img-chip" style="color:var(--gold);border-color:rgba(232,184,75,0.45);">RANK #${yourRank} / ${board.length}</span>
+              <span class="img-chip">${daysLeft}d left</span>
+            </div>
+            <div class="season-hero-bottom">
+              <div class="eyebrow eyebrow-gold">${zh ? current.nameZh : current.nameEn}</div>
+              <h2 class="big-num" style="font-size:34px;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,0.75);">${current.nameEn.toUpperCase()} ${current.hasSub === false ? '' : subTier}</h2>
+              <div class="sub-text" style="color:var(--ink-2);">${state.totalXp} XP</div>
+              <div style="width:100%;margin-top:6px;">
+                <div class="progress-track"><div class="progress-fill gold" style="width:${pct}%"></div></div>
+                <div class="row-between muted-text" style="margin-top:6px;font-size:11px;">
+                  <span>${next ? (zh ? `距離 ${next.nameZh} 還欠 ${xpToNext} XP` : `${xpToNext} XP to ${next.nameEn}`) : (zh ? '已達傳奇頂峰' : 'Max Legend Tier')}</span>
+                  <span>${pct}%</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -6591,7 +6606,7 @@
             ${nextUnclaimed ? `
               <div class="row-between" style="gap:10px;">
                 <div class="row-start" style="min-width:0;flex:1;gap:10px;">
-                  <img class="next-reward-thumb" src="${nextUnclaimed.art}" alt="">
+                  <img class="next-reward-thumb" src="${nextUnclaimed.art}" alt="" onerror="this.src='./assets-v2/season-badge.jpg';this.onerror=null;">
                   <div style="min-width:0;">
                     <div class="eyebrow eyebrow-gold">${zh ? '下一個獎勵目標' : 'NEXT REWARD TARGET'} · ${typeLabel(nextUnclaimed.type)}</div>
                     <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${zh ? nextUnclaimed.titleZh : nextUnclaimed.titleEn}</div>
@@ -6623,9 +6638,9 @@
               const equippable = sr.type !== 'cardpack';
               const isEquipped = equippable && cos[slotKeyFor(sr.type)] === sr.id;
               return `
-                <div class="season-reward-card ${eligible ? '' : 'locked'} ${isEquipped ? 'equipped' : ''}">
+                <div class="season-reward-card ${eligible ? 'eligible' : 'locked'} ${isEquipped ? 'equipped' : ''}">
                   <div class="season-reward-art">
-                    <img src="${sr.art}" alt="">
+                    <img src="${sr.art}" alt="" onerror="this.src='./assets-v2/season-badge.jpg';this.onerror=null;">
                     <span class="img-chip" style="position:absolute;top:6px;left:6px;font-size:9px;padding:2px 6px;">${typeLabel(sr.type)}</span>
                     ${!eligible ? `<span class="img-chip" style="position:absolute;top:6px;right:6px;">${icon('lock', 12)}</span>` : ''}
                   </div>
@@ -6656,7 +6671,7 @@
             return `
               <div class="lb-row ${row.isYou ? 'lb-row-you' : ''}">
                 <div class="row-start" style="min-width:0;flex:1;">
-                  <strong style="width:24px;text-align:center;color:var(--up);font-variant-numeric:tabular-nums;">${idx + 1}</strong>
+                  <strong class="lb-rank-num" style="color:var(--up);">${idx + 1}</strong>
                   <img class="lb-avatar ${row.isYou ? frameCls : ''}" src="${getAvatarImg(avGender)}" alt="">
                   <div style="min-width:0;">
                     <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(row.name)}</div>
@@ -6668,7 +6683,7 @@
                 </div>
                 <div class="row-start" style="gap:8px;">
                   <div style="text-align:right;">
-                    <div style="font-weight:900;font-variant-numeric:tabular-nums;">${row.xp} XP</div>
+                    <div class="lb-xp-val">${row.xp} XP</div>
                     <div class="delta-up">+${delta}</div>
                   </div>
                   ${row.kind === 'friend' ? `<button class="icon-btn sm" data-action="remove-friend" data-id="${row.id}" aria-label="${t('delete')}">${icon('x', 14)}</button>` : ''}
@@ -6905,6 +6920,10 @@
       const ex = EXERCISES.find((e) => e.id === eid);
       return acc + (ex ? ex.sets : 3);
     }, 0);
+    const tplMoves = (id) => {
+      const tp = WORKOUT_TEMPLATES.find((w) => w.id === id);
+      return tp ? `${tp.items.length} ${zh ? '個動作' : 'moves'}` : '';
+    };
 
     return `
       <main class="main-content">
@@ -6923,9 +6942,9 @@
                   <h1 class="big-num" style="font-size:28px;margin-top:2px;">${escapeHtml(zh ? featured.nameZh : featured.nameEn)}</h1>
                 </div>
                 <div class="wk-stat-boxes">
-                  <div class="wk-stat-box"><div class="eyebrow">SESSIONS</div><strong style="font-size:18px;">${state.workouts.history.length}</strong></div>
-                  <div class="wk-stat-box"><div class="eyebrow">MOVES</div><strong style="font-size:18px;">${EXERCISES.length}</strong></div>
-                  <div class="wk-stat-box"><div class="eyebrow">REWARD</div><strong style="font-size:18px;color:var(--brand-2);">+45 XP</strong></div>
+                  <div class="wk-stat-box"><div class="eyebrow">SESSIONS</div><strong class="wk-stat-val">${state.workouts.history.length}</strong></div>
+                  <div class="wk-stat-box"><div class="eyebrow">MOVES</div><strong class="wk-stat-val">${EXERCISES.length}</strong></div>
+                  <div class="wk-stat-box"><div class="eyebrow">REWARD</div><strong class="wk-stat-val" style="color:var(--brand-2);">+45 XP</strong></div>
                 </div>
                 <button class="cta-primary" data-action="wk-start-template" data-id="${featured.id}">${icon('zap', 17)} ${zh ? '立即開始訓練' : 'Start Featured Session'}</button>
               </div>
@@ -6940,20 +6959,44 @@
 
           <div class="wk-quick-grid">
             <button class="wk-qtile c-orange" data-action="wk-start-template" data-id="wt_upper">
-              <div class="eyebrow eyebrow-brand">PUSH / PULL</div>
-              <div style="font-weight:800;font-size:14px;">${zh ? '上肢力量' : 'Upper Push/Pull'}</div>
+              <div class="wk-qtile-top">
+                <div class="eyebrow eyebrow-brand">PUSH / PULL</div>
+                <span style="color:var(--brand-2);display:inline-flex;">${icon('dumbbell', 14)}</span>
+              </div>
+              <div>
+                <div class="wk-qtile-title">${zh ? '上肢力量' : 'Upper Push/Pull'}</div>
+                <div class="wk-qtile-meta">${tplMoves('wt_upper')} · +45 XP</div>
+              </div>
             </button>
             <button class="wk-qtile c-blue" data-action="wk-start-template" data-id="wt_lower">
-              <div class="eyebrow" style="color:var(--stat-wisdom);">LEGS & CORE</div>
-              <div style="font-weight:800;font-size:14px;">${zh ? '下肢與核心' : 'Lower & Core'}</div>
+              <div class="wk-qtile-top">
+                <div class="eyebrow" style="color:var(--stat-wisdom);">LEGS & CORE</div>
+                <span style="color:var(--stat-wisdom);display:inline-flex;">${icon('zap', 14)}</span>
+              </div>
+              <div>
+                <div class="wk-qtile-title">${zh ? '下肢與核心' : 'Lower & Core'}</div>
+                <div class="wk-qtile-meta">${tplMoves('wt_lower')} · +45 XP</div>
+              </div>
             </button>
             <button class="wk-qtile c-red" data-action="wk-start-template" data-id="wt_hiit">
-              <div class="eyebrow" style="color:var(--stat-strength);">HIIT BURN</div>
-              <div style="font-weight:800;font-size:14px;">${zh ? '高強度燃脂' : 'Bodyweight HIIT'}</div>
+              <div class="wk-qtile-top">
+                <div class="eyebrow" style="color:var(--stat-strength);">HIIT BURN</div>
+                <span style="color:var(--stat-strength);display:inline-flex;">${icon('flame', 14)}</span>
+              </div>
+              <div>
+                <div class="wk-qtile-title">${zh ? '高強度燃脂' : 'Bodyweight HIIT'}</div>
+                <div class="wk-qtile-meta">${tplMoves('wt_hiit')} · +45 XP</div>
+              </div>
             </button>
             <button class="wk-qtile c-green" data-action="wk-start-template" data-id="wt_quick">
-              <div class="eyebrow eyebrow-up">MORNING</div>
-              <div style="font-weight:800;font-size:14px;">${zh ? '早安 10 分鐘' : 'Morning Ignition'}</div>
+              <div class="wk-qtile-top">
+                <div class="eyebrow eyebrow-up">MORNING</div>
+                <span style="color:var(--up);display:inline-flex;">${icon('sunrise', 14)}</span>
+              </div>
+              <div>
+                <div class="wk-qtile-title">${zh ? '早安 10 分鐘' : 'Morning Ignition'}</div>
+                <div class="wk-qtile-meta">${tplMoves('wt_quick')} · +45 XP</div>
+              </div>
             </button>
           </div>
 
@@ -8019,9 +8062,9 @@
   };
   function getBossArt(b) { return BOSS_ART[b.id] || ['./assets-v2/boss.jpg', 0]; }
   function getCardArt(c) {
-    const byStat = { wisdom: './assets-v2/quest-reading.jpg', confidence: './assets-v2/quest-running.jpg',
+    const byStat = { wisdom: './assets-v2/quest-reading.jpg', confidence: './assets-v2/quest-confidence.jpg',
       strength: './assets-v2/quest-pushup.jpg', discipline: './assets-v2/quest-wake-water.jpg', focus: './assets-v2/quest-focus-study.jpg' };
-    if (c.rarity === 'legendary') return c.source === 'season' ? './assets-v2/season-badge.jpg' : './assets-v2/boss.jpg';
+    if (c.rarity === 'legendary') return c.source === 'season' ? './assets-v2/season-gold.jpg' : './assets-v2/boss.jpg';
     if (c.rarity === 'epic') return './assets-v2/insight-rogue-hero.jpg';
     if (c.rarity === 'rare') return './assets-v2/hero-night-city.jpg';
     return byStat[c.stat] || './assets-v2/hero-night-city.jpg';
