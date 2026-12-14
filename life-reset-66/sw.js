@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-reset-66-shell-v3';
+const CACHE_NAME = 'life-reset-66-shell-v2.0';
 
 const APP_SHELL_ASSETS = [
   './',
