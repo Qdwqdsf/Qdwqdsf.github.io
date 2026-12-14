@@ -232,7 +232,22 @@ img, svg {
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+}
+
+.main-content.anim-fade-up {
   animation: pageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main-content.anim-slide-in {
+  animation: slideInRight 230ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main-content.anim-slide-back {
+  animation: slideInLeft 230ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main-content.no-enter-anim {
+  animation: none;
 }
 
 .main-content.no-nav {
@@ -254,6 +269,28 @@ img, svg {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -751,7 +788,7 @@ img, svg {
   height: 100%;
   border-radius: 4px;
   background: var(--brand);
-  transition: width 0.3s ease;
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .progress-fill.gold {
@@ -880,6 +917,17 @@ img, svg {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
+}
+
+.choice-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.choice-grid-2 .choice-card {
+  min-height: 64px;
+  padding: 10px 12px;
 }
 
 .choice-card {
@@ -1019,9 +1067,58 @@ img, svg {
  * 2. HOME SCREEN
  * ========================================================================= */
 .day-hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.day-hero.has-wallpaper {
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+  padding: 14px;
+  background: var(--card);
+}
+
+.day-hero-wp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  z-index: 0;
+}
+
+.day-hero-wp-grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(7, 7, 8, 0.85) 15%, rgba(7, 7, 8, 0.52) 60%, rgba(7, 7, 8, 0.9));
+  z-index: 0;
+}
+
+.day-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.frame-bronze-ember {
+  border: 2px solid #CD7F32 !important;
+  box-shadow: 0 0 0 2px rgba(205, 127, 50, 0.35), 0 0 12px rgba(255, 106, 0, 0.35);
+}
+
+.frame-gold-crown {
+  border: 2px solid #E8B84B !important;
+  box-shadow: 0 0 0 2px rgba(232, 184, 75, 0.45), 0 0 16px rgba(232, 184, 75, 0.45);
+}
+
+.frame-diamond-aura {
+  border: 2px solid #67E8F9 !important;
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.55), 0 0 18px rgba(103, 232, 249, 0.45);
 }
 
 .day-num-row {
@@ -1183,6 +1280,86 @@ img, svg {
   border: 1px solid var(--line);
   overflow: hidden;
   background: var(--card);
+}
+
+.quest-img-card.has-counter {
+  height: auto;
+  min-height: 136px;
+}
+
+.diff-chip-easy { color: #3DDC74; border-color: rgba(61, 220, 116, 0.35); }
+.diff-chip-medium { color: #F59E0B; border-color: rgba(245, 158, 11, 0.35); }
+.diff-chip-hard { color: #FF6A00; border-color: rgba(255, 106, 0, 0.45); }
+
+.quest-counter-bar {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: var(--r-sm);
+  background: rgba(7, 7, 8, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.quest-step-btn {
+  width: 30px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  background: var(--card-2);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.quest-step-btn.plus {
+  background: rgba(255, 106, 0, 0.2);
+  border-color: rgba(255, 106, 0, 0.55);
+  color: var(--brand);
+}
+
+.quest-step-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.quest-counter-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quest-mini-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.quest-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--gold));
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes nudgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
+  50% { box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.85); }
+}
+
+.quest-counter-bar.nudge-pulse {
+  animation: nudgePulse 450ms ease 2;
 }
 
 .quest-img-bg {
@@ -1870,6 +2047,54 @@ img, svg {
   filter: grayscale(1) brightness(0.4);
 }
 
+.season-reward-card.equipped {
+  border-color: var(--cream);
+  box-shadow: 0 0 0 1px rgba(243, 237, 226, 0.3);
+}
+
+.division-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.div-tier-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+
+.div-tier-row.current {
+  border-color: var(--gold);
+  background: rgba(232, 184, 75, 0.12);
+}
+
+.div-tier-row.locked {
+  opacity: 0.72;
+}
+
+.div-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.challenge-card {
+  border-color: var(--line-2);
+}
+
+.challenge-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .lb-row {
   display: flex;
   align-items: center;
@@ -2211,11 +2436,12 @@ img, svg {
 }
 
 .tarot-card.flipping {
-  animation: tarotFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tarotFlip 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes tarotFlip {
-  0% { transform: rotateY(90deg) scale(0.94); opacity: 0.4; }
+  0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+  45% { transform: rotateY(90deg) scale(0.95); opacity: 0.45; }
   100% { transform: rotateY(0deg) scale(1); opacity: 1; }
 }
 
@@ -2297,6 +2523,7 @@ img, svg {
   align-items: flex-end;
   justify-content: center;
   padding: 0;
+  animation: backdropFade 160ms ease-out;
 }
 
 .modal-sheet {
@@ -2311,7 +2538,7 @@ img, svg {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: pageEnter 180ms ease-out;
+  animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-card {
@@ -2327,6 +2554,46 @@ img, svg {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  animation: modalCardPop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheetSlideUp {
+  from { opacity: 0; transform: translateY(34px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalCardPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.75); }
+  55% { transform: scale(1.16); box-shadow: 0 0 0 8px rgba(255, 106, 0, 0.35); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
+}
+
+.quest-check-sq.just-checked {
+  animation: checkPop 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quest-img-card.just-done-flash {
+  border-color: var(--brand);
+}
+
+.cta-primary:active:not(:disabled),
+.choice-card:active:not(:disabled),
+.seg-btn:active:not(:disabled),
+.chip:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.quest-step-btn:active:not(:disabled),
+.nav-item:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .modal-fullscreen {

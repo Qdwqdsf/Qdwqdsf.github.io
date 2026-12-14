@@ -173,14 +173,46 @@
   ];
 
   const QUEST_BLUEPRINTS = [
-    { id: 'q_morning', titleZh: '準時起床並飲一杯溫水', titleEn: 'Wake on target & hydrate', stat: 'discipline', xp: 25, statXp: 18, tag: 'core' },
-    { id: 'q_workout', titleZh: '完成 25 分鐘體能訓練', titleEn: 'Complete 25-min workout session', stat: 'strength', xp: 40, statXp: 28, tag: 'fitness' },
-    { id: 'q_focus', titleZh: '完成 1 節 25 分鐘無干擾專注', titleEn: '1x 25-min distraction-free Focus block', stat: 'focus', xp: 35, statXp: 24, tag: 'focus' },
-    { id: 'q_reading', titleZh: '閱讀 15 頁書或精讀 1 篇摘要', titleEn: 'Read 15 pages or 1 book summary', stat: 'wisdom', xp: 30, statXp: 22, tag: 'reading' },
-    { id: 'q_detox', titleZh: '睡前 45 分鐘減少漫無目的滑手機', titleEn: 'Limit mindless scrolling 45m before bed', stat: 'discipline', xp: 30, statXp: 20, tag: 'screen' },
-    { id: 'q_journal', titleZh: '寫一篇今日覆盤日記', titleEn: 'Write a daily reflection journal entry', stat: 'confidence', xp: 30, statXp: 22, tag: 'journal' },
-    { id: 'q_posture', titleZh: '整理環境＋主動完成一件拖延事項', titleEn: 'Reset desk & finish 1 avoided task', stat: 'confidence', xp: 35, statXp: 24, tag: 'confidence' },
-    { id: 'q_walk', titleZh: '完成 7,000 步或戶外散步 20 分鐘', titleEn: 'Hit 7,000 steps or 20-min walk', stat: 'strength', xp: 30, statXp: 20, tag: 'steps' }
+    // Core & Legacy 8 IDs preserved
+    { id: 'q_morning', titleZh: '準時起床並飲一杯溫水', titleEn: 'Wake on target & hydrate', stat: 'discipline', difficulty: 'easy', xp: 20, statXp: 16, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'core' },
+    { id: 'q_workout', titleZh: '完成體能訓練時段', titleEn: 'Complete workout session', stat: 'strength', difficulty: 'medium', xp: 40, statXp: 28, target: 25, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'fitness' },
+    { id: 'q_focus', titleZh: '無干擾深度專注時段', titleEn: 'Distraction-free Focus block', stat: 'focus', difficulty: 'medium', xp: 35, statXp: 24, target: 25, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'focus' },
+    { id: 'q_reading', titleZh: '每日閱讀書籍頁數', titleEn: 'Daily book reading pages', stat: 'wisdom', difficulty: 'medium', xp: 30, statXp: 22, target: 15, step: 5, unitZh: '頁', unitEn: 'pages', tag: 'reading' },
+    { id: 'q_detox', titleZh: '睡前 45 分鐘離線減幕', titleEn: 'Screen detox 45m before bed', stat: 'discipline', difficulty: 'medium', xp: 30, statXp: 20, target: 45, step: 15, unitZh: '分鐘', unitEn: 'min', tag: 'screen' },
+    { id: 'q_journal', titleZh: '寫一篇今日覆盤日記', titleEn: 'Write daily reflection journal', stat: 'confidence', difficulty: 'medium', xp: 30, statXp: 22, target: 1, step: 1, unitZh: '篇', unitEn: 'entry', tag: 'journal' },
+    { id: 'q_posture', titleZh: '完成一件拖延事項＋整理桌面', titleEn: 'Clear 1 avoided task & reset desk', stat: 'confidence', difficulty: 'medium', xp: 35, statXp: 24, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'confidence' },
+    { id: 'q_walk', titleZh: '每日戶外步行打卡', titleEn: 'Daily outdoor step goal', stat: 'strength', difficulty: 'medium', xp: 30, statXp: 20, target: 7000, step: 1000, unitZh: '步', unitEn: 'steps', tag: 'steps' },
+    // Strength (+5 = 7 total)
+    { id: 'q_pushups', titleZh: '完成掌上壓累積組數', titleEn: 'Hit daily push-up reps', stat: 'strength', difficulty: 'medium', xp: 30, statXp: 22, target: 20, step: 5, unitZh: '下', unitEn: 'reps', tag: 'pushup' },
+    { id: 'q_squats', titleZh: '完成徒手深蹲累積組數', titleEn: 'Hit daily bodyweight squats', stat: 'strength', difficulty: 'easy', xp: 20, statXp: 16, target: 30, step: 10, unitZh: '下', unitEn: 'reps', tag: 'pushup' },
+    { id: 'q_run', titleZh: '戶外慢跑 / 心肺耐力跑', titleEn: 'Outdoor cardio run', stat: 'strength', difficulty: 'hard', xp: 60, statXp: 42, target: 3, step: 1, unitZh: '公里', unitEn: 'km', tag: 'run' },
+    { id: 'q_stretch', titleZh: '全身拉伸與活動度放鬆', titleEn: 'Full-body mobility stretch', stat: 'strength', difficulty: 'easy', xp: 15, statXp: 12, target: 10, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'stretch' },
+    { id: 'q_hiit', titleZh: '高強度間歇燃脂訓練', titleEn: 'HIIT conditioning session', stat: 'strength', difficulty: 'hard', xp: 55, statXp: 38, target: 20, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'fitness' },
+    // Discipline (+5 = 7 total)
+    { id: 'q_water', titleZh: '補充足夠飲水量', titleEn: 'Daily hydration target', stat: 'discipline', difficulty: 'easy', xp: 15, statXp: 12, target: 8, step: 1, unitZh: '杯', unitEn: 'cups', tag: 'water' },
+    { id: 'q_bedtime', titleZh: '目標時間前上床就寢', titleEn: 'In bed before target time', stat: 'discipline', difficulty: 'medium', xp: 35, statXp: 24, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'core' },
+    { id: 'q_no_sugar', titleZh: '全日零含糖飲品與垃圾零食', titleEn: 'Zero sugary drinks & junk snacks', stat: 'discipline', difficulty: 'medium', xp: 35, statXp: 25, target: 1, step: 1, unitZh: '日', unitEn: 'day', tag: 'diet' },
+    { id: 'q_cold_shower', titleZh: '冷水浴 / 末段冷水沖洗挑戰', titleEn: 'Cold shower finisher', stat: 'discipline', difficulty: 'hard', xp: 50, statXp: 36, target: 3, step: 1, unitZh: '分鐘', unitEn: 'min', tag: 'cold' },
+    { id: 'q_clean_meal', titleZh: '記錄均衡高蛋白正餐', titleEn: 'Log balanced protein meals', stat: 'discipline', difficulty: 'easy', xp: 20, statXp: 15, target: 2, step: 1, unitZh: '餐', unitEn: 'meals', tag: 'diet' },
+    // Focus (+6 = 7 total)
+    { id: 'q_meditation', titleZh: '靜坐冥想與呼吸練習', titleEn: 'Mindful meditation & breathing', stat: 'focus', difficulty: 'easy', xp: 20, statXp: 16, target: 10, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'meditation' },
+    { id: 'q_pomo_2', titleZh: '完成雙節番茄鐘衝刺', titleEn: 'Complete 2 Pomodoro cycles', stat: 'focus', difficulty: 'medium', xp: 40, statXp: 28, target: 2, step: 1, unitZh: '節', unitEn: 'blocks', tag: 'focus' },
+    { id: 'q_no_phone_am', titleZh: '起床首 30 分鐘不碰社交媒體', titleEn: 'No social feeds first 30m awake', stat: 'focus', difficulty: 'medium', xp: 30, statXp: 22, target: 30, step: 10, unitZh: '分鐘', unitEn: 'min', tag: 'screen' },
+    { id: 'q_deep_90', titleZh: '90 分鐘單一任務極限深度工作', titleEn: '90-min single-task deep work', stat: 'focus', difficulty: 'hard', xp: 75, statXp: 50, target: 90, step: 15, unitZh: '分鐘', unitEn: 'min', tag: 'focus' },
+    { id: 'q_focus_lock', titleZh: '開啟 Focus Lock 無離開鎖定', titleEn: 'Complete clean Focus Lock timer', stat: 'focus', difficulty: 'hard', xp: 55, statXp: 38, target: 30, step: 10, unitZh: '分鐘', unitEn: 'min', tag: 'focus' },
+    { id: 'q_inbox_zero', titleZh: '關閉通知並清理待辦清單', titleEn: 'Silence alerts & clear priority list', stat: 'focus', difficulty: 'easy', xp: 15, statXp: 12, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'focus' },
+    // Wisdom (+6 = 7 total)
+    { id: 'q_study_block', titleZh: '專心自學 / 複習核心科目', titleEn: 'Focused study / revision block', stat: 'wisdom', difficulty: 'medium', xp: 40, statXp: 28, target: 40, step: 10, unitZh: '分鐘', unitEn: 'min', tag: 'study' },
+    { id: 'q_vocab', titleZh: '記憶與複習外語生詞', titleEn: 'Learn & review new vocabulary', stat: 'wisdom', difficulty: 'easy', xp: 15, statXp: 12, target: 15, step: 5, unitZh: '個', unitEn: 'words', tag: 'study' },
+    { id: 'q_book_summary', titleZh: '精讀 1 篇書摘並寫關鍵筆記', titleEn: 'Read 1 book summary & note', stat: 'wisdom', difficulty: 'easy', xp: 20, statXp: 16, target: 1, step: 1, unitZh: '篇', unitEn: 'summary', tag: 'reading' },
+    { id: 'q_review_notes', titleZh: '整理今日課堂／工作知識筆記', titleEn: 'Review & organize daily notes', stat: 'wisdom', difficulty: 'medium', xp: 25, statXp: 18, target: 15, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'study' },
+    { id: 'q_skill_project', titleZh: '推進個人技術／創作專案練習', titleEn: 'Advance personal skill project', stat: 'wisdom', difficulty: 'hard', xp: 65, statXp: 44, target: 45, step: 15, unitZh: '分鐘', unitEn: 'min', tag: 'study' },
+    { id: 'q_deep_read', titleZh: '深度長篇閱讀挑戰', titleEn: 'Deep reading challenge', stat: 'wisdom', difficulty: 'hard', xp: 55, statXp: 38, target: 30, step: 10, unitZh: '頁', unitEn: 'pages', tag: 'reading' },
+    // Confidence (+4 = 6 total)
+    { id: 'q_gratitude', titleZh: '寫下 3 件今日贏咗或感恩嘅事', titleEn: 'List 3 daily wins or gratitudes', stat: 'confidence', difficulty: 'easy', xp: 15, statXp: 12, target: 3, step: 1, unitZh: '件', unitEn: 'wins', tag: 'journal' },
+    { id: 'q_social_hi', titleZh: '主動問候朋友／同學或讚美別人', titleEn: 'Initiate 2 genuine check-ins', stat: 'confidence', difficulty: 'easy', xp: 20, statXp: 16, target: 2, step: 1, unitZh: '次', unitEn: 'chats', tag: 'social' },
+    { id: 'q_voice_practice', titleZh: '大聲朗讀或錄音練習表達 5 分鐘', titleEn: '5-min vocal clarity & posture drill', stat: 'confidence', difficulty: 'medium', xp: 30, statXp: 22, target: 5, step: 1, unitZh: '分鐘', unitEn: 'min', tag: 'social' },
+    { id: 'q_comfort_zone', titleZh: '跨出舒適圈：完成 1 件高難度社交/公開任務', titleEn: 'Comfort-zone breakthrough action', stat: 'confidence', difficulty: 'hard', xp: 70, statXp: 48, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'social' }
   ];
 
   const BOSSES = [
@@ -219,12 +251,12 @@
   ];
 
   const LEAGUES = [
-    { id: 'bronze', nameZh: '青銅組 Bronze', nameEn: 'Bronze', minXp: 0, color: '#cd7f32' },
-    { id: 'silver', nameZh: '白銀組 Silver', nameEn: 'Silver', minXp: 350, color: '#cbd5e1' },
-    { id: 'gold', nameZh: '黃金組 Gold', nameEn: 'Gold', minXp: 850, color: '#fbbf24' },
-    { id: 'obsidian', nameZh: '黑曜組 Obsidian', nameEn: 'Obsidian', minXp: 1600, color: '#a78bfa' },
-    { id: 'ember', nameZh: '烈焰組 Ember', nameEn: 'Ember', minXp: 2600, color: '#ff7a1a' },
-    { id: 'legend', nameZh: '傳奇組 Legend', nameEn: 'Legend', minXp: 4000, color: '#22c55e' }
+    { id: 'bronze', nameZh: '青銅組 Bronze', nameEn: 'Bronze', minXp: 0, color: '#CD7F32', hasSub: true },
+    { id: 'silver', nameZh: '白銀組 Silver', nameEn: 'Silver', minXp: 400, color: '#CBD5E1', hasSub: true },
+    { id: 'gold', nameZh: '黃金組 Gold', nameEn: 'Gold', minXp: 1000, color: '#E8B84B', hasSub: true },
+    { id: 'platinum', nameZh: '白金組 Platinum', nameEn: 'Platinum', minXp: 1900, color: '#67E8F9', hasSub: true },
+    { id: 'diamond', nameZh: '鑽石組 Diamond', nameEn: 'Diamond', minXp: 3100, color: '#A78BFA', hasSub: true },
+    { id: 'legend', nameZh: '傳奇組 Legend', nameEn: 'Legend', minXp: 4600, color: '#FF6A00', hasSub: false }
   ];
 
   const LOCAL_RIVALS = [
@@ -236,10 +268,14 @@
   ];
 
   const SEASON_REWARDS = [
-    { id: 'sr_1', minXp: 200, titleZh: '青銅補給包', titleEn: 'Bronze Supply', rewardXp: 40 },
-    { id: 'sr_2', minXp: 600, titleZh: '白銀破曉徽章', titleEn: 'Silver Dawn Crest', rewardXp: 75 },
-    { id: 'sr_3', minXp: 1200, titleZh: '黃金自律印記', titleEn: 'Gold Discipline Seal', rewardXp: 120 },
-    { id: 'sr_4', minXp: 2200, titleZh: '烈焰賽季榮耀', titleEn: 'Ember Season Glory', rewardXp: 200 }
+    { id: 'sr_frame_bronze', minXp: 150, type: 'frame', itemKey: 'bronze-ember', titleZh: '青銅烈焰頭像框', titleEn: 'Bronze Ember Frame', descZh: '裝備於頭像與排行榜', descEn: 'Avatar & leaderboard rim', rewardXp: 30, art: './assets-v2/season-badge.jpg' },
+    { id: 'sr_title_dawn', minXp: 300, type: 'title', itemKey: 'dawn-walker', titleZh: '稱號：破曉行者', titleEn: 'Title: Dawn Walker', descZh: '顯示於個人檔案與排行榜', descEn: 'Displayed on Profile & Board', rewardXp: 40, art: './assets-v2/achievement-sunrise.jpg' },
+    { id: 'sr_wp_cyber', minXp: 500, type: 'wallpaper', itemKey: 'night-city', titleZh: '壁紙：霓虹夜城', titleEn: 'Wallpaper: Night City', descZh: '套用到主頁頂卡與每日卡牌', descEn: 'Applies to Home hero & Tarot', rewardXp: 50, art: './assets-v2/hero-night-city.jpg' },
+    { id: 'sr_pack_silver', minXp: 750, type: 'cardpack', itemKey: 'pack-2', titleZh: '白銀卡牌包 (+2張)', titleEn: 'Silver Card Pack (+2)', descZh: '隨機解鎖 2 張勵志卡牌', descEn: 'Unlocks 2 collectible cards', rewardXp: 60, art: './assets-v2/achievement-wisdom-book.jpg' },
+    { id: 'sr_frame_gold', minXp: 1000, type: 'frame', itemKey: 'gold-crown', titleZh: '黃金榮耀頭像框', titleEn: 'Gold Crown Frame', descZh: '雙層金色冠軍光環邊框', descEn: 'Double gold champion rim', rewardXp: 80, art: './assets-v2/achievement-season-trophy.jpg' },
+    { id: 'sr_wp_rogue', minXp: 1400, type: 'wallpaper', itemKey: 'rogue-ember', titleZh: '壁紙：烈焰行者', titleEn: 'Wallpaper: Rogue Ember', descZh: '套用到主頁頂卡與每日卡牌', descEn: 'Applies to Home hero & Tarot', rewardXp: 100, art: './assets-v2/insight-rogue-hero.jpg' },
+    { id: 'sr_title_iron', minXp: 1900, type: 'title', itemKey: 'iron-master', titleZh: '稱號：鐵血自律大師', titleEn: 'Title: Iron Master', descZh: '白金級專屬進階稱號', descEn: 'Platinum-tier elite title', rewardXp: 120, art: './assets-v2/achievement-boss-sword.jpg' },
+    { id: 'sr_frame_legend', minXp: 3100, type: 'frame', itemKey: 'diamond-aura', titleZh: '鑽石傳奇光環框', titleEn: 'Diamond Aura Frame', descZh: '紫金流光頂級頭像框', descEn: 'Prismatic Diamond rim', rewardXp: 180, art: './assets-v2/character-male.jpg' }
   ];
 
   const EXERCISES = [
@@ -567,9 +603,22 @@
         classId: 'strategist',
         avatar: 'male',
         wakeTime: '07:00',
+        bedTime: '23:30',
         intensity: 'balanced',
         goals: ['focus', 'discipline'],
         onboardingAnswers: {
+          ageGroup: '18-24',
+          lifestyle: 'student',
+          bodyGoal: 'maintain',
+          heightCm: 170,
+          weightKg: 62,
+          activityLevel: 'light',
+          trainingVenue: 'home_none',
+          dietHabit: 'irregular',
+          waterCups: 5,
+          bedTime: '23:30',
+          studyGoal: 'reading_habit',
+          socialConfidence: 'growing',
           sleepHours: 7,
           screenHours: 4,
           exercisePerWeek: 2,
@@ -577,7 +626,6 @@
           focusLevel: 3,
           confidenceLevel: 3,
           disciplineLevel: 3,
-          lifestyle: 'student',
           sleepQuality: 'fair',
           exerciseStyle: 'light',
           biggestBlocker: 'phone'
@@ -616,7 +664,9 @@
       },
       season: {
         claimedRewards: [],
-        friends: [] // { id, name, classId, xp, streak, level, addedAt }
+        friends: [], // { id, name, classId, xp, streak, level, addedAt }
+        cosmetics: { frameId: null, wallpaperId: null, titleId: null },
+        challenges: [] // { id, title, type, durationDays, target, rewardXp, startDate, endDate, createdBy, oppName, oppValue, oppUpdatedAt, rewardClaimed, createdAt }
       },
       workouts: {
         customTemplates: [],
@@ -646,6 +696,14 @@
         reminderEnabled: false,
         reminderTime: '21:00',
         lastReminderSentDate: null,
+        reminders: {
+          morning: { enabled: false, time: '08:00' },
+          afternoon: { enabled: false, time: '14:00' },
+          evening: { enabled: false, time: '21:00' },
+          unfinishedAlert: { enabled: true, time: '20:30' },
+          streakRiskAlert: { enabled: true, time: '22:00' },
+          lastSent: {}
+        },
         soundEnabled: true,
         hapticsEnabled: true
       },
@@ -669,6 +727,11 @@
     questMenuId: null,
     journalMood: 'steady',
     qeStat: 'discipline',
+    qeDifficulty: 'medium',
+    justCompletedQuestId: null,
+    nudgeQuestId: null,
+    navDir: 'fade',
+    lastScreenKey: '',
     onboardStep: 0,
     onboardDraft: null,
     editingQuestId: null,
@@ -688,6 +751,13 @@
     selectedBookId: null,
     friendCodeInput: '',
     exportedInviteCode: '',
+    seasonTab: 'league',
+    chCreateType: 'streak',
+    chCreateDays: 7,
+    exportedChallengeCode: '',
+    exportedChallengeId: '',
+    exportedChallengeKind: '',
+    challengeCodeInput: '',
     showPaywall: false,
     paywallPlan: 'annual',
     calorieDraft: { name: '', kcal: '', p: '15', c: '30', f: '10', source: 'manual' },
@@ -698,7 +768,8 @@
     healthImportError: false,
     exportedSyncCode: '',
     syncCodeInput: '',
-    pendingSyncState: null
+    pendingSyncState: null,
+    lastNotifStatus: ''
   };
 
   const timers = {
@@ -766,17 +837,36 @@
     return clone;
   }
 
+  function migrateLoadedState(parsed) {
+    const merged = deepMerge(createEmptyState(), parsed);
+    if (merged.onboarded && parsed.paywallUnlocked === undefined) {
+      merged.paywallUnlocked = true;
+    }
+    if (parsed.settings && !parsed.settings.reminders && merged.settings.reminders && merged.settings.reminders.evening) {
+      merged.settings.reminders.evening.enabled = Boolean(parsed.settings.reminderEnabled);
+      if (parsed.settings.reminderTime) {
+        merged.settings.reminders.evening.time = String(parsed.settings.reminderTime);
+      }
+    }
+    if (merged.settings && merged.settings.reminders && !merged.settings.reminders.lastSent) {
+      merged.settings.reminders.lastSent = {};
+    }
+    return merged;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createEmptyState();
       const parsed = JSON.parse(raw);
-      const merged = deepMerge(createEmptyState(), parsed);
-      // Backward compatibility: existing onboarded v2 users are already unlocked
-      if (merged.onboarded && parsed.paywallUnlocked === undefined) {
-        merged.paywallUnlocked = true;
+      const migrated = migrateLoadedState(parsed);
+      const needsUpgrade = (migrated.onboarded && parsed.paywallUnlocked === undefined)
+        || !parsed.settings || !parsed.settings.reminders
+        || !parsed.season || !parsed.season.cosmetics || !parsed.season.challenges;
+      if (needsUpgrade) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) { /* ignore quota */ }
       }
-      return merged;
+      return migrated;
     } catch (e) {
       return createEmptyState();
     }
@@ -927,9 +1017,28 @@
 
   function getDayLog(dateStr) {
     if (!state.dayLogs[dateStr]) {
-      state.dayLogs[dateStr] = { completedIds: [], skippedIds: [], perfectDayAwarded: false, xpNet: 0 };
+      state.dayLogs[dateStr] = { completedIds: [], skippedIds: [], perfectDayAwarded: false, xpNet: 0, progress: {}, earnedXp: {} };
     }
-    return state.dayLogs[dateStr];
+    const log = state.dayLogs[dateStr];
+    if (!log.progress || typeof log.progress !== 'object') log.progress = {};
+    if (!log.earnedXp || typeof log.earnedXp !== 'object') log.earnedXp = {};
+    return log;
+  }
+
+  function getQuestTarget(q) {
+    return Math.max(1, Number(q && q.target) || 1);
+  }
+
+  function getQuestStep(q) {
+    return Math.max(1, Number(q && q.step) || 1);
+  }
+
+  function getQuestDifficulty(q) {
+    if (q && ['easy', 'medium', 'hard'].includes(q.difficulty)) return q.difficulty;
+    const xp = Number(q && q.xp) || 25;
+    if (xp <= 20) return 'easy';
+    if (xp <= 45) return 'medium';
+    return 'hard';
   }
 
   function isQualifyingDay(dateStr) {
@@ -1030,6 +1139,46 @@
     }
   }
 
+  function stepQuestProgress(dateStr, questId, direction) {
+    const today = todayStr();
+    if (dateStr > today) {
+      showToast(t('futureNotice'));
+      return;
+    }
+    const quest = state.quests.find((q) => q.id === questId);
+    if (!quest) return;
+    const log = getDayLog(dateStr);
+    const target = getQuestTarget(quest);
+    const step = getQuestStep(quest);
+    const cur = clamp(Number(log.progress[questId]) || 0, 0, target);
+    const next = clamp(cur + direction * step, 0, target);
+
+    if (next === cur) return;
+
+    const wasDone = log.completedIds.includes(questId);
+    if (wasDone && next < target) {
+      // Uncomplete cleanly first so exact earned XP is reversed, then keep updated count
+      toggleQuestComplete(dateStr, questId);
+      const refreshed = getDayLog(dateStr);
+      refreshed.progress[questId] = next;
+      saveState();
+      render();
+      return;
+    }
+
+    log.progress[questId] = next;
+    ui.nudgeQuestId = null;
+
+    if (!wasDone && next >= target) {
+      toggleQuestComplete(dateStr, questId);
+      return;
+    }
+
+    triggerHaptic([10]);
+    saveState();
+    render();
+  }
+
   function toggleQuestComplete(dateStr, questId) {
     const today = todayStr();
     if (dateStr > today) {
@@ -1043,13 +1192,18 @@
     const doneIdx = log.completedIds.indexOf(questId);
     const skipIdx = log.skippedIds.indexOf(questId);
     const prevLv = getLevelInfo().level;
+    const target = getQuestTarget(quest);
 
     if (doneIdx >= 0) {
-      // Uncomplete and reverse XP
+      // Uncomplete and reverse exact awarded XP
+      const revXp = (log.earnedXp && typeof log.earnedXp[questId] === 'number') ? log.earnedXp[questId] : quest.xp;
+      const ratio = quest.xp > 0 ? revXp / quest.xp : 1;
+      const revStatXp = Math.max(1, Math.round(quest.statXp * ratio));
       log.completedIds.splice(doneIdx, 1);
-      state.totalXp = Math.max(0, state.totalXp - quest.xp);
-      state.statXp[quest.stat] = Math.max(0, (state.statXp[quest.stat] || 0) - quest.statXp);
-      log.xpNet = (log.xpNet || 0) - quest.xp;
+      delete log.earnedXp[questId];
+      state.totalXp = Math.max(0, state.totalXp - revXp);
+      state.statXp[quest.stat] = Math.max(0, (state.statXp[quest.stat] || 0) - revStatXp);
+      log.xpNet = (log.xpNet || 0) - revXp;
 
       if (log.perfectDayAwarded) {
         log.perfectDayAwarded = false;
@@ -1061,15 +1215,39 @@
       return;
     }
 
+    const actual = clamp(Number(log.progress[questId]) || 0, 0, target);
+    if (target > 1 && actual <= 0) {
+      ui.nudgeQuestId = questId;
+      render();
+      setTimeout(() => { if (ui.nudgeQuestId === questId) ui.nudgeQuestId = null; }, 1200);
+      showToast(isZh()
+        ? '請先按 + 記錄完成量（達標獲 100% XP，未達標按比例計 XP）'
+        : 'Tap + to log quantity first (100% at target, proportional if partial)');
+      return;
+    }
+
+    let awardXp = quest.xp;
+    let awardStatXp = quest.statXp;
+    let partialPct = 100;
+    if (target > 1 && actual < target) {
+      const ratio = actual / target;
+      partialPct = Math.max(1, Math.round(ratio * 100));
+      awardXp = Math.max(5, Math.round(quest.xp * ratio));
+      awardStatXp = Math.max(4, Math.round(quest.statXp * ratio));
+    } else if (target <= 1) {
+      log.progress[questId] = 1;
+    }
+
     // Remove skipped marker if user comes back to complete it
     if (skipIdx >= 0) {
       log.skippedIds.splice(skipIdx, 1);
     }
 
     log.completedIds.push(questId);
-    state.totalXp += quest.xp;
-    state.statXp[quest.stat] = (state.statXp[quest.stat] || 0) + quest.statXp;
-    log.xpNet = (log.xpNet || 0) + quest.xp;
+    log.earnedXp[questId] = awardXp;
+    state.totalXp += awardXp;
+    state.statXp[quest.stat] = (state.statXp[quest.stat] || 0) + awardStatXp;
+    log.xpNet = (log.xpNet || 0) + awardXp;
 
     // Check Perfect Day (all active quests completed on this date)
     let perfectTriggered = false;
@@ -1079,6 +1257,9 @@
       log.xpNet += PERFECT_DAY_BONUS;
       perfectTriggered = true;
     }
+
+    ui.justCompletedQuestId = questId;
+    setTimeout(() => { if (ui.justCompletedQuestId === questId) ui.justCompletedQuestId = null; }, 560);
 
     const newLv = getLevelInfo().level;
     saveState();
@@ -1092,8 +1273,10 @@
       openPerfectDayModal();
     } else {
       playSfx('quest');
-      spawnFloatingXp(quest.xp);
-      showToast(`+${quest.xp} XP · ${STAT_META[quest.stat].en} +${quest.statXp}`);
+      spawnFloatingXp(awardXp);
+      showToast(partialPct < 100
+        ? (isZh() ? `按比例完成 (${partialPct}%) · +${awardXp} XP` : `Partial (${partialPct}%) · +${awardXp} XP`)
+        : `+${awardXp} XP · ${STAT_META[quest.stat].en} +${awardStatXp}`);
     }
   }
 
@@ -1261,19 +1444,42 @@
     const sq = ans.sleepQuality || 'fair';
     const exStyle = ans.exerciseStyle || 'light';
     const blocker = ans.biggestBlocker || 'phone';
+    const ageGroup = ans.ageGroup || '18-24';
+    const activity = ans.activityLevel || 'light';
+    const venue = ans.trainingVenue || 'home_none';
+    const bodyGoal = ans.bodyGoal || 'maintain';
+    const dietHabit = ans.dietHabit || 'irregular';
+    const waterCups = Number(ans.waterCups) || 5;
+    const studyGoal = ans.studyGoal || 'reading_habit';
+    const social = ans.socialConfidence || 'growing';
+    const bedTime = draft.bedTime || ans.bedTime || '23:30';
+    const wakeTime = draft.wakeTime || '07:00';
 
     const sqMod = sq === 'good' ? { d: 4, f: 2 } : (sq === 'poor' ? { d: -3, f: -2 } : { d: 0, f: 0 });
     const exMod = (exStyle === 'gym' || exStyle === 'cardio') ? 4 : (exStyle === 'none' ? -2 : 1);
+    const actMod = { sedentary: -4, light: 0, moderate: 3, active: 5 }[activity] || 0;
+    const venueMod = { home_none: 0, home_dumbbells: 2, outdoor: 2, gym: 4 }[venue] || 0;
+    const bodyMod = { lean: 1, muscle: 2, endurance: 2, maintain: 0 }[bodyGoal] || 0;
+    const dietMod = { sugary_snacks: -3, irregular: -2, balanced: 2, high_protein: 4 }[dietHabit] || 0;
+    const waterMod = waterCups >= 7 ? 2 : (waterCups <= 3 ? -2 : 0);
+    const bedHour = Number(String(bedTime).split(':')[0]);
+    const wakeHour = Number(String(wakeTime).split(':')[0]);
+    const scheduleMod = (bedHour >= 21 && bedHour <= 23 ? 2 : (bedHour >= 0 && bedHour <= 2 ? -3 : 0))
+      + (wakeHour >= 5 && wakeHour <= 7 ? 2 : (wakeHour >= 9 ? -2 : 0));
+    const studyWisMod = { exam_grades: 3, coding_skill: 4, language: 3, reading_habit: 2 }[studyGoal] || 2;
+    const studyFocMod = { exam_grades: 3, coding_skill: 3, language: 2, reading_habit: 1 }[studyGoal] || 1;
+    const ageWisMod = { under18: 0, '18-24': 1, '25-34': 2, '35+': 3 }[ageGroup] || 1;
+    const socialMod = { shy: -4, situational: -1, growing: 2, outgoing: 5 }[social] || 0;
     const blkMod = blocker === 'phone' ? { f: -2, d: 0 }
       : (blocker === 'procrastination' ? { f: 0, d: -2 }
       : (blocker === 'fatigue' ? { f: -1, d: -2 } : { f: 0, d: 0 }));
 
     const base = {
-      wisdom: clamp(22 + Math.round((ans.readingMinutes || 10) * 0.45) + cls.bonus.wisdom, 18, 55),
-      confidence: clamp(20 + (ans.confidenceLevel || 3) * 4 + cls.bonus.confidence, 18, 55),
-      strength: clamp(20 + (ans.exercisePerWeek || 2) * 4 + exMod + cls.bonus.strength, 18, 55),
-      discipline: clamp(18 + (ans.disciplineLevel || 3) * 4 + ((ans.sleepHours || 7) >= 7 ? 5 : 0) - Math.max(0, (ans.screenHours || 4) - 4) * 2 + sqMod.d + blkMod.d + cls.bonus.discipline, 16, 55),
-      focus: clamp(18 + (ans.focusLevel || 3) * 4 - Math.max(0, (ans.screenHours || 4) - 3) * 2 + sqMod.f + blkMod.f + cls.bonus.focus, 16, 55)
+      wisdom: clamp(20 + Math.round((ans.readingMinutes || 10) * 0.42) + studyWisMod + ageWisMod + cls.bonus.wisdom, 16, 58),
+      confidence: clamp(19 + (ans.confidenceLevel || 3) * 4 + socialMod + cls.bonus.confidence, 16, 58),
+      strength: clamp(18 + (ans.exercisePerWeek || 2) * 3 + exMod + actMod + venueMod + bodyMod + cls.bonus.strength, 16, 58),
+      discipline: clamp(17 + (ans.disciplineLevel || 3) * 4 + ((ans.sleepHours || 7) >= 7 ? 4 : -1) - Math.max(0, (ans.screenHours || 4) - 4) * 2 + sqMod.d + dietMod + waterMod + scheduleMod + blkMod.d + cls.bonus.discipline, 15, 58),
+      focus: clamp(17 + (ans.focusLevel || 3) * 4 - Math.max(0, (ans.screenHours || 4) - 3) * 2 + sqMod.f + studyFocMod + blkMod.f + cls.bonus.focus, 15, 58)
     };
     const gain = draft.intensity === 'intense' ? 42 : (draft.intensity === 'balanced' ? 36 : 28);
     const projected = {};
@@ -1285,41 +1491,61 @@
       projected[k] = clamp(base[k] + gain + goalBoost, 50, 98);
     });
 
-    // Build tailored quest list incorporating goals, baseline, sleep/exercise style & blocker
+    // Build tailored quest list from blueprint pool using all onboarding signals
     const count = draft.intensity === 'steady' ? 4 : (draft.intensity === 'balanced' ? 5 : 6);
     const orderedIds = ['q_morning'];
-    if (blocker === 'phone') orderedIds.push('q_detox', 'q_focus');
-    else if (blocker === 'procrastination') orderedIds.push('q_posture', 'q_focus');
-    else if (blocker === 'fatigue') orderedIds.push('q_walk', 'q_detox');
+
+    if (blocker === 'phone') orderedIds.push('q_detox', 'q_no_phone_am', 'q_focus');
+    else if (blocker === 'procrastination') orderedIds.push('q_posture', 'q_focus_lock', 'q_focus');
+    else if (blocker === 'fatigue') orderedIds.push('q_walk', 'q_stretch', 'q_water');
     else orderedIds.push('q_journal', 'q_reading');
 
-    if (sq === 'poor') orderedIds.push('q_detox');
-    if (exStyle === 'none') orderedIds.push('q_walk');
-    else if (exStyle === 'gym' || exStyle === 'cardio' || draft.goals.includes('fitness') || (ans.exercisePerWeek || 0) < 3) orderedIds.push('q_workout');
+    if (dietHabit === 'sugary_snacks') orderedIds.push('q_no_sugar', 'q_water');
+    else if (dietHabit === 'irregular') orderedIds.push('q_clean_meal', 'q_water');
+    if (waterCups < 7) orderedIds.push('q_water');
 
-    orderedIds.push('q_journal');
-    if (draft.goals.includes('focus') || (ans.screenHours || 0) >= 4) orderedIds.push('q_focus');
-    if (draft.goals.includes('reading') || (ans.readingMinutes || 0) < 15) orderedIds.push('q_reading');
-    if (draft.goals.includes('discipline') || (ans.screenHours || 0) >= 4) orderedIds.push('q_detox');
-    if (draft.goals.includes('confidence')) orderedIds.push('q_posture');
-    orderedIds.push('q_walk', 'q_workout', 'q_focus', 'q_reading', 'q_detox');
+    if (venue === 'gym') orderedIds.push('q_workout', 'q_squats');
+    else if (venue === 'outdoor' || exStyle === 'cardio') orderedIds.push('q_run', 'q_walk');
+    else if (venue === 'home_dumbbells') orderedIds.push('q_pushups', 'q_workout');
+    else if (exStyle === 'none' || activity === 'sedentary') orderedIds.push('q_walk', 'q_stretch');
+    else orderedIds.push('q_pushups', 'q_workout');
+
+    if (sq === 'poor' || bedHour >= 0) orderedIds.push('q_bedtime', 'q_detox');
+
+    if (studyGoal === 'coding_skill') orderedIds.push('q_skill_project', 'q_study_block');
+    else if (studyGoal === 'language') orderedIds.push('q_vocab', 'q_reading');
+    else if (studyGoal === 'exam_grades') orderedIds.push('q_study_block', 'q_review_notes');
+    else orderedIds.push('q_reading', 'q_book_summary');
+
+    if (social === 'shy' || social === 'situational') orderedIds.push('q_social_hi', 'q_comfort_zone');
+    else orderedIds.push('q_journal', 'q_gratitude');
+
+    if (draft.intensity === 'intense') {
+      orderedIds.unshift('q_deep_90');
+      orderedIds.push('q_cold_shower', 'q_run');
+    }
+
+    if (draft.goals.includes('focus')) orderedIds.push('q_focus', 'q_pomo_2');
+    if (draft.goals.includes('fitness')) orderedIds.push('q_workout', 'q_pushups');
+    if (draft.goals.includes('reading')) orderedIds.push('q_reading', 'q_deep_read');
+    if (draft.goals.includes('discipline')) orderedIds.push('q_detox', 'q_bedtime');
+    if (draft.goals.includes('confidence')) orderedIds.push('q_posture', 'q_journal');
+
+    orderedIds.push('q_walk', 'q_workout', 'q_focus', 'q_reading', 'q_detox', 'q_journal', 'q_posture');
+
+    const availableMap = {};
+    QUEST_BLUEPRINTS.forEach((bp) => { availableMap[bp.id] = bp; });
 
     const uniqueIds = [];
     orderedIds.forEach((id) => {
-      if (!uniqueIds.includes(id) && uniqueIds.length < count) uniqueIds.push(id);
+      if (availableMap[id] && !uniqueIds.includes(id) && uniqueIds.length < count) {
+        uniqueIds.push(id);
+      }
     });
 
     const quests = uniqueIds.map((id) => {
-      const bp = QUEST_BLUEPRINTS.find((q) => q.id === id) || QUEST_BLUEPRINTS[0];
-      return {
-        id: bp.id,
-        titleZh: bp.titleZh,
-        titleEn: bp.titleEn,
-        stat: bp.stat,
-        xp: bp.xp,
-        statXp: bp.statXp,
-        tag: bp.tag
-      };
+      const bp = availableMap[id] || QUEST_BLUEPRINTS[0];
+      return Object.assign({}, bp);
     });
 
     return { base, projected, quests };
@@ -1342,14 +1568,20 @@
       name: (d.name || '').trim() || 'Challenger',
       classId: d.classId,
       avatar: d.avatar === 'female' ? 'female' : 'male',
-      wakeTime: d.wakeTime,
+      wakeTime: d.wakeTime || '07:00',
+      bedTime: d.bedTime || d.answers.bedTime || '23:30',
       intensity: d.intensity,
       goals: d.goals.slice(),
-      onboardingAnswers: Object.assign({}, d.answers),
+      onboardingAnswers: Object.assign({}, d.answers, {
+        bedTime: d.bedTime || d.answers.bedTime || '23:30'
+      }),
       healthBaseline: {
         steps: Number(d.healthSteps) || 5500,
         sleepHours: Number(d.answers.sleepHours) || 7,
-        workoutsPerWeek: Number(d.answers.exercisePerWeek) || 2
+        workoutsPerWeek: Number(d.answers.exercisePerWeek) || 2,
+        source: 'manual',
+        importedAt: null,
+        dataDateRange: ''
       }
     };
     state.programStartDate = today;
@@ -1359,12 +1591,21 @@
     state.projectedStats = projected;
     state.quests = quests;
     state.settings.hardMode = Boolean(d.hardMode);
+    const remTime = d.reminderTime || '21:00';
+    const remEnabled = d.reminderEnabled !== false;
+    state.settings.reminderTime = remTime;
+    state.settings.reminderEnabled = remEnabled;
+    if (state.settings.reminders && state.settings.reminders.evening) {
+      state.settings.reminders.evening.time = remTime;
+      state.settings.reminders.evening.enabled = remEnabled;
+    }
     if (!state.cards.collectedIds.length) {
       state.cards.collectedIds.push(CARDS[0].id);
       state.cards.pinnedCardId = CARDS[0].id;
     }
 
     saveState();
+    if (typeof scheduleReminders === 'function') scheduleReminders();
     playSfx('perfect');
     ui.tab = 'home';
     ui.subView = 'main';
@@ -1403,7 +1644,8 @@
     s.lastActiveDate = today;
     s.baselineStats = { wisdom: 30, confidence: 29, strength: 33, discipline: 34, focus: 31 };
     s.projectedStats = { wisdom: 72, confidence: 71, strength: 78, discipline: 80, focus: 77 };
-    s.quests = QUEST_BLUEPRINTS.slice(0, 5).map((q) => Object.assign({}, q));
+    const demoIds = ['q_morning', 'q_pushups', 'q_focus', 'q_reading', 'q_water'];
+    s.quests = demoIds.map((id) => Object.assign({}, QUEST_BLUEPRINTS.find((q) => q.id === id) || QUEST_BLUEPRINTS[0]));
 
     for (let i = 0; i < 11; i++) {
       const d = addDays(start, i);
@@ -1635,8 +1877,8 @@
 
     syncWakeLock();
 
-    // 5. Reminder check (once per minute at :00)
-    if (state.settings.reminderEnabled && new Date().getSeconds() === 0) {
+    // 5. Reminder check (once per minute at :00 as fallback to setTimeout timers)
+    if (new Date().getSeconds() === 0) {
       checkScheduledReminder();
     }
   }
@@ -1646,27 +1888,176 @@
     if (el) el.textContent = value;
   }
 
+  const REMINDER_SLOTS = [
+    { key: 'morning', zh: '早間啟動提醒', en: 'Morning Kickoff' },
+    { key: 'afternoon', zh: '午間檢查提醒', en: 'Afternoon Check-in' },
+    { key: 'evening', zh: '晚間日常提醒', en: 'Evening Reminder' },
+    { key: 'unfinishedAlert', zh: '任務未完成提醒', en: 'Unfinished Quests Alert' },
+    { key: 'streakRiskAlert', zh: '連勝危機警告 (<2項)', en: 'Streak Risk Alert (<2 done)' }
+  ];
+
+  let reminderTimerIds = [];
+
+  function ensureRemindersShape() {
+    if (!state.settings.reminders || typeof state.settings.reminders !== 'object') {
+      state.settings.reminders = createEmptyState().settings.reminders;
+    }
+    const r = state.settings.reminders;
+    if (!r.lastSent || typeof r.lastSent !== 'object') r.lastSent = {};
+    const defaults = createEmptyState().settings.reminders;
+    REMINDER_SLOTS.forEach((s) => {
+      if (!r[s.key] || typeof r[s.key] !== 'object') {
+        r[s.key] = Object.assign({}, defaults[s.key]);
+      }
+    });
+    return r;
+  }
+
+  function scheduleReminders() {
+    reminderTimerIds.forEach((id) => clearTimeout(id));
+    reminderTimerIds = [];
+    const r = ensureRemindersShape();
+    const now = new Date();
+
+    REMINDER_SLOTS.forEach((slot) => {
+      const cfg = r[slot.key];
+      if (!cfg || !cfg.enabled || !cfg.time) return;
+      const parts = String(cfg.time).split(':');
+      const hh = Number(parts[0]);
+      const mm = Number(parts[1]);
+      if (!Number.isFinite(hh) || !Number.isFinite(mm)) return;
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
+      if (target.getTime() <= now.getTime()) {
+        target.setDate(target.getDate() + 1);
+      }
+      const delayMs = target.getTime() - now.getTime();
+      if (delayMs > 0 && delayMs <= 86400000 + 60000) {
+        const tid = setTimeout(() => {
+          fireScheduledSlot(slot.key);
+        }, delayMs);
+        reminderTimerIds.push(tid);
+      }
+    });
+  }
+
+  function getNextReminderSummary() {
+    const r = ensureRemindersShape();
+    const now = new Date();
+    let best = null;
+    REMINDER_SLOTS.forEach((slot) => {
+      const cfg = r[slot.key];
+      if (!cfg || !cfg.enabled || !cfg.time) return;
+      const [hh, mm] = String(cfg.time).split(':').map(Number);
+      if (!Number.isFinite(hh) || !Number.isFinite(mm)) return;
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0, 0);
+      if (target.getTime() <= now.getTime()) target.setDate(target.getDate() + 1);
+      const diffMin = Math.max(1, Math.round((target.getTime() - now.getTime()) / 60000));
+      if (!best || diffMin < best.diffMin) {
+        best = { slot, time: cfg.time, diffMin };
+      }
+    });
+    return best;
+  }
+
+  function fireScheduledSlot(slotKey) {
+    if (!state.onboarded) return;
+    const r = ensureRemindersShape();
+    const today = todayStr();
+    if (r.lastSent[slotKey] === today) return;
+
+    const log = getDayLog(today);
+    const doneCount = (log.completedIds || []).length;
+    const totalCount = (state.quests || []).length;
+
+    if (slotKey === 'unfinishedAlert' && totalCount > 0 && doneCount >= totalCount) return;
+    if (slotKey === 'streakRiskAlert' && doneCount >= 2) return;
+
+    r.lastSent[slotKey] = today;
+    saveState();
+
+    const zh = isZh();
+    const msgs = {
+      morning: [
+        zh ? 'Life Reset · 早安啟動' : 'Life Reset · Morning Kickoff',
+        zh ? '新一日開始！先完成頭 1-2 項微任務建立動能。' : 'New day started! Clear your first 1-2 quests for momentum.'
+      ],
+      afternoon: [
+        zh ? 'Life Reset · 午間檢查' : 'Life Reset · Midday Check',
+        zh ? `今日已完成 ${doneCount}/${totalCount} 項任務，繼續推進！` : `Progress today: ${doneCount}/${totalCount} quests cleared.`
+      ],
+      evening: [
+        zh ? 'Life Reset · 晚間提醒' : 'Life Reset · Evening Check-in',
+        zh ? `今日進度 ${doneCount}/${totalCount}，趁睡前收尾拎滿 XP！` : `${doneCount}/${totalCount} done today. Wrap up before bed for full XP!`
+      ],
+      unfinishedAlert: [
+        zh ? 'Life Reset · 尚有未完成任務' : 'Life Reset · Unfinished Quests',
+        zh ? `今日仲有 ${Math.max(0, totalCount - doneCount)} 項未完成，把握時間清零拿 Perfect Day +50 XP！` : `${Math.max(0, totalCount - doneCount)} quests remaining today. Push for Perfect Day +50 XP!`
+      ],
+      streakRiskAlert: [
+        zh ? 'Life Reset · 連勝危機警報' : 'Life Reset · Streak Risk Alert',
+        zh ? `今日只完成 ${doneCount}/2 項！再完成 ${Math.max(1, 2 - doneCount)} 項即可保住 ${getStreak()} 日連勝。` : `Only ${doneCount}/2 qualifying quests done! Clear ${Math.max(1, 2 - doneCount)} more to protect your streak.`
+      ]
+    };
+    const [title, body] = msgs[slotKey] || msgs.evening;
+    triggerAppNotification(title, body, { tag: `lr-${slotKey}` });
+    scheduleReminders();
+  }
+
   function checkScheduledReminder() {
+    const r = ensureRemindersShape();
     const now = new Date();
     const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     const today = todayStr();
-    if (hhmm === state.settings.reminderTime && state.settings.lastReminderSentDate !== today) {
-      state.settings.lastReminderSentDate = today;
-      saveState();
-      triggerAppNotification(
-        'Life Reset — Daily Check-in',
-        isZh() ? '仲未完成今日任務？記得趁今晚完成至少 2 項延續連勝！' : 'Keep your streak alive! Clear at least 2 quests today.'
-      );
-    }
+    REMINDER_SLOTS.forEach((slot) => {
+      const cfg = r[slot.key];
+      if (cfg && cfg.enabled && cfg.time === hhmm && r.lastSent[slot.key] !== today) {
+        fireScheduledSlot(slot.key);
+      }
+    });
   }
 
-  function triggerAppNotification(title, body) {
+  function triggerAppNotification(title, body, opts = {}) {
     showToast(`${title}: ${body}`);
-    if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-      try {
-        new Notification(title, { body, icon: './icons/icon-192.png' });
-      } catch (e) { /* Safari iOS requires installed PWA context for Notification */ }
+    const tag = opts.tag || 'life-reset-notif';
+    const zh = isZh();
+    const stamp = new Date().toTimeString().slice(0, 5);
+
+    if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') {
+      ui.lastNotifStatus = zh
+        ? `${stamp} · 瀏覽器未授權系統通知（已顯示頁內 Toast 提示）`
+        : `${stamp} · Browser permission not granted (shown as in-app toast)`;
+      if (ui.tab === 'tools' && ui.subView === 'settings') render();
+      return Promise.resolve(false);
     }
+
+    const payload = { body, icon: './icons/icon-192.png', badge: './icons/icon-192.png', tag };
+
+    const trySw = ('serviceWorker' in navigator && navigator.serviceWorker.getRegistration)
+      ? navigator.serviceWorker.getRegistration().then((reg) => {
+          if (reg && typeof reg.showNotification === 'function') {
+            return Promise.resolve(reg.showNotification(title, payload)).then(() => 'sw');
+          }
+          return null;
+        }).catch(() => null)
+      : Promise.resolve(null);
+
+    return trySw.then((channel) => {
+      if (channel === 'sw') {
+        ui.lastNotifStatus = zh ? `${stamp} · 已透過 Service Worker 彈出通知` : `${stamp} · Delivered via Service Worker`;
+        if (ui.tab === 'tools' && ui.subView === 'settings') render();
+        return true;
+      }
+      try {
+        new Notification(title, { body, icon: './icons/icon-192.png', tag });
+        ui.lastNotifStatus = zh ? `${stamp} · 已透過 Notification API 彈出通知` : `${stamp} · Delivered via Notification API`;
+        if (ui.tab === 'tools' && ui.subView === 'settings') render();
+        return true;
+      } catch (e) {
+        ui.lastNotifStatus = zh ? `${stamp} · 此裝置環境只支援已安裝 PWA 彈窗` : `${stamp} · Installed PWA context required on this browser`;
+        if (ui.tab === 'tools' && ui.subView === 'settings') render();
+        return false;
+      }
+    });
   }
 
   /* =========================================================================
@@ -1688,7 +2079,7 @@
   function openModal(innerHtml) {
     const root = document.getElementById('modal-root');
     if (!root) return;
-    root.innerHTML = `<div class="modal-backdrop" data-action="close-modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card">${innerHtml}</div></div>`;
+    root.innerHTML = `<div class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card">${innerHtml}</div></div>`;
   }
 
   function closeModal() {
@@ -1709,13 +2100,13 @@
   function openSheetModal(innerHtml) {
     const root = document.getElementById('modal-root');
     if (!root) return;
-    root.innerHTML = `<div class="modal-backdrop" data-action="close-modal-backdrop" role="dialog" aria-modal="true"><div class="modal-sheet">${innerHtml}</div></div>`;
+    root.innerHTML = `<div class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-sheet">${innerHtml}</div></div>`;
   }
 
   function openFullscreenModal(innerHtml) {
     const root = document.getElementById('modal-root');
     if (!root) return;
-    root.innerHTML = `<div class="modal-backdrop" data-action="close-modal-backdrop" role="dialog" aria-modal="true"><div class="modal-fullscreen">${innerHtml}</div></div>`;
+    root.innerHTML = `<div class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-fullscreen">${innerHtml}</div></div>`;
   }
 
   function renderParticlesHtml() {
@@ -1798,7 +2189,12 @@
     ui.editingQuestId = questId;
     const titleVal = existing ? (zh ? existing.titleZh : existing.titleEn) : '';
     const statVal = existing ? existing.stat : 'discipline';
+    const diffVal = existing ? getQuestDifficulty(existing) : 'medium';
+    const targetVal = existing ? getQuestTarget(existing) : 1;
+    const stepVal = existing ? getQuestStep(existing) : 1;
+    const unitVal = existing ? (zh ? (existing.unitZh || '次') : (existing.unitEn || 'done')) : (zh ? '次' : 'done');
     ui.qeStat = statVal;
+    ui.qeDifficulty = diffVal;
     const xpVal = existing ? existing.xp : 30;
 
     openSheetModal(`
@@ -1809,6 +2205,18 @@
         </div>
         <button class="icon-btn sm" data-action="close-modal" aria-label="${t('close')}">${icon('x', 16)}</button>
       </div>
+      ${!existing ? `
+        <div class="field">
+          <span class="field-label">${zh ? `從 ${QUEST_BLUEPRINTS.length} 種任務庫快速套用` : `Quick Fill from ${QUEST_BLUEPRINTS.length} Templates`}</span>
+          <div class="h-scroll-chips">
+            ${QUEST_BLUEPRINTS.map((bp) => `
+              <button type="button" class="chip" data-action="qe-pick-blueprint" data-id="${bp.id}">
+                ${statIcon(bp.stat, 12)} <span>${escapeHtml(zh ? bp.titleZh : bp.titleEn)}</span> <span class="muted-text">+${bp.xp}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
       <form id="quest-editor-form" class="card-stack">
         <div class="field">
           <label class="field-label" for="qe-title">${zh ? '任務名稱' : 'Quest Title'}</label>
@@ -1826,10 +2234,33 @@
           </div>
         </div>
         <div class="field">
-          <label class="field-label" for="qe-xp">XP (15 - 60)</label>
+          <span class="field-label">${zh ? '難度分級 (易 10-20 · 中 25-40 · 難 50-80)' : 'Difficulty (Easy 10-20 · Med 25-40 · Hard 50-80)'}</span>
+          <input id="qe-diff" type="hidden" name="difficulty" value="${diffVal}">
+          <div class="segmented">
+            <button type="button" class="seg-btn ${diffVal === 'easy' ? 'active' : ''}" data-action="qe-difficulty" data-val="easy">${zh ? '易 Easy' : 'Easy'}</button>
+            <button type="button" class="seg-btn ${diffVal === 'medium' ? 'active' : ''}" data-action="qe-difficulty" data-val="medium">${zh ? '中 Med' : 'Med'}</button>
+            <button type="button" class="seg-btn ${diffVal === 'hard' ? 'active' : ''}" data-action="qe-difficulty" data-val="hard">${zh ? '難 Hard' : 'Hard'}</button>
+          </div>
+        </div>
+        <div class="row-between">
+          <div class="field flex-1">
+            <label class="field-label" for="qe-target">${zh ? '目標數量' : 'Target'}</label>
+            <input id="qe-target" class="input" type="number" name="target" min="1" max="30000" value="${targetVal}" required>
+          </div>
+          <div class="field flex-1">
+            <label class="field-label" for="qe-step">${zh ? '每次 +/-' : 'Step'}</label>
+            <input id="qe-step" class="input" type="number" name="step" min="1" max="5000" value="${stepVal}" required>
+          </div>
+          <div class="field flex-1">
+            <label class="field-label" for="qe-unit">${zh ? '單位' : 'Unit'}</label>
+            <input id="qe-unit" class="input" name="unit" value="${escapeHtml(unitVal)}" maxlength="10" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="qe-xp">XP (10 - 80)</label>
           <div class="row-between">
             <button type="button" class="icon-btn" data-action="qe-xp-step" data-delta="-5" aria-label="-5 XP">-5</button>
-            <input id="qe-xp" class="input flex-1" type="number" name="xp" min="15" max="60" value="${xpVal}" style="text-align:center;font-weight:900;font-style:italic;" required>
+            <input id="qe-xp" class="input flex-1" type="number" name="xp" min="10" max="80" value="${xpVal}" style="text-align:center;font-weight:900;font-style:italic;" required>
             <button type="button" class="icon-btn" data-action="qe-xp-step" data-delta="5" aria-label="+5 XP">+5</button>
           </div>
         </div>
@@ -1934,12 +2365,12 @@
   function getQuestImage(q) {
     const text = `${q.id || ''} ${q.tag || ''} ${q.titleEn || ''} ${q.titleZh || ''}`.toLowerCase();
     if (/run|walk|step|cardio|步|跑/.test(text)) return './assets-v2/quest-running.jpg';
-    if (/pushup|workout|gym|lift|train|運動|訓練|掌上壓/.test(text)) return './assets-v2/quest-pushup.jpg';
+    if (/pushup|squat|workout|gym|lift|train|hiit|stretch|運動|訓練|掌上壓|深蹲|拉伸/.test(text)) return './assets-v2/quest-pushup.jpg';
     if (/read|book|study_book|閱讀|書/.test(text)) return './assets-v2/quest-reading.jpg';
-    if (/meditat|breath|冥想|呼吸/.test(text)) return './assets-v2/quest-meditation.jpg';
-    if (/wake|water|morning|hydrate|detox|scroll|起床|水|手機/.test(text)) return './assets-v2/quest-wake-water.jpg';
-    if (/focus|study|screen|專注|讀書/.test(text)) return './assets-v2/quest-focus-study.jpg';
-    if (/journal|diary|日記|覆盤/.test(text)) return './assets-v2/hero-night-city.jpg';
+    if (/meditat|breath|cold|冥想|呼吸|冷水/.test(text)) return './assets-v2/quest-meditation.jpg';
+    if (/wake|water|morning|hydrate|detox|scroll|bedtime|diet|sugar|meal|起床|水|手機|糖|餐|睡/.test(text)) return './assets-v2/quest-wake-water.jpg';
+    if (/focus|study|vocab|notes|project|pomo|inbox|專注|讀書|學習|詞彙|筆記/.test(text)) return './assets-v2/quest-focus-study.jpg';
+    if (/journal|diary|social|gratitude|voice|comfort|日記|覆盤|社交|感恩/.test(text)) return './assets-v2/hero-night-city.jpg';
     const byStat = {
       strength: './assets-v2/quest-pushup.jpg',
       wisdom: './assets-v2/quest-reading.jpg',
@@ -1994,11 +2425,35 @@
 
   function getLeagueSubTier(xp = state.totalXp) {
     const { current, next } = getLeagueInfo(xp);
-    if (!next) return 'I';
+    if (!next || current.hasSub === false) return 'I';
     const pct = (xp - current.minXp) / Math.max(1, next.minXp - current.minXp);
     if (pct >= 0.67) return 'I';
     if (pct >= 0.33) return 'II';
     return 'III';
+  }
+
+  function getEquippedSeasonReward(slot) {
+    const cos = (state.season && state.season.cosmetics) || {};
+    const id = cos[slot];
+    if (!id) return null;
+    return SEASON_REWARDS.find((r) => r.id === id) || null;
+  }
+
+  function getEquippedFrameClass() {
+    const rw = getEquippedSeasonReward('frameId');
+    return rw ? `frame-${rw.itemKey}` : '';
+  }
+
+  function getEquippedTitleText() {
+    const rw = getEquippedSeasonReward('titleId');
+    if (!rw) return '';
+    const raw = isZh() ? rw.titleZh : rw.titleEn;
+    return raw.replace(/^(稱號：|Title:\s*)/, '');
+  }
+
+  function getEquippedWallpaperSrc() {
+    const rw = getEquippedSeasonReward('wallpaperId');
+    return rw ? rw.art : '';
   }
 
   function renderNavIcon(name) {
@@ -2144,10 +2599,11 @@
   function renderTopBar() {
     const dayNum = getProgramDay();
     const streak = getStreak();
+    const frameCls = getEquippedFrameClass();
     return `
       <header class="top-bar">
         <button class="top-avatar-btn" data-action="open-profile" aria-label="Profile">
-          <img class="top-avatar-img" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}">
+          <img class="top-avatar-img ${frameCls}" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}">
           <div style="min-width:0;">
             <div class="top-player-name">${escapeHtml(state.profile.name)}</div>
             <div class="top-sub-day">D${dayNum}/66${state.settings.hardMode ? ' · HARD' : ''}</div>
@@ -2193,11 +2649,25 @@
         avatar: 'male',
         goals: ['focus', 'discipline'],
         wakeTime: '07:00',
+        bedTime: '23:30',
         intensity: 'balanced',
         hardMode: false,
         healthSteps: 5500,
+        reminderTime: '21:00',
+        reminderEnabled: true,
         answers: {
+          ageGroup: '18-24',
           lifestyle: 'student',
+          bodyGoal: 'maintain',
+          heightCm: 170,
+          weightKg: 62,
+          activityLevel: 'light',
+          trainingVenue: 'home_none',
+          dietHabit: 'irregular',
+          waterCups: 5,
+          bedTime: '23:30',
+          studyGoal: 'reading_habit',
+          socialConfidence: 'growing',
           sleepHours: 7,
           screenHours: 4,
           exercisePerWeek: 2,
@@ -2213,13 +2683,34 @@
     }
     const d = ui.onboardDraft;
     if (!d.avatar) d.avatar = 'male';
-    if (!d.answers.sleepQuality) d.answers.sleepQuality = 'fair';
-    if (!d.answers.exerciseStyle) d.answers.exerciseStyle = 'light';
-    if (!d.answers.biggestBlocker) d.answers.biggestBlocker = 'phone';
+    if (!d.bedTime) d.bedTime = '23:30';
+    if (!d.reminderTime) d.reminderTime = '21:00';
+    if (d.reminderEnabled === undefined) d.reminderEnabled = true;
+    const ansDefaults = {
+      ageGroup: '18-24',
+      lifestyle: 'student',
+      bodyGoal: 'maintain',
+      heightCm: 170,
+      weightKg: 62,
+      activityLevel: 'light',
+      trainingVenue: 'home_none',
+      dietHabit: 'irregular',
+      waterCups: 5,
+      bedTime: '23:30',
+      studyGoal: 'reading_habit',
+      socialConfidence: 'growing',
+      sleepQuality: 'fair',
+      exerciseStyle: 'light',
+      biggestBlocker: 'phone'
+    };
+    Object.keys(ansDefaults).forEach((k) => {
+      if (d.answers[k] === undefined) d.answers[k] = ansDefaults[k];
+    });
+
     const step = ui.onboardStep;
     const zh = isZh();
 
-    if (step === 9) {
+    if (step === 15) {
       return renderPaywallScreen(false);
     }
 
@@ -2248,7 +2739,7 @@
                 <span class="img-chip">${icon('zap', 12)} 5 RPG STATS</span>
                 <span class="img-chip">${icon('swords', 12)} BOSS TRIALS</span>
               </div>
-              <button class="cta-primary" data-action="ob-next">${zh ? '開始 66 日覺醒' : 'Begin Day 1 Setup'}</button>
+              <button class="cta-primary" data-action="ob-next">${zh ? '開始 66 日深度評估' : 'Begin 66-Day Assessment'}</button>
               <button class="btn btn-ghost btn-sm" style="margin:0 auto;" data-action="seed-demo">${zh ? '直接試用示範進度 (Day 12)' : 'Preview Demo Progress (Day 12)'}</button>
             </div>
           </div>
@@ -2256,14 +2747,30 @@
       `;
     }
 
-    const pct = Math.round((step / 8) * 100);
+    const TOTAL_STEPS = 14;
+    const pct = Math.round((step / TOTAL_STEPS) * 100);
+    const a = d.answers;
     let body = '';
+
+    const renderOptCards = (key, opts, gridClass = 'choice-grid') => `
+      <div class="${gridClass}">
+        ${opts.map((o) => `
+          <button type="button" class="choice-card ${a[key] === o.id ? 'selected' : ''}" data-action="ob-ans-pick" data-key="${key}" data-val="${o.id}">
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:13px;">${zh ? o.zh : o.en}</div>
+              ${o.subZh ? `<div class="muted-text" style="font-size:11px;margin-top:2px;">${zh ? o.subZh : o.subEn}</div>` : ''}
+            </div>
+            <span style="flex-shrink:0;">${a[key] === o.id ? icon('check', 16) : ''}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
 
     if (step === 1) {
       body = `
         <div>
           <div class="eyebrow eyebrow-brand">${zh ? '角色建立' : 'CHARACTER SETUP'}</div>
-          <h2 class="ob-question">${zh ? '你點稱呼自己？揀選角色與職業' : 'Choose your avatar, name & class'}</h2>
+          <h2 class="ob-question">${zh ? '揀選角色外觀、稱呼與職業' : 'Choose your avatar, name & class'}</h2>
         </div>
         <div class="avatar-pick-grid">
           <button type="button" class="avatar-pick-card ${d.avatar === 'male' ? 'selected' : ''}" data-action="ob-avatar" data-avatar="male">
@@ -2301,6 +2808,32 @@
         </div>
       `;
     } else if (step === 2) {
+      const ageOpts = [
+        { id: 'under18', zh: '18 歲以下', en: 'Under 18', subZh: '中學生節奏', subEn: 'Secondary school' },
+        { id: '18-24', zh: '18 - 24 歲', en: '18 - 24', subZh: '大專 / 初入職場', subEn: 'College / Early career' },
+        { id: '25-34', zh: '25 - 34 歲', en: '25 - 34', subZh: '事業衝刺期', subEn: 'Career builder' },
+        { id: '35+', zh: '35 歲以上', en: '35+', subZh: '平衡效能與健康', subEn: 'Peak longevity' }
+      ];
+      const roleOpts = [
+        { id: 'student', zh: '學生 Student', en: 'Student', subZh: '兼顧課業、專注與作息', subEn: 'Study, focus & energy' },
+        { id: 'worker', zh: '上班族 Working Pro', en: 'Working Pro', subZh: '在忙碌工時後維持訓練', subEn: 'Consistency around work' },
+        { id: 'creator', zh: '創作者 / 自由工作者', en: 'Creator / Freelancer', subZh: '自訂節奏、高強度產出', subEn: 'Self-structured deep work' }
+      ];
+      body = `
+        <div>
+          <div class="eyebrow eyebrow-brand">${zh ? '背景與生活節奏' : 'AGE & LIFESTYLE'}</div>
+          <h2 class="ob-question">${zh ? '你目前處於邊個年齡層同生活階段？' : 'What is your age group & daily role?'}</h2>
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '年齡層' : 'Age Group'}</span>
+          ${renderOptCards('ageGroup', ageOpts, 'choice-grid-2')}
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '日常身份' : 'Daily Role'}</span>
+          ${renderOptCards('lifestyle', roleOpts)}
+        </div>
+      `;
+    } else if (step === 3) {
       body = `
         <div class="ob-strip-img">
           <img src="./assets-v2/hero-night-city.jpg" alt="">
@@ -2328,123 +2861,106 @@
           }).join('')}
         </div>
       `;
-    } else if (step === 3) {
-      const a = d.answers;
+    } else if (step === 4) {
+      const bodyOpts = [
+        { id: 'lean', zh: '減脂塑形', en: 'Lean & Cut', subZh: '步數＋控糖＋有氧', subEn: 'Steps + clean diet' },
+        { id: 'muscle', zh: '增肌變壯', en: 'Build Muscle', subZh: '力量組數＋高蛋白', subEn: 'Strength + protein' },
+        { id: 'endurance', zh: '提升耐力體能', en: 'Stamina & Cardio', subZh: '跑步心肺＋恢復', subEn: 'Running + mobility' },
+        { id: 'maintain', zh: '維持健康活力', en: 'Stay Energized', subZh: '規律活動與伸展', subEn: 'Steady movement' }
+      ];
+      const actOpts = [
+        { id: 'sedentary', zh: '久坐為主（每日少於 4,000 步）', en: 'Mostly sedentary (<4,000 steps/day)' },
+        { id: 'light', zh: '輕度活動（步行或偶爾活動）', en: 'Lightly active (walking / casual)' },
+        { id: 'moderate', zh: '中等活躍（每週規律運動 2-3 次）', en: 'Moderately active (2-3 sessions/wk)' },
+        { id: 'active', zh: '高度活躍（每週訓練 4 次以上）', en: 'Very active (4+ workouts/wk)' }
+      ];
       body = `
         <div>
-          <div class="eyebrow eyebrow-brand">${zh ? '現況基線' : 'CURRENT BASELINE'}</div>
-          <h2 class="ob-question">${zh ? '誠實記錄你目前嘅日常節奏' : 'Map your current daily baseline'}</h2>
+          <div class="eyebrow eyebrow-brand">${zh ? '身體基線與活動量' : 'BODY & ACTIVITY'}</div>
+          <h2 class="ob-question">${zh ? '設定你嘅體態目標與目前活動量' : 'Set your body goal & activity level'}</h2>
         </div>
         <div class="field">
-          <label class="field-label" for="ob-life">${zh ? '目前身份 / 作息節奏' : 'Daily Role'}</label>
-          <select id="ob-life" class="select" data-ob-ans="lifestyle">
-            <option value="student" ${a.lifestyle === 'student' ? 'selected' : ''}>${zh ? '學生 Student' : 'Student'}</option>
-            <option value="worker" ${a.lifestyle === 'worker' ? 'selected' : ''}>${zh ? '上班族 Working Pro' : 'Working Professional'}</option>
-            <option value="creator" ${a.lifestyle === 'creator' ? 'selected' : ''}>${zh ? '自由工作者 / 創作者' : 'Creator / Freelancer'}</option>
-          </select>
+          <span class="field-label">${zh ? '身體目標' : 'Body Goal'}</span>
+          ${renderOptCards('bodyGoal', bodyOpts, 'choice-grid-2')}
         </div>
-        <div class="ob-slider-card">
-          <div class="row-between">
-            <label class="field-label" for="ob-sleep">${zh ? '平均睡眠時數' : 'Avg Sleep'}</label>
-            <span class="ob-slider-val" data-ob-val="sleepHours">${a.sleepHours}h</span>
+        <div class="row-between">
+          <div class="field flex-1">
+            <label class="field-label" for="ob-height">${zh ? '身高 (cm · 選填)' : 'Height (cm · opt)'}</label>
+            <input id="ob-height" class="input" type="number" min="120" max="230" value="${a.heightCm}" data-ob-ans-num="heightCm">
           </div>
-          <input id="ob-sleep" class="range-input" type="range" min="4" max="10" step="0.5" value="${a.sleepHours}" data-ob-range="sleepHours">
-        </div>
-        <div class="ob-slider-card">
-          <div class="row-between">
-            <label class="field-label" for="ob-screen">${zh ? '每日娛樂螢幕時間' : 'Daily Screen Time'}</label>
-            <span class="ob-slider-val" data-ob-val="screenHours">${a.screenHours}h</span>
+          <div class="field flex-1">
+            <label class="field-label" for="ob-weight">${zh ? '體重 (kg · 選填)' : 'Weight (kg · opt)'}</label>
+            <input id="ob-weight" class="input" type="number" min="30" max="200" value="${a.weightKg}" data-ob-ans-num="weightKg">
           </div>
-          <input id="ob-screen" class="range-input" type="range" min="1" max="10" step="1" value="${a.screenHours}" data-ob-range="screenHours">
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '目前日常活動量' : 'Current Activity Level'}</span>
+          ${renderOptCards('activityLevel', actOpts)}
+        </div>
+      `;
+    } else if (step === 5) {
+      const venueOpts = [
+        { id: 'home_none', zh: '居家零器材', en: 'Home (No Gear)', subZh: '掌上壓、深蹲、核心', subEn: 'Bodyweight only' },
+        { id: 'home_dumbbells', zh: '居家啞鈴 / 單槓', en: 'Home Dumbbells', subZh: '基礎負重訓練', subEn: 'Dumbbells / bands' },
+        { id: 'outdoor', zh: '戶外跑步 / 公園', en: 'Outdoor / Park', subZh: '慢跑、步數、街頭徒手', subEn: 'Running & outdoor' },
+        { id: 'gym', zh: '健身室全器材', en: 'Full Gym', subZh: '器械與自由重量', subEn: 'Full gym access' }
+      ];
+      const exOpts = [
+        { id: 'none', zh: '剛起步（由每日散步與伸展開始）', en: 'Starting fresh (walks & stretch)' },
+        { id: 'light', zh: '居家輕量徒手訓練', en: 'Light bodyweight sessions' },
+        { id: 'cardio', zh: '跑步 / 單車 / 球類心肺', en: 'Running / cycling / sports' },
+        { id: 'gym', zh: '系統重訓 / 高強度鍛鍊', en: 'Strength / high-intensity training' }
+      ];
+      body = `
+        <div>
+          <div class="eyebrow eyebrow-brand">${zh ? '訓練場地與頻率' : 'TRAINING VENUE'}</div>
+          <h2 class="ob-question">${zh ? '你平時喺邊度運動？每週想練幾多次？' : 'Where do you train & how often?'}</h2>
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '場地與器材' : 'Training Environment'}</span>
+          ${renderOptCards('trainingVenue', venueOpts, 'choice-grid-2')}
         </div>
         <div class="ob-slider-card">
           <div class="row-between">
-            <label class="field-label" for="ob-ex">${zh ? '每週運動次數' : 'Workouts / Week'}</label>
+            <label class="field-label" for="ob-ex">${zh ? '每週目標運動次數' : 'Workouts / Week'}</label>
             <span class="ob-slider-val" data-ob-val="exercisePerWeek">${a.exercisePerWeek}x</span>
           </div>
           <input id="ob-ex" class="range-input" type="range" min="0" max="7" step="1" value="${a.exercisePerWeek}" data-ob-range="exercisePerWeek">
         </div>
-        <div class="ob-slider-card">
-          <div class="row-between">
-            <label class="field-label" for="ob-read">${zh ? '每日閱讀分鐘' : 'Daily Reading'}</label>
-            <span class="ob-slider-val" data-ob-val="readingMinutes">${a.readingMinutes}m</span>
-          </div>
-          <input id="ob-read" class="range-input" type="range" min="0" max="60" step="5" value="${a.readingMinutes}" data-ob-range="readingMinutes">
+        <div class="field">
+          <span class="field-label">${zh ? '偏好訓練模式' : 'Preferred Style'}</span>
+          ${renderOptCards('exerciseStyle', exOpts)}
         </div>
       `;
-    } else if (step === 4) {
-      const a = d.answers;
-      const sleepOpts = [
-        { id: 'poor', zh: '經常夜瞓 / 醒後疲倦', en: 'Irregular / wake up tired' },
-        { id: 'fair', zh: '大致穩定，偶爾熬夜', en: 'Mostly steady, occasional late nights' },
-        { id: 'good', zh: '作息規律、精神充足', en: 'Consistent & restorative' }
-      ];
-      const exOpts = [
-        { id: 'none', zh: '暫無固定運動（由每日散步起步）', en: 'No routine yet (start with daily walks)' },
-        { id: 'light', zh: '伸展 / 居家輕量徒手', en: 'Light stretching / home bodyweight' },
-        { id: 'cardio', zh: '跑步 / 單車 / 球類心肺', en: 'Running / cycling / sports cardio' },
-        { id: 'gym', zh: '系統重訓 / 高強度鍛鍊', en: 'Strength training / high intensity' }
-      ];
-      const blockerOpts = [
-        { id: 'phone', zh: '夜晚或空檔無意識碌手機', en: 'Mindless phone scrolling & feeds' },
-        { id: 'procrastination', zh: '成日拖到最後一刻先郁手', en: 'Procrastination before starting' },
-        { id: 'fatigue', zh: '放學/放工後精力見底', en: 'Low energy after school or work' },
-        { id: 'noplan', zh: '冇清晰優先次序容易三分鐘熱度', en: 'No clear daily plan or structure' }
+    } else if (step === 6) {
+      const dietOpts = [
+        { id: 'sugary_snacks', zh: '常飲含糖飲料 / 宵夜零食', en: 'Frequent sugary drinks or snacks', subZh: '會自動配對「戒糖＋補水」任務', subEn: 'Adds zero-sugar & hydration quests' },
+        { id: 'irregular', zh: '三餐唔定時 / 外賣居多', en: 'Irregular meals / mostly takeout', subZh: '加強均衡餐食與補水紀錄', subEn: 'Focuses on steady clean meals' },
+        { id: 'balanced', zh: '大致均衡，偶爾放縱', en: 'Mostly balanced, occasional treats', subZh: '維持紀律與熱量意識', subEn: 'Maintain consistency' },
+        { id: 'high_protein', zh: '有意識控糖同補充足夠蛋白質', en: 'Clean eating & protein conscious', subZh: '強化體能與自律加成', subEn: 'Boosts discipline baseline' }
       ];
       body = `
         <div>
-          <div class="eyebrow eyebrow-brand">${zh ? '習慣診斷' : 'HABIT DIAGNOSTIC'}</div>
-          <h2 class="ob-question">${zh ? '進一步了解你嘅阻力同習慣類型' : 'Pinpoint your habits & friction'}</h2>
+          <div class="eyebrow eyebrow-brand">${zh ? '飲食與補水習慣' : 'DIET & HYDRATION'}</div>
+          <h2 class="ob-question">${zh ? '你而家嘅飲食同飲水習慣係點？' : 'How are your eating & hydration habits?'}</h2>
         </div>
         <div class="field">
-          <span class="field-label">${zh ? '1. 目前睡眠質素' : '1. Sleep Quality'}</span>
-          <div class="choice-grid">
-            ${sleepOpts.map((o) => `
-              <button type="button" class="choice-card ${a.sleepQuality === o.id ? 'selected' : ''}" data-action="ob-ans-pick" data-key="sleepQuality" data-val="${o.id}">
-                <span style="font-weight:700;font-size:13px;">${zh ? o.zh : o.en}</span>
-                <span>${a.sleepQuality === o.id ? icon('check', 16) : ''}</span>
-              </button>
-            `).join('')}
-          </div>
+          <span class="field-label">${zh ? '日常飲食模式' : 'Eating Pattern'}</span>
+          ${renderOptCards('dietHabit', dietOpts)}
         </div>
-        <div class="field">
-          <span class="field-label">${zh ? '2. 偏好運動模式' : '2. Preferred Training Style'}</span>
-          <div class="choice-grid">
-            ${exOpts.map((o) => `
-              <button type="button" class="choice-card ${a.exerciseStyle === o.id ? 'selected' : ''}" data-action="ob-ans-pick" data-key="exerciseStyle" data-val="${o.id}">
-                <span style="font-weight:700;font-size:13px;">${zh ? o.zh : o.en}</span>
-                <span>${a.exerciseStyle === o.id ? icon('check', 16) : ''}</span>
-              </button>
-            `).join('')}
+        <div class="ob-slider-card">
+          <div class="row-between">
+            <label class="field-label" for="ob-water">${zh ? '每日飲水杯數 (約 250ml/杯)' : 'Daily Water Intake (cups)'}</label>
+            <span class="ob-slider-val" data-ob-val="waterCups">${a.waterCups}${zh ? '杯' : 'c'}</span>
           </div>
-        </div>
-        <div class="field">
-          <span class="field-label">${zh ? '3. 最大阻礙係咩？' : '3. Biggest Daily Blocker'}</span>
-          <div class="choice-grid">
-            ${blockerOpts.map((o) => `
-              <button type="button" class="choice-card ${a.biggestBlocker === o.id ? 'selected' : ''}" data-action="ob-ans-pick" data-key="biggestBlocker" data-val="${o.id}">
-                <span style="font-weight:700;font-size:13px;">${zh ? o.zh : o.en}</span>
-                <span>${a.biggestBlocker === o.id ? icon('check', 16) : ''}</span>
-              </button>
-            `).join('')}
-          </div>
+          <input id="ob-water" class="range-input" type="range" min="2" max="12" step="1" value="${a.waterCups}" data-ob-range="waterCups">
         </div>
       `;
-    } else if (step === 5) {
-      const blk = d.answers.biggestBlocker || 'phone';
-      const blkMsgZh = {
-        phone: '針對「無意識碌手機」，系統會優先安排睡前減幕與 25 分鐘 Focus Lock，用環境隔絕代替硬撐。',
-        procrastination: '針對「拖延起步」，系統會把首項任務縮細至 5 分鐘可完成動作，降低啟動摩擦。',
-        fatigue: '針對「精力不足」，系統會從早起補水與輕量步行建立能量曲線，再逐步加壓。',
-        noplan: '針對「缺乏結構」，系統把每日固定為 4-6 項清晰任務，完成 ≥2 項即可守住連勝。'
-      }[blk];
-      const blkMsgEn = {
-        phone: 'To counter mindless scrolling, your plan prioritizes evening screen limits and 25m Focus Lock blocks.',
-        procrastination: 'To beat procrastination, your morning quests shrink startup friction to small immediate wins.',
-        fatigue: 'To fix low energy, your baseline pairs hydration and walking cues before heavier workouts.',
-        noplan: 'To remove guesswork, your day locks into 4-6 concrete quests where clearing ≥2 keeps your streak.'
-      }[blk];
-
+    } else if (step === 7) {
+      const actLabel = { sedentary: zh ? '低活動起步' : 'low-activity start', light: zh ? '輕量節奏' : 'light baseline', moderate: zh ? '中等活躍' : 'moderate pace', active: zh ? '高活躍度' : 'active baseline' }[a.activityLevel] || '';
+      const dietNote = a.dietHabit === 'sugary_snacks'
+        ? (zh ? '加上你揀咗減少含糖飲食，前 14 日嘅穩定執行最關鍵。' : 'Pairing that with trimming added sugar makes the first 14 days pivotal.')
+        : (zh ? '配合每日補水與固定觸發點，大腦好快會適應新節奏。' : 'Pairing hydration cues with fixed triggers locks in your new loop.');
       body = `
         <div class="ob-insight-hero">
           <img src="./assets-v2/quest-meditation.jpg" alt="">
@@ -2459,7 +2975,7 @@
             <span class="eyebrow">${zh ? '行為自動化指數' : 'AUTOMATICITY CURVE'}</span>
             <span class="badge-pill badge-accent">DAY 1 → 66</span>
           </div>
-          <svg viewBox="0 0 320 120" width="100%" height="120" aria-label="66 day habit automaticity curve">
+          <svg viewBox="0 0 320 124" width="100%" height="124" aria-label="66 day habit automaticity curve">
             <line x1="20" y1="100" x2="305" y2="100" stroke="#2A2A2F" stroke-width="1"/>
             <line x1="95" y1="14" x2="95" y2="100" stroke="#2A2A2F" stroke-dasharray="3 3"/>
             <line x1="195" y1="14" x2="195" y2="100" stroke="#2A2A2F" stroke-dasharray="3 3"/>
@@ -2469,29 +2985,133 @@
             <circle cx="95" cy="70" r="4" fill="#FF6A00"/>
             <circle cx="195" cy="34" r="4" fill="#E8B84B"/>
             <circle cx="295" cy="18" r="5" fill="#3DDC74"/>
-            <text x="20" y="114" fill="#8C8B94" font-size="9">D1</text>
-            <text x="86" y="114" fill="#8C8B94" font-size="9">D21</text>
-            <text x="186" y="114" fill="#8C8B94" font-size="9">D42</text>
-            <text x="284" y="114" fill="#3DDC74" font-size="9" font-weight="bold">D66</text>
+            <text x="20" y="116" fill="#8C8B94" font-size="9">D1</text>
+            <text x="86" y="116" fill="#8C8B94" font-size="9">D21</text>
+            <text x="186" y="116" fill="#8C8B94" font-size="9">D42</text>
+            <text x="284" y="116" fill="#3DDC74" font-size="9" font-weight="bold">D66</text>
           </svg>
           <p class="sub-text" style="margin:0;font-size:13px;">
             ${zh
-              ? '心理學研究顯示，新習慣平均約需 66 日先會由「靠意志力硬撐」轉化為自然反應。頭 21 日阻力最大，但只要每日守住最少 2 項任務，大腦迴路就會喺第 6-9 週逐步穩定。'
-              : 'Habit psychology shows new behaviors take around 66 days on average to shift from effortful willpower to automatic routine. Clearing just ≥2 quests daily protects momentum through the Day 21 dip.'}
+              ? `行為心理學研究顯示，新習慣平均需約 66 日先會由「意志力硬撐」變為自動反應。以你目前嘅${actLabel}，只要頭 21 日每日完成最少 2 項任務，就可以安全跨過撞牆期。${dietNote}`
+              : `Habit research shows new behaviors average ~66 days to become automatic. From your ${actLabel}, clearing at least 2 quests/day carries you past the Day 21 friction dip. ${dietNote}`}
           </p>
         </div>
 
-        <div class="card card-stack" style="border-color:rgba(255,106,0,0.4);">
-          <div class="row-start" style="color:var(--brand);">${icon('brain', 16)}<strong style="font-size:13px;">${zh ? '為你度身訂造嘅突破策略' : 'Your Counter-Friction Strategy'}</strong></div>
-          <p class="muted-text" style="margin:0;color:var(--ink-2);line-height:1.45;">${zh ? blkMsgZh : blkMsgEn}</p>
+        <div class="ob-curve-card">
+          <div class="eyebrow eyebrow-gold">${zh ? '習慣迴路三部曲' : 'HABIT LOOP MECHANIC'}</div>
+          <svg viewBox="0 0 320 62" width="100%" height="62" aria-label="Cue Action Reward loop">
+            <rect x="6" y="10" width="88" height="42" rx="10" fill="#1A1A1E" stroke="#2A2A2F"/>
+            <text x="50" y="29" text-anchor="middle" fill="#FF6A00" font-size="10" font-weight="bold">1. CUE</text>
+            <text x="50" y="43" text-anchor="middle" fill="#F7F2EA" font-size="9">${zh ? '固定觸發時間' : 'Fixed Time'}</text>
+            <path d="M98,31 L110,31" stroke="#FF6A00" stroke-width="2"/>
+            <polygon points="109,27 115,31 109,35" fill="#FF6A00"/>
+            <rect x="116" y="10" width="88" height="42" rx="10" fill="#1A1A1E" stroke="#FF6A00"/>
+            <text x="160" y="29" text-anchor="middle" fill="#F3EDE2" font-size="10" font-weight="bold">2. QUEST</text>
+            <text x="160" y="43" text-anchor="middle" fill="#F7F2EA" font-size="9">${zh ? '可量化目標' : 'Target Rep'}</text>
+            <path d="M208,31 L220,31" stroke="#3DDC74" stroke-width="2"/>
+            <polygon points="219,27 225,31 219,35" fill="#3DDC74"/>
+            <rect x="226" y="10" width="88" height="42" rx="10" fill="#1A1A1E" stroke="#E8B84B"/>
+            <text x="270" y="29" text-anchor="middle" fill="#E8B84B" font-size="10" font-weight="bold">3. XP + STREAK</text>
+            <text x="270" y="43" text-anchor="middle" fill="#F7F2EA" font-size="9">${zh ? '即時正回饋' : 'Instant Reward'}</text>
+          </svg>
         </div>
       `;
-    } else if (step === 6) {
-      const a = d.answers;
+    } else if (step === 8) {
+      const sleepOpts = [
+        { id: 'poor', zh: '經常夜瞓 / 醒後疲倦', en: 'Irregular / wake up tired' },
+        { id: 'fair', zh: '大致穩定，偶爾熬夜', en: 'Mostly steady, occasional late nights' },
+        { id: 'good', zh: '作息規律、精神充足', en: 'Consistent & restorative' }
+      ];
       body = `
         <div>
-          <div class="eyebrow eyebrow-brand">${zh ? '自評與強度' : 'SELF RATING & INTENSITY'}</div>
-          <h2 class="ob-question">${zh ? '設定初始屬性同挑戰規則' : 'Set your starting rules'}</h2>
+          <div class="eyebrow eyebrow-brand">${zh ? '作息與睡眠' : 'SLEEP & SCHEDULE'}</div>
+          <h2 class="ob-question">${zh ? '設定起床與就寢時間目標' : 'Set your wake & bedtime rhythm'}</h2>
+        </div>
+        <div class="row-between">
+          <div class="field flex-1">
+            <label class="field-label" for="ob-wake">${zh ? '目標起床時間' : 'Target Wake'}</label>
+            <input id="ob-wake" class="input" type="time" value="${d.wakeTime}" data-ob-field="wakeTime">
+          </div>
+          <div class="field flex-1">
+            <label class="field-label" for="ob-bed">${zh ? '目標就寢時間' : 'Target Bedtime'}</label>
+            <input id="ob-bed" class="input" type="time" value="${d.bedTime}" data-ob-field="bedTime">
+          </div>
+        </div>
+        <div class="ob-slider-card">
+          <div class="row-between">
+            <label class="field-label" for="ob-sleep">${zh ? '目前平均睡眠時數' : 'Current Avg Sleep'}</label>
+            <span class="ob-slider-val" data-ob-val="sleepHours">${a.sleepHours}h</span>
+          </div>
+          <input id="ob-sleep" class="range-input" type="range" min="4" max="10" step="0.5" value="${a.sleepHours}" data-ob-range="sleepHours">
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '目前睡眠質素' : 'Current Sleep Quality'}</span>
+          ${renderOptCards('sleepQuality', sleepOpts)}
+        </div>
+      `;
+    } else if (step === 9) {
+      const blockerOpts = [
+        { id: 'phone', zh: '夜晚或空檔無意識碌手機', en: 'Mindless phone scrolling & feeds' },
+        { id: 'procrastination', zh: '成日拖到最後一刻先郁手', en: 'Procrastination before starting' },
+        { id: 'fatigue', zh: '放學/放工後精力見底', en: 'Low energy after school or work' },
+        { id: 'noplan', zh: '冇清晰優先次序容易三分鐘熱度', en: 'No clear daily plan or structure' }
+      ];
+      body = `
+        <div>
+          <div class="eyebrow eyebrow-brand">${zh ? '屏幕干擾與阻力診斷' : 'SCREEN & FRICTION'}</div>
+          <h2 class="ob-question">${zh ? '每日睇幾多屏幕？最大阻礙係咩？' : 'Screen time & biggest daily blocker'}</h2>
+        </div>
+        <div class="ob-slider-card">
+          <div class="row-between">
+            <label class="field-label" for="ob-screen">${zh ? '每日娛樂螢幕時間' : 'Daily Leisure Screen Time'}</label>
+            <span class="ob-slider-val" data-ob-val="screenHours">${a.screenHours}h</span>
+          </div>
+          <input id="ob-screen" class="range-input" type="range" min="1" max="10" step="1" value="${a.screenHours}" data-ob-range="screenHours">
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '最大阻礙係咩？' : 'Biggest Daily Blocker'}</span>
+          ${renderOptCards('biggestBlocker', blockerOpts)}
+        </div>
+      `;
+    } else if (step === 10) {
+      const studyOpts = [
+        { id: 'exam_grades', zh: '學業 / 公開試成績突破', en: 'Exam & academic mastery', subZh: '配對專注複習與筆記整理', subEn: 'Study blocks & note reviews' },
+        { id: 'coding_skill', zh: '程式 / 職場技能提升', en: 'Coding & technical skill', subZh: '配對深度專案練習', subEn: 'Deep skill-building blocks' },
+        { id: 'language', zh: '英文 / 外語能力提升', en: 'Language fluency', subZh: '配對每日詞彙與閱讀輸入', subEn: 'Daily vocab & reading' },
+        { id: 'reading_habit', zh: '建立每日閱讀與思考習慣', en: 'Daily reading & reflection', subZh: '配對書摘與頁數打卡', subEn: 'Pages & book summaries' }
+      ];
+      body = `
+        <div>
+          <div class="eyebrow eyebrow-brand">${zh ? '學習與智慧成長' : 'LEARNING & WISDOM'}</div>
+          <h2 class="ob-question">${zh ? '你想喺未來 66 日精進邊類學習？' : 'What learning goal do you want to master?'}</h2>
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '學習方向' : 'Learning Focus'}</span>
+          ${renderOptCards('studyGoal', studyOpts)}
+        </div>
+        <div class="ob-slider-card">
+          <div class="row-between">
+            <label class="field-label" for="ob-read">${zh ? '每日目標閱讀 / 自學時間' : 'Daily Reading / Study'}</label>
+            <span class="ob-slider-val" data-ob-val="readingMinutes">${a.readingMinutes}m</span>
+          </div>
+          <input id="ob-read" class="range-input" type="range" min="0" max="60" step="5" value="${a.readingMinutes}" data-ob-range="readingMinutes">
+        </div>
+      `;
+    } else if (step === 11) {
+      const socialOpts = [
+        { id: 'shy', zh: '比較慢熱，對陌生交流會緊張', en: 'Introverted, nervous around new people', subZh: '從低壓力微笑/問候微挑戰起步', subEn: 'Starts with gentle micro-challenges' },
+        { id: 'situational', zh: '熟人傾到計，場合陌生就退縮', en: 'Comfortable with friends, hesitant in groups' },
+        { id: 'growing', zh: '願意主動表達，想再提升氣場', en: 'Willing to speak up & build presence' },
+        { id: 'outgoing', zh: '樂於社交，想把自信帶落作品與行動', en: 'Outgoing, ready to channel into execution' }
+      ];
+      body = `
+        <div>
+          <div class="eyebrow eyebrow-brand">${zh ? '社交自信與能力自評' : 'CONFIDENCE & SELF-RATING'}</div>
+          <h2 class="ob-question">${zh ? '評估你嘅社交自信同三項核心狀態' : 'Rate your social confidence & core traits'}</h2>
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '社交與自我表達' : 'Social Confidence'}</span>
+          ${renderOptCards('socialConfidence', socialOpts)}
         </div>
         <div class="ob-slider-card">
           <div class="row-between">
@@ -2514,22 +3134,19 @@
           </div>
           <input id="ob-dis" class="range-input" type="range" min="1" max="5" value="${a.disciplineLevel}" data-ob-range="disciplineLevel">
         </div>
-        <div class="row-between">
-          <div class="field flex-1">
-            <label class="field-label" for="ob-wake">${zh ? '起床目標' : 'Wake Time'}</label>
-            <input id="ob-wake" class="input" type="time" value="${d.wakeTime}" data-ob-field="wakeTime">
-          </div>
-          <div class="field flex-1">
-            <label class="field-label" for="ob-steps">${zh ? '基線步數' : 'Baseline Steps'}</label>
-            <input id="ob-steps" class="input" type="number" min="1000" max="30000" step="500" value="${d.healthSteps}" data-ob-field="healthSteps">
-          </div>
+      `;
+    } else if (step === 12) {
+      body = `
+        <div>
+          <div class="eyebrow eyebrow-brand">${zh ? '強度、規則與提醒排程' : 'INTENSITY, RULES & REMINDERS'}</div>
+          <h2 class="ob-question">${zh ? '最後設定每日任務量與提醒時間' : 'Set daily load, Hard Mode & reminder'}</h2>
         </div>
         <div class="field">
-          <span class="field-label">${zh ? '計劃強度' : 'Program Intensity'}</span>
+          <span class="field-label">${zh ? '每日任務強度' : 'Program Intensity'}</span>
           <div class="segmented">
-            <button type="button" class="seg-btn ${d.intensity === 'steady' ? 'active' : ''}" data-action="ob-intensity" data-val="steady">${zh ? '穩健 (4)' : 'Steady (4)'}</button>
-            <button type="button" class="seg-btn ${d.intensity === 'balanced' ? 'active' : ''}" data-action="ob-intensity" data-val="balanced">${zh ? '標準 (5)' : 'Balanced (5)'}</button>
-            <button type="button" class="seg-btn ${d.intensity === 'intense' ? 'active' : ''}" data-action="ob-intensity" data-val="intense">${zh ? '硬派 (6)' : 'Intense (6)'}</button>
+            <button type="button" class="seg-btn ${d.intensity === 'steady' ? 'active' : ''}" data-action="ob-intensity" data-val="steady">${zh ? '穩健 (4項)' : 'Steady (4)'}</button>
+            <button type="button" class="seg-btn ${d.intensity === 'balanced' ? 'active' : ''}" data-action="ob-intensity" data-val="balanced">${zh ? '標準 (5項)' : 'Balanced (5)'}</button>
+            <button type="button" class="seg-btn ${d.intensity === 'intense' ? 'active' : ''}" data-action="ob-intensity" data-val="intense">${zh ? '硬派 (6項)' : 'Intense (6)'}</button>
           </div>
         </div>
         <button type="button" class="choice-card ${d.hardMode ? 'selected' : ''}" data-action="ob-hardmode" style="border-color:${d.hardMode ? 'var(--cream)' : 'rgba(239,68,68,0.45)'};">
@@ -2539,21 +3156,53 @@
           </div>
           <span class="badge-pill ${d.hardMode ? 'badge-danger' : ''}">${d.hardMode ? 'ON' : 'OFF'}</span>
         </button>
+        <div class="row-between">
+          <div class="field flex-1">
+            <label class="field-label" for="ob-rem-time">${zh ? '每日晚間提醒時間' : 'Daily Reminder'}</label>
+            <input id="ob-rem-time" class="input" type="time" value="${d.reminderTime}" data-ob-field="reminderTime">
+          </div>
+          <div class="field flex-1">
+            <label class="field-label" for="ob-steps">${zh ? '基線每日步數' : 'Baseline Steps'}</label>
+            <input id="ob-steps" class="input" type="number" min="1000" max="30000" step="500" value="${d.healthSteps}" data-ob-field="healthSteps">
+          </div>
+        </div>
+        <button type="button" class="choice-card ${d.reminderEnabled ? 'selected' : ''}" data-action="ob-toggle-reminder">
+          <div>
+            <div style="font-weight:800;">${zh ? '啟用每日連勝提醒' : 'Enable Streak Reminder'}</div>
+            <div class="muted-text">${zh ? 'App 開啟期間到點自動提醒；可之後喺 Settings 加設早/午/危機提醒。' : 'Fires scheduled alerts while app is active; more slots in Settings.'}</div>
+          </div>
+          <span class="badge-pill ${d.reminderEnabled ? 'badge-success' : ''}">${d.reminderEnabled ? 'ON' : 'OFF'}</span>
+        </button>
       `;
-    } else if (step === 7) {
-      const a = d.answers;
+    } else if (step === 13) {
       const { base, projected } = computeOnboardingAssessment(d);
       const day1Avg = Math.round(STAT_KEYS.reduce((s, k) => s + base[k], 0) / 5);
       const day66Avg = Math.round(STAT_KEYS.reduce((s, k) => s + projected[k], 0) / 5);
       const savedHours = Math.max(33, Math.round(Math.max(1, (a.screenHours || 4) - 2) * 0.5 * 66));
-      const readPages = Math.max(400, Math.max(15, a.readingMinutes || 10) * 66);
+      const readMins = Math.max(400, Math.max(15, a.readingMinutes || 10) * 66);
       body = `
         <div class="ob-insight-hero">
           <img src="./assets-v2/insight-rogue-hero.jpg" alt="">
           <div class="ob-insight-hero-txt">
             <div class="eyebrow eyebrow-brand">${zh ? '科學洞察 #2' : 'SCIENCE INSIGHT #2'}</div>
-            <h2 class="screen-title" style="font-size:22px;margin-top:2px;">${zh ? '你嘅 66 日複利預測' : 'Your 66-Day Compounding Forecast'}</h2>
+            <h2 class="screen-title" style="font-size:22px;margin-top:2px;">${zh ? '有系統 vs 靠意志力：66 日複利預測' : 'System vs Willpower: 66-Day Forecast'}</h2>
           </div>
+        </div>
+
+        <div class="ob-curve-card">
+          <div class="row-between">
+            <span class="eyebrow">${zh ? '成長軌跡對比' : 'TRAJECTORY COMPARISON'}</span>
+            <span class="badge-pill badge-success">+${day66Avg - day1Avg} RATING</span>
+          </div>
+          <svg viewBox="0 0 320 120" width="100%" height="120" aria-label="System vs Willpower trajectory">
+            <line x1="20" y1="98" x2="300" y2="98" stroke="#2A2A2F" stroke-width="1"/>
+            <path d="M22,82 C70,74 115,84 165,88 C220,91 265,93 298,94" fill="none" stroke="#8C8B94" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M22,82 C72,72 130,52 195,34 C245,21 276,17 298,15" fill="none" stroke="#FF6A00" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="82" r="4" fill="#F3EDE2"/>
+            <circle cx="298" cy="15" r="5" fill="#3DDC74"/>
+            <text x="150" y="22" fill="#FF6A00" font-size="9" font-weight="bold">LIFE RESET (${day66Avg})</text>
+            <text x="200" y="82" fill="#8C8B94" font-size="9">${zh ? '無系統靠心情' : 'No System'}</text>
+          </svg>
         </div>
 
         <div class="stat-2x2">
@@ -2573,26 +3222,17 @@
             <div class="muted-text">${zh ? '每日 ≥2 項任務即達標' : '≥2 quests/day qualifies'}</div>
           </div>
           <div class="ob-stat-callout">
-            <div class="eyebrow">${zh ? '累積知識量' : 'READING VOLUME'}</div>
-            <div class="big-num" style="font-size:30px;">${readPages}m</div>
+            <div class="eyebrow">${zh ? '累積學習時間' : 'STUDY VOLUME'}</div>
+            <div class="big-num" style="font-size:30px;">${readMins}m</div>
             <div class="muted-text">${zh ? '66 日持續輸入累積' : 'Total focused learning'}</div>
           </div>
-        </div>
-
-        <div class="card card-stack">
-          <div class="row-start" style="color:var(--brand);">${icon('trending-up', 16)}<strong style="font-size:13px;">${zh ? '80/20 微小複利原則' : 'The Compounding Consistency Rule'}</strong></div>
-          <p class="muted-text" style="margin:0;color:var(--ink-2);line-height:1.45;">
-            ${zh
-              ? '唔需要每日 100% 完美。只要維持 70%（47/66 日）以上執行率，五維能力、睡眠穩定度同體能表現都會顯著拉開差距。下一頁將生成你嘅專屬能力藍圖。'
-              : 'You do not need 100% perfection. Sustaining ≥70% consistency (47 of 66 days) creates measurable gains across stats, sleep rhythm, and workouts.'}
-          </p>
         </div>
       `;
     } else {
       const { base, projected, quests } = computeOnboardingAssessment(d);
       const day1Avg = Math.round(STAT_KEYS.reduce((s, k) => s + base[k], 0) / 5);
       const day66Avg = Math.round(STAT_KEYS.reduce((s, k) => s + projected[k], 0) / 5);
-      const sortedStats = STAT_KEYS.slice().sort((a, b) => base[b] - base[a]);
+      const sortedStats = STAT_KEYS.slice().sort((x, y) => base[y] - base[x]);
       const topStat = sortedStats[0];
       const lowStat = sortedStats[sortedStats.length - 1];
       const cls = CLASSES.find((c) => c.id === d.classId) || CLASSES[0];
@@ -2608,7 +3248,7 @@
                 <div class="muted-text">${zh ? cls.nameZh : cls.nameEn}</div>
               </div>
               <div style="text-align:right;">
-                <div class="eyebrow">${zh ? 'DAY 1 → DAY 66' : 'DAY 1 → DAY 66'}</div>
+                <div class="eyebrow">DAY 1 → DAY 66</div>
                 <div class="big-num" style="font-size:38px;">${day1Avg}<span style="color:var(--brand);margin:0 4px;">→</span>${day66Avg}</div>
               </div>
             </div>
@@ -2655,19 +3295,24 @@
 
         <div class="card-stack">
           <div class="eyebrow">${zh ? `每日專屬任務 (${quests.length})` : `DAILY QUESTS (${quests.length})`}</div>
-          ${quests.map((q) => `
-            <div class="quest-img-card" style="height:82px;">
-              <img class="quest-img-bg" src="${getQuestImage(q)}" alt="">
-              <div class="quest-grad"></div>
-              <div class="quest-card-inner">
-                <div class="quest-top-row">
-                  <span class="img-chip">${statIcon(q.stat, 12)} ${STAT_META[q.stat].en}</span>
-                  <span class="img-chip">+${q.xp} XP</span>
+          ${quests.map((q) => {
+            const diff = q.difficulty || (q.xp <= 20 ? 'easy' : (q.xp <= 45 ? 'medium' : 'hard'));
+            const tgt = Number(q.target) || 1;
+            const unitTxt = tgt > 1 ? ` · ${tgt}${zh ? (q.unitZh || '次') : (q.unitEn || '')}` : '';
+            return `
+              <div class="quest-img-card" style="height:82px;">
+                <img class="quest-img-bg" src="${getQuestImage(q)}" alt="">
+                <div class="quest-grad"></div>
+                <div class="quest-card-inner">
+                  <div class="quest-top-row">
+                    <span class="img-chip">${statIcon(q.stat, 12)} ${STAT_META[q.stat].en} · ${diff.toUpperCase()}</span>
+                    <span class="img-chip">+${q.xp} XP${unitTxt}</span>
+                  </div>
+                  <div class="quest-img-title" style="font-size:15px;">${escapeHtml(zh ? q.titleZh : q.titleEn)}</div>
                 </div>
-                <div class="quest-img-title" style="font-size:15px;">${escapeHtml(zh ? q.titleZh : q.titleEn)}</div>
               </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
@@ -2679,13 +3324,13 @@
             ${step > 0
               ? `<button class="icon-btn sm" data-action="ob-prev" aria-label="${t('back')}">${icon('chevron-left', 18)}</button>`
               : `<span style="width:36px;"></span>`}
-            <span class="eyebrow">STEP ${step} / 8</span>
+            <span class="eyebrow">STEP ${step} / ${TOTAL_STEPS}</span>
             <button class="icon-btn sm" data-action="toggle-lang" aria-label="Language" style="font-size:11px;">${zh ? 'EN' : '繁'}</button>
           </div>
           <div class="ob-bar-track"><div class="ob-bar-fill" style="width:${pct}%"></div></div>
           <div class="card-stack" style="gap:12px;">${body}</div>
           <div class="ob-sticky-cta">
-            ${step < 8
+            ${step < TOTAL_STEPS
               ? `<button class="cta-primary" data-action="ob-next">${zh ? '繼續下一步' : 'Continue'}</button>`
               : `<button class="cta-primary" data-action="ob-to-paywall">${zh ? '查看解鎖方案並啟動 DAY 1' : 'Unlock Plan & Start Day 1'}</button>`}
           </div>
@@ -2839,7 +3484,9 @@
         ` : ''}
 
         <!-- Huge DAY Display & Date Nav -->
-        <section class="day-hero">
+        <section class="day-hero ${getEquippedWallpaperSrc() ? 'has-wallpaper' : ''}">
+          ${getEquippedWallpaperSrc() ? `<img class="day-hero-wp" src="${getEquippedWallpaperSrc()}" alt=""><div class="day-hero-wp-grad"></div>` : ''}
+          <div class="day-hero-inner">
           <div class="day-num-row">
             <div>
               <div class="eyebrow eyebrow-brand">DAY · ${sel} · ${wkFull[selDateObj.getDay()]}</div>
@@ -2859,7 +3506,7 @@
             <strong style="color:var(--brand-2);font-variant-numeric:tabular-nums;">${compPct}%</strong>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${compPct}%"></div></div>
-
+          </div>
         </section>
 
         ${renderSeventyTrackerCard(true)}
@@ -2897,24 +3544,49 @@
             const done = log.completedIds.includes(q.id);
             const skipped = log.skippedIds.includes(q.id);
             const menuOpen = ui.questMenuId === q.id;
+            const target = getQuestTarget(q);
+            const actual = clamp(Number((log.progress && log.progress[q.id]) || (done ? target : 0)), 0, target);
+            const pctVal = Math.round((actual / target) * 100);
+            const diff = getQuestDifficulty(q);
+            const diffLabel = { easy: zh ? '易' : 'EASY', medium: zh ? '中' : 'MED', hard: zh ? '難' : 'HARD' }[diff];
+            const unitTxt = zh ? (q.unitZh || '次') : (q.unitEn || '');
+            const earnedVal = (done && log.earnedXp && typeof log.earnedXp[q.id] === 'number') ? log.earnedXp[q.id] : q.xp;
+            const justChecked = ui.justCompletedQuestId === q.id;
+            const nudged = ui.nudgeQuestId === q.id;
             return `
               <div class="quest-card-wrap ${done ? 'is-done' : ''} ${skipped ? 'is-skipped' : ''}">
-                <div class="quest-img-card">
+                <div class="quest-img-card ${target > 1 ? 'has-counter' : ''} ${justChecked ? 'just-done-flash' : ''}">
                   <img class="quest-img-bg" src="${getQuestImage(q)}" alt="">
                   <div class="quest-grad"></div>
                   <div class="quest-card-inner">
                     <div class="quest-top-row">
-                      ${skipped
-                        ? `<span class="img-chip" style="color:#FCA5A5;border-color:rgba(239,68,68,0.5);">SKIPPED</span>`
-                        : `<span class="img-chip">${streak > 0 ? icon('flame', 13) : statIcon(q.stat, 13)} ${streak > 0 ? `${streak}D` : STAT_META[q.stat].short}</span>`}
+                      <div class="row-start" style="gap:6px;min-width:0;">
+                        ${skipped
+                          ? `<span class="img-chip" style="color:#FCA5A5;border-color:rgba(239,68,68,0.5);">SKIPPED</span>`
+                          : `<span class="img-chip">${streak > 0 ? icon('flame', 13) : statIcon(q.stat, 13)} ${streak > 0 ? `${streak}D` : STAT_META[q.stat].short}</span>`}
+                        <span class="img-chip diff-chip-${diff}">${diffLabel}</span>
+                      </div>
                       <button class="quest-more-btn" data-action="quest-menu" data-id="${q.id}" aria-label="Quest actions">${icon('more', 16)}</button>
                     </div>
                     <div class="quest-bottom-row">
                       <div style="min-width:0;flex:1;">
                         <div class="quest-img-title">${escapeHtml(zh ? q.titleZh : q.titleEn)}</div>
-                        <div class="quest-img-meta">${zh ? '每日' : 'Daily'} · <span style="color:${STAT_META[q.stat].color};">${STAT_META[q.stat].en}</span> · +${q.xp} XP</div>
+                        <div class="quest-img-meta">${zh ? '每日' : 'Daily'} · <span style="color:${STAT_META[q.stat].color};">${STAT_META[q.stat].en}</span> · +${earnedVal} XP${target > 1 ? ` · ${target}${unitTxt}` : ''}</div>
+                        ${target > 1 ? `
+                          <div class="quest-counter-bar ${nudged ? 'nudge-pulse' : ''}">
+                            <button type="button" class="quest-step-btn" data-action="step-quest" data-id="${q.id}" data-dir="-1" ${isFuture || skipped || actual <= 0 ? 'disabled' : ''} aria-label="Decrease ${escapeHtml(zh ? q.titleZh : q.titleEn)}">-</button>
+                            <div class="quest-counter-mid">
+                              <div class="row-between" style="font-size:11px;font-weight:800;">
+                                <span>${actual} / ${target} ${escapeHtml(unitTxt)}</span>
+                                <span style="color:var(--brand);">${pctVal}%</span>
+                              </div>
+                              <div class="quest-mini-track"><div class="quest-mini-fill" style="width:${pctVal}%;"></div></div>
+                            </div>
+                            <button type="button" class="quest-step-btn plus" data-action="step-quest" data-id="${q.id}" data-dir="1" ${isFuture || skipped || actual >= target ? 'disabled' : ''} aria-label="Increase ${escapeHtml(zh ? q.titleZh : q.titleEn)}">+</button>
+                          </div>
+                        ` : ''}
                       </div>
-                      <button class="quest-check-sq ${done ? 'done' : ''}" data-action="toggle-quest" data-id="${q.id}" ${isFuture ? 'disabled' : ''} aria-label="${done ? t('undo') : t('complete')} ${escapeHtml(zh ? q.titleZh : q.titleEn)}">
+                      <button class="quest-check-sq ${done ? 'done' : ''} ${justChecked ? 'just-checked' : ''}" data-action="toggle-quest" data-id="${q.id}" ${isFuture ? 'disabled' : ''} aria-label="${done ? t('undo') : t('complete')} ${escapeHtml(zh ? q.titleZh : q.titleEn)}">
                         ${done ? icon('check', 20) : `<span class="check-ghost">${icon('check', 20)}</span>`}
                       </button>
                     </div>
@@ -3339,6 +4011,269 @@
   }
 
   // ---- Screen 5 & 9: Season (Local League + Profile/Friends) ----
+  function getChallengeMeta(type, durationDays) {
+    const days = clamp(Number(durationDays) || 7, 3, 66);
+    if (type === 'quests') {
+      return {
+        target: days * 3,
+        rewardXp: days >= 21 ? 260 : (days >= 14 ? 180 : 120),
+        unitZh: '項任務',
+        unitEn: 'quests',
+        labelZh: `${days}日完成任務數對決`,
+        labelEn: `${days}D Quest Count Duel`
+      };
+    }
+    if (type === 'xp') {
+      return {
+        target: days * 100,
+        rewardXp: days >= 21 ? 300 : (days >= 14 ? 200 : 140),
+        unitZh: 'XP',
+        unitEn: 'XP',
+        labelZh: `${days}日 XP 衝刺賽`,
+        labelEn: `${days}D XP Race`
+      };
+    }
+    return {
+      target: days,
+      rewardXp: days >= 21 ? 280 : (days >= 14 ? 190 : 130),
+      unitZh: '日達標',
+      unitEn: 'days',
+      labelZh: `${days}日連勝挑戰`,
+      labelEn: `${days}D Streak Duel`
+    };
+  }
+
+  function computeChallengeMyProgress(ch) {
+    if (!ch || !ch.startDate || !ch.endDate) return 0;
+    const today = todayStr();
+    const upper = ch.endDate < today ? ch.endDate : today;
+    let total = 0;
+    Object.keys(state.dayLogs || {}).forEach((d) => {
+      if (d < ch.startDate || d > upper) return;
+      const log = state.dayLogs[d];
+      if (!log) return;
+      if (ch.type === 'streak') {
+        if ((log.completedIds || []).length >= 2) total += 1;
+      } else if (ch.type === 'quests') {
+        total += (log.completedIds || []).length;
+      } else if (ch.type === 'xp') {
+        total += Math.max(0, Number(log.xpNet) || 0);
+      }
+    });
+    return total;
+  }
+
+  function evaluateChallengeStatus(ch) {
+    const today = todayStr();
+    const myVal = computeChallengeMyProgress(ch);
+    const oppVal = Number(ch.oppValue) || 0;
+    const target = Math.max(1, Number(ch.target) || 7);
+    const daysLeft = Math.max(0, diffDays(today, ch.endDate));
+    const isEnded = today > ch.endDate;
+    const hasOpp = Boolean(ch.oppName);
+    let verdict = 'waiting';
+    if (isEnded) {
+      if (!hasOpp) verdict = myVal >= target ? 'win' : 'draw';
+      else if (myVal > oppVal) verdict = 'win';
+      else if (myVal === oppVal) verdict = 'draw';
+      else verdict = 'loss';
+    } else if (hasOpp) {
+      if (myVal > oppVal) verdict = 'leading';
+      else if (myVal === oppVal) verdict = 'tied';
+      else verdict = 'trailing';
+    }
+    const canClaimReward = !ch.rewardClaimed && (isEnded || myVal >= target);
+    return { myVal, oppVal, target, daysLeft, isEnded, hasOpp, verdict, canClaimReward };
+  }
+
+  function buildChallengeInviteCode(ch) {
+    const payload = {
+      v: 1,
+      id: ch.id,
+      title: ch.title,
+      type: ch.type,
+      durationDays: ch.durationDays,
+      target: ch.target,
+      rewardXp: ch.rewardXp,
+      startDate: ch.startDate,
+      endDate: ch.endDate,
+      senderName: state.profile.name,
+      senderVal: computeChallengeMyProgress(ch),
+      sentAt: todayStr()
+    };
+    return `LRC1-${encodeBase64Utf8(JSON.stringify(payload))}`;
+  }
+
+  function buildChallengeUpdateCode(ch) {
+    const payload = {
+      v: 1,
+      id: ch.id,
+      senderName: state.profile.name,
+      senderVal: computeChallengeMyProgress(ch),
+      sentAt: todayStr()
+    };
+    return `LRU1-${encodeBase64Utf8(JSON.stringify(payload))}`;
+  }
+
+  function renderFriendsChallengesView() {
+    const zh = isZh();
+    const challenges = (state.season && state.season.challenges) || [];
+    const curType = ui.chCreateType || 'streak';
+    const curDays = Number(ui.chCreateDays) || 7;
+    const previewMeta = getChallengeMeta(curType, curDays);
+
+    const verdictBadge = (ev) => {
+      const map = {
+        waiting: { cls: '', zh: '待對方加入', en: 'AWAITING FRIEND' },
+        leading: { cls: 'badge-success', zh: '領先中', en: 'LEADING' },
+        tied: { cls: 'badge-gold', zh: '平手', en: 'TIED' },
+        trailing: { cls: 'badge-warn', zh: '落後追趕', en: 'TRAILING' },
+        win: { cls: 'badge-success', zh: '勝出！', en: 'VICTORY' },
+        draw: { cls: 'badge-gold', zh: '平手完賽', en: 'DRAW' },
+        loss: { cls: 'badge-danger', zh: '惜敗', en: 'DEFEAT' }
+      }[ev.verdict] || { cls: '', zh: '進行中', en: 'ACTIVE' };
+      return `<span class="badge-pill ${map.cls}">${zh ? map.zh : map.en}</span>`;
+    };
+
+    return `
+      <div class="ai-status-box warn">
+        <strong>${zh ? '無伺服器本機同步模式：' : 'Offline Code-Exchange Mode:'}</strong>
+        ${zh ? '建立挑戰後分享 LRC1 挑戰碼俾朋友加入；雙方之後互相貼上 LRU1 進度更新碼同步戰績（無雲端即時連線）。' : 'Share an LRC1 challenge code to invite a friend, then exchange LRU1 update codes to sync progress locally (no live server).'}
+      </div>
+
+      <section class="card card-stack">
+        <div class="row-between">
+          <div class="eyebrow eyebrow-brand">${zh ? '建立朋友挑戰' : 'CREATE FRIEND CHALLENGE'}</div>
+          <span class="badge-pill badge-gold">+${previewMeta.rewardXp} XP</span>
+        </div>
+        <form id="create-challenge-form" class="card-stack" style="gap:10px;">
+          <div class="field">
+            <span class="field-label">${zh ? '挑戰類型' : 'Challenge Type'}</span>
+            <input type="hidden" name="type" value="${curType}">
+            <div class="segmented">
+              <button type="button" class="seg-btn ${curType === 'streak' ? 'active' : ''}" data-action="ch-set-type" data-val="streak">${zh ? '連勝日數' : 'Streak'}</button>
+              <button type="button" class="seg-btn ${curType === 'quests' ? 'active' : ''}" data-action="ch-set-type" data-val="quests">${zh ? '任務數' : 'Quests'}</button>
+              <button type="button" class="seg-btn ${curType === 'xp' ? 'active' : ''}" data-action="ch-set-type" data-val="xp">${zh ? 'XP 競賽' : 'XP Race'}</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">${zh ? '挑戰期限' : 'Duration'}</span>
+            <input type="hidden" name="durationDays" value="${curDays}">
+            <div class="segmented">
+              <button type="button" class="seg-btn ${curDays === 7 ? 'active' : ''}" data-action="ch-set-days" data-val="7">${zh ? '7 日' : '7D'}</button>
+              <button type="button" class="seg-btn ${curDays === 14 ? 'active' : ''}" data-action="ch-set-days" data-val="14">${zh ? '14 日' : '14D'}</button>
+              <button type="button" class="seg-btn ${curDays === 21 ? 'active' : ''}" data-action="ch-set-days" data-val="21">${zh ? '21 日' : '21D'}</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="ch-title">${zh ? '挑戰名稱（選填）' : 'Challenge Title (optional)'}</label>
+            <input id="ch-title" class="input" name="title" maxlength="40" placeholder="${escapeHtml(zh ? previewMeta.labelZh : previewMeta.labelEn)}">
+          </div>
+          <div class="muted-text" style="font-size:11px;">
+            ${zh ? `目標基準：${previewMeta.target} ${previewMeta.unitZh} · 達標或勝出可獲 +${previewMeta.rewardXp} XP` : `Target: ${previewMeta.target} ${previewMeta.unitEn} · Reward +${previewMeta.rewardXp} XP`}
+          </div>
+          <button type="submit" class="cta-primary">${icon('swords', 16)} ${zh ? '建立挑戰並產生挑戰碼' : 'Create & Generate LRC1 Code'}</button>
+        </form>
+        ${ui.exportedChallengeCode ? `
+          <div class="card-stack" style="gap:6px;padding-top:6px;border-top:1px solid var(--line);">
+            <div class="eyebrow eyebrow-up">${ui.exportedChallengeKind === 'update' ? (zh ? '進度更新碼 (LRU1)' : 'PROGRESS UPDATE CODE (LRU1)') : (zh ? '挑戰邀請碼 (LRC1)' : 'CHALLENGE INVITE CODE (LRC1)')}</div>
+            <div class="mono-box" style="max-height:84px;overflow-y:auto;">${escapeHtml(ui.exportedChallengeCode)}</div>
+            <button type="button" class="btn btn-sm btn-cream" data-action="ch-copy-code">${icon('copy', 14)} ${zh ? '複製／分享代碼' : 'Copy / Share Code'}</button>
+          </div>
+        ` : ''}
+      </section>
+
+      <section class="card card-stack">
+        <div class="row-between">
+          <div class="eyebrow">${zh ? '加入挑戰 / 同步朋友進度' : 'JOIN OR SYNC CHALLENGE'}</div>
+          <button type="button" class="btn btn-sm" data-action="gen-sample-challenge">${zh ? '示範測試碼' : 'Sample'}</button>
+        </div>
+        <form id="import-challenge-form" class="card-stack" style="gap:8px;">
+          <label class="field-label" for="challenge-code-in">${zh ? '貼上挑戰碼 (LRC1-...) 或進度更新碼 (LRU1-...)' : 'Paste Challenge (LRC1-) or Update Code (LRU1-)'}</label>
+          <input id="challenge-code-in" class="input" name="code" value="${escapeHtml(ui.challengeCodeInput)}" placeholder="LRC1-... or LRU1-...">
+          <button type="submit" class="btn btn-primary" style="min-height:46px;">${zh ? '匯入挑戰／套用對方進度' : 'Import / Sync Progress'}</button>
+        </form>
+      </section>
+
+      <section class="card-stack">
+        <div class="row-between">
+          <div class="eyebrow eyebrow-gold">${zh ? `進行中與歷史挑戰 (${challenges.length})` : `CHALLENGES (${challenges.length})`}</div>
+        </div>
+        ${challenges.map((ch) => {
+          const ev = evaluateChallengeStatus(ch);
+          const meta = getChallengeMeta(ch.type, ch.durationDays);
+          const unit = zh ? meta.unitZh : meta.unitEn;
+          const myPct = clamp(Math.round((ev.myVal / ev.target) * 100), 0, 100);
+          const oppPct = clamp(Math.round((ev.oppVal / ev.target) * 100), 0, 100);
+          return `
+            <div class="card card-stack challenge-card">
+              <div class="row-between">
+                <div style="min-width:0;">
+                  <div style="font-weight:800;font-size:15px;">${escapeHtml(ch.title)}</div>
+                  <div class="muted-text" style="font-size:11px;">${ch.startDate} → ${ch.endDate} · ${ev.isEnded ? (zh ? '已結束' : 'Ended') : (zh ? `剩餘 ${ev.daysLeft} 日` : `${ev.daysLeft}d left`)} · +${ch.rewardXp} XP</div>
+                </div>
+                ${verdictBadge(ev)}
+              </div>
+              <div class="challenge-bars">
+                <div>
+                  <div class="row-between" style="font-size:12px;margin-bottom:4px;">
+                    <strong>${escapeHtml(state.profile.name)} (${zh ? '你' : 'You'})</strong>
+                    <span style="color:var(--brand);font-weight:800;">${ev.myVal} / ${ev.target} ${unit}</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill challenge-bar-fill" style="width:${myPct}%;"></div></div>
+                </div>
+                <div>
+                  <div class="row-between" style="font-size:12px;margin-bottom:4px;">
+                    <span style="font-weight:700;">${ch.oppName ? escapeHtml(ch.oppName) : (zh ? '對手（未同步）' : 'Opponent (Not synced)')}</span>
+                    <span class="muted-text" style="font-weight:700;">${ev.oppVal} / ${ev.target} ${unit}</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill gold challenge-bar-fill" style="width:${oppPct}%;"></div></div>
+                  ${ch.oppUpdatedAt ? `<div class="muted-text" style="font-size:10px;margin-top:3px;">${zh ? `上次同步：${ch.oppUpdatedAt}` : `Last synced: ${ch.oppUpdatedAt}`}</div>` : ''}
+                </div>
+              </div>
+              <div class="chip-row">
+                <button type="button" class="btn btn-sm" data-action="ch-copy-invite" data-id="${ch.id}">${icon('share', 13)} ${zh ? '挑戰碼' : 'LRC1'}</button>
+                <button type="button" class="btn btn-sm" data-action="ch-gen-update" data-id="${ch.id}">${icon('refresh', 13)} ${zh ? '更新碼' : 'LRU1'}</button>
+                ${ch.rewardClaimed
+                  ? `<span class="badge-pill badge-success">${icon('check', 12)} ${zh ? '已領獎' : 'Claimed'}</span>`
+                  : (ev.canClaimReward
+                    ? `<button type="button" class="btn btn-sm btn-gold" data-action="ch-claim-reward" data-id="${ch.id}">${icon('trophy', 13)} ${zh ? '領取獎勵' : 'Claim'}</button>`
+                    : `<span class="muted-text" style="font-size:11px;padding:6px 4px;">${zh ? '完賽或達標領獎' : 'Finish or hit target'}</span>`)}
+                <button type="button" class="icon-btn sm" style="margin-left:auto;" data-action="ch-delete" data-id="${ch.id}" aria-label="${t('delete')}">${icon('trash', 14)}</button>
+              </div>
+            </div>
+          `;
+        }).join('') || `
+          <div class="card" style="text-align:center;padding:20px 14px;">
+            <div style="color:var(--brand);display:inline-flex;margin-bottom:6px;">${icon('swords', 24)}</div>
+            <div style="font-weight:800;">${zh ? '未有建立朋友挑戰' : 'No friend challenges yet'}</div>
+            <div class="muted-text" style="margin-top:4px;">${zh ? '建立 7/14/21 日對決並分享 LRC1 碼俾朋友即可開始！' : 'Create a 7/14/21-day duel above or paste a friend LRC1 code.'}</div>
+          </div>
+        `}
+      </section>
+
+      <section class="card card-stack">
+        <div class="eyebrow">${zh ? '排行榜好友邀請碼 (LR1)' : 'LEADERBOARD FRIEND CODE (LR1)'}</div>
+        <p class="muted-text" style="margin:0;">${zh ? '匯出你嘅 LR1 邀請碼俾朋友，或貼上朋友邀請碼加入本地排行榜。' : 'Export your LR1 code to share, or import a friend code into the local leaderboard.'}</p>
+        <div class="row-between">
+          <button class="btn btn-primary flex-1" style="min-height:44px;" data-action="gen-invite-code">${zh ? '產生邀請碼' : 'My Code'}</button>
+          <button class="btn flex-1" data-action="gen-sample-friend">${zh ? '示範好友碼' : 'Sample'}</button>
+        </div>
+        ${ui.exportedInviteCode ? `
+          <div class="mono-box">${escapeHtml(ui.exportedInviteCode)}</div>
+          <div class="row-between">
+            <button class="btn btn-sm flex-1" data-action="share-progress">${icon('share', 14)} ${zh ? '分享進度' : 'Share'}</button>
+            <button class="btn btn-sm flex-1" data-action="copy-invite-code">${icon('download', 14)} ${zh ? '複製邀請碼' : 'Copy Code'}</button>
+          </div>
+        ` : ''}
+        <form id="import-friend-form" class="card-stack">
+          <label class="field-label" for="friend-code-in">${zh ? '貼上好友邀請碼 (LR1-...)' : 'Paste Friend Code (LR1-...)'}</label>
+          <input id="friend-code-in" class="input" name="code" value="${escapeHtml(ui.friendCodeInput)}">
+          <button type="submit" class="cta-primary">${zh ? '匯入好友' : 'Import Friend'}</button>
+        </form>
+      </section>
+    `;
+  }
   function renderSeasonTab() {
     if (ui.subView === 'profile') {
       return `<main class="main-content">${renderProfileView()}</main>`;
@@ -3353,20 +4288,39 @@
     const daysLeft = Math.max(0, PROGRAM_DAYS - progDay);
     const pct = next ? clamp(Math.round(((state.totalXp - current.minXp) / Math.max(1, next.minXp - current.minXp)) * 100), 4, 100) : 100;
 
+    const frameCls = getEquippedFrameClass();
+    const myTitle = getEquippedTitleText();
+    const cos = (state.season && state.season.cosmetics) || {};
+    const slotKeyFor = (type) => (type === 'frame' ? 'frameId' : (type === 'wallpaper' ? 'wallpaperId' : 'titleId'));
+    const typeLabel = (type) => ({
+      frame: zh ? '頭像框' : 'FRAME',
+      title: zh ? '稱號' : 'TITLE',
+      wallpaper: zh ? '壁紙' : 'WALLPAPER',
+      cardpack: zh ? '卡牌包' : 'CARD PACK'
+    }[type] || 'REWARD');
+
+    const isFriendsTab = ui.seasonTab === 'friends';
+
     return `
       <main class="main-content">
         <div class="row-between">
           <div>
             <div class="eyebrow eyebrow-gold">${t('localLeagueBadge')}</div>
-            <h1 class="screen-title">${zh ? '賽季聯賽' : 'Season'}</h1>
+            <h1 class="screen-title">${zh ? '賽季與朋友' : 'Season'}</h1>
           </div>
           <button class="btn btn-sm" data-action="open-profile">${icon('user', 15)} ${zh ? '個人檔案' : 'Profile'}</button>
         </div>
 
+        <div class="segmented">
+          <button class="seg-btn ${!isFriendsTab ? 'active' : ''}" data-action="season-tab" data-tab="league">${zh ? '聯賽與獎勵' : 'League & Rewards'}</button>
+          <button class="seg-btn ${isFriendsTab ? 'active' : ''}" data-action="season-tab" data-tab="friends">${zh ? `朋友與挑戰 (${(state.season.challenges || []).length})` : `Friends & Duels (${(state.season.challenges || []).length})`}</button>
+        </div>
+
+        ${isFriendsTab ? renderFriendsChallengesView() : `
         <section class="season-hero">
           <img class="season-badge-img" src="./assets-v2/season-badge.jpg" alt="Season division crest">
           <div class="eyebrow eyebrow-gold">RANK #${yourRank} OF ${board.length}</div>
-          <h2 class="big-num" style="font-size:38px;color:var(--gold);">${current.nameEn.toUpperCase()} ${subTier}</h2>
+          <h2 class="big-num" style="font-size:34px;color:var(--gold);">${current.nameEn.toUpperCase()} ${current.hasSub === false ? '' : subTier}</h2>
           <div class="sub-text">${zh ? current.nameZh : current.nameEn} · ${state.totalXp} XP</div>
           <div style="width:100%;margin-top:6px;">
             <div class="progress-track"><div class="progress-fill gold" style="width:${pct}%"></div></div>
@@ -3379,6 +4333,41 @@
 
         <section class="card card-stack">
           <div class="row-between">
+            <div class="eyebrow eyebrow-gold">${zh ? '段位階梯與升降規則' : 'DIVISION LADDER & RULES'}</div>
+            <span class="badge-pill badge-gold">${current.nameEn.toUpperCase()} ${current.hasSub === false ? '' : subTier}</span>
+          </div>
+          <div class="division-ladder">
+            ${LEAGUES.map((lg, i) => {
+              const isCur = lg.id === current.id;
+              const unlocked = state.totalXp >= lg.minXp;
+              const nextLg = LEAGUES[i + 1];
+              const rangeTxt = nextLg ? `${lg.minXp} - ${nextLg.minXp - 1} XP` : `${lg.minXp}+ XP`;
+              const subs = lg.hasSub ? 'III · II · I' : 'TOP';
+              return `
+                <div class="div-tier-row ${isCur ? 'current' : ''} ${unlocked ? '' : 'locked'}">
+                  <div class="row-start" style="min-width:0;">
+                    <span class="div-dot" style="background:${lg.color};"></span>
+                    <div style="min-width:0;">
+                      <div style="font-weight:800;font-size:13px;">${zh ? lg.nameZh : lg.nameEn} <span class="muted-text" style="font-size:10px;">(${subs})</span></div>
+                      <div class="muted-text" style="font-size:11px;">${rangeTxt}</div>
+                    </div>
+                  </div>
+                  <span class="badge-pill ${isCur ? 'badge-gold' : (unlocked ? 'badge-success' : '')}" style="font-size:10px;">
+                    ${isCur ? (zh ? '目前段位' : 'CURRENT') : (unlocked ? (zh ? '已達成' : 'CLEARED') : `${lg.minXp} XP`)}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="muted-text" style="font-size:11px;line-height:1.45;">
+            ${zh
+              ? '升降規則：每段分 III → II → I 三小階（各佔 1/3 XP 進度）；達成下一段門檻即時升段。若跳過任務扣 XP（-15 / -30 XP）令總 XP 跌破門檻會同步降段，已解鎖獎勵會保留。'
+              : 'Rules: Each tier spans III → II → I (thirds of tier range). Crossing next gate promotes immediately; XP skip penalties (-15/-30) below gate demote tier while keeping unlocked rewards.'}
+          </div>
+        </section>
+
+        <section class="card card-stack">
+          <div class="row-between">
             <div class="eyebrow eyebrow-gold">${zh ? '14 日 XP 累積' : '14-DAY XP'}</div>
             <span class="muted-text">${zh ? '紅線為日均線' : 'Red = Daily Avg'}</span>
           </div>
@@ -3386,24 +4375,32 @@
         </section>
 
         <section class="card-stack">
-          <div class="eyebrow eyebrow-gold">${zh ? '賽季里程碑獎勵' : 'SEASON REWARDS'}</div>
+          <div class="row-between">
+            <div class="eyebrow eyebrow-gold">${zh ? '賽季里程碑獎勵（可解鎖及裝備）' : 'SEASON REWARDS (UNLOCK & EQUIP)'}</div>
+            <span class="muted-text">${state.season.claimedRewards.length}/${SEASON_REWARDS.length}</span>
+          </div>
           <div class="season-reward-grid">
-            ${SEASON_REWARDS.map((sr, i) => {
+            ${SEASON_REWARDS.map((sr) => {
               const claimed = state.season.claimedRewards.includes(sr.id);
               const eligible = state.totalXp >= sr.minXp;
-              const art = i % 2 === 0 ? './assets-v2/season-badge.jpg' : './assets-v2/achievement-season-trophy.jpg';
+              const equippable = sr.type !== 'cardpack';
+              const isEquipped = equippable && cos[slotKeyFor(sr.type)] === sr.id;
               return `
-                <div class="season-reward-card ${eligible ? '' : 'locked'}">
+                <div class="season-reward-card ${eligible ? '' : 'locked'} ${isEquipped ? 'equipped' : ''}">
                   <div class="season-reward-art">
-                    <img src="${art}" alt="">
+                    <img src="${sr.art}" alt="">
+                    <span class="img-chip" style="position:absolute;top:6px;left:6px;font-size:9px;padding:2px 6px;">${typeLabel(sr.type)}</span>
                     ${!eligible ? `<span class="img-chip" style="position:absolute;top:6px;right:6px;">${icon('lock', 12)}</span>` : ''}
                   </div>
                   <div class="card-stack" style="padding:10px;gap:6px;">
-                    <div style="font-weight:800;font-size:13px;">${zh ? sr.titleZh : sr.titleEn}</div>
-                    <div class="muted-text">${sr.minXp} XP · +${sr.rewardXp} XP</div>
-                    ${claimed
-                      ? `<span class="badge-pill badge-success" style="justify-content:center;">${icon('check', 12)} ${zh ? '已領取' : 'Claimed'}</span>`
-                      : `<button class="btn btn-sm ${eligible ? 'btn-gold' : ''}" ${eligible ? '' : 'disabled'} data-action="claim-season-reward" data-id="${sr.id}">${zh ? '領取' : 'Claim'}</button>`}
+                    <div style="font-weight:800;font-size:13px;line-height:1.25;">${zh ? sr.titleZh : sr.titleEn}</div>
+                    <div class="muted-text" style="font-size:11px;">${zh ? sr.descZh : sr.descEn}</div>
+                    <div class="muted-text" style="font-size:11px;font-weight:700;">${sr.minXp} XP · +${sr.rewardXp} XP</div>
+                    ${!claimed
+                      ? `<button class="btn btn-sm ${eligible ? 'btn-gold' : ''}" ${eligible ? '' : 'disabled'} data-action="claim-season-reward" data-id="${sr.id}">${zh ? '領取解鎖' : 'Claim'}</button>`
+                      : (equippable
+                        ? `<button class="btn btn-sm ${isEquipped ? 'btn-cream' : ''}" data-action="equip-season-item" data-id="${sr.id}">${isEquipped ? (zh ? '已裝備 ✓' : 'Equipped ✓') : (zh ? '裝備使用' : 'Equip')}</button>`
+                        : `<span class="badge-pill badge-success" style="justify-content:center;">${icon('check', 12)} ${zh ? '已開包' : 'Opened'}</span>`)}
                   </div>
                 </div>
               `;
@@ -3414,7 +4411,7 @@
         <section class="card-stack">
           <div class="row-between">
             <div class="eyebrow">${zh ? '本地排行榜' : 'LEADERBOARD'}</div>
-            <span class="muted-text">${zh ? '離線對手 + 邀請碼好友' : 'Local Rivals + Friends'}</span>
+            <span class="muted-text">${zh ? '離線模擬對手 + 邀請碼好友' : 'Local Rivals + Code Friends'}</span>
           </div>
           ${board.map((row, idx) => {
             const avGender = row.isYou ? getAvatar() : (idx % 2 === 0 ? 'male' : 'female');
@@ -3423,10 +4420,13 @@
               <div class="lb-row ${row.isYou ? 'lb-row-you' : ''}">
                 <div class="row-start" style="min-width:0;flex:1;">
                   <strong style="width:24px;text-align:center;color:var(--up);font-variant-numeric:tabular-nums;">${idx + 1}</strong>
-                  <img class="lb-avatar" src="${getAvatarImg(avGender)}" alt="">
+                  <img class="lb-avatar ${row.isYou ? frameCls : ''}" src="${getAvatarImg(avGender)}" alt="">
                   <div style="min-width:0;">
                     <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(row.name)}</div>
-                    <div class="row-start muted-text" style="gap:4px;font-size:11px;">${icon('flame', 12)}<span>${row.streak}d</span></div>
+                    <div class="row-start muted-text" style="gap:5px;font-size:11px;flex-wrap:wrap;">
+                      ${icon('flame', 12)}<span>${row.streak}d</span>
+                      ${row.isYou && myTitle ? `<span class="badge-pill badge-gold" style="font-size:9px;padding:1px 6px;">${escapeHtml(myTitle)}</span>` : ''}
+                    </div>
                   </div>
                 </div>
                 <div class="row-start" style="gap:8px;">
@@ -3441,26 +4441,14 @@
           }).join('')}
         </section>
 
-        <section class="card card-stack">
-          <div class="eyebrow">${zh ? '離線好友邀請碼' : 'OFFLINE INVITE CODE'}</div>
-          <p class="muted-text" style="margin:0;">${zh ? '匯出你嘅 LR1 邀請碼俾朋友，或貼上朋友邀請碼加入本地排行榜。' : 'Export your LR1 code to share, or import a friend code locally.'}</p>
-          <div class="row-between">
-            <button class="btn btn-primary flex-1" style="min-height:44px;" data-action="gen-invite-code">${zh ? '產生邀請碼' : 'My Code'}</button>
-            <button class="btn flex-1" data-action="gen-sample-friend">${zh ? '示範好友碼' : 'Sample'}</button>
+        <section class="card row-between">
+          <div>
+            <div class="eyebrow eyebrow-brand">${zh ? '朋友對決與邀請碼' : 'FRIEND DUELS & CODES'}</div>
+            <div class="muted-text">${zh ? '建立 7/14/21 日離線挑戰或貼上朋友邀請碼' : 'Start 7/14/21-day duels or import friend codes'}</div>
           </div>
-          ${ui.exportedInviteCode ? `
-            <div class="mono-box">${escapeHtml(ui.exportedInviteCode)}</div>
-            <div class="row-between">
-              <button class="btn btn-sm flex-1" data-action="share-progress">${icon('share', 14)} ${zh ? '分享進度' : 'Share'}</button>
-              <button class="btn btn-sm flex-1" data-action="copy-invite-code">${icon('download', 14)} ${zh ? '複製邀請碼' : 'Copy Code'}</button>
-            </div>
-          ` : ''}
-          <form id="import-friend-form" class="card-stack">
-            <label class="field-label" for="friend-code-in">${zh ? '貼上好友邀請碼 (LR1-...)' : 'Paste Friend Code (LR1-...)'}</label>
-            <input id="friend-code-in" class="input" name="code" value="${escapeHtml(ui.friendCodeInput)}">
-            <button type="submit" class="cta-primary">${zh ? '匯入好友' : 'Import Friend'}</button>
-          </form>
+          <button class="btn btn-sm btn-cream" data-action="season-tab" data-tab="friends">${zh ? '前往挑戰' : 'Open'}</button>
         </section>
+        `}
       </main>
     `;
   }
@@ -3501,10 +4489,11 @@
       </div>
 
       <section class="card card-stack" style="text-align:center;padding:20px 16px;">
-        <img class="profile-avatar-lg" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}">
+        <img class="profile-avatar-lg ${getEquippedFrameClass()}" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}">
         <h2 class="screen-title" style="font-size:24px;margin-top:4px;">${escapeHtml(state.profile.name)}</h2>
+        ${getEquippedTitleText() ? `<div style="display:flex;justify-content:center;"><span class="badge-pill badge-gold">${icon('crown', 12)} ${escapeHtml(getEquippedTitleText())}</span></div>` : ''}
         <div class="chip-row" style="justify-content:center;">
-          <span class="badge-pill badge-gold">${current.nameEn.toUpperCase()} ${subTier}</span>
+          <span class="badge-pill badge-gold">${current.nameEn.toUpperCase()} ${current.hasSub === false ? '' : subTier}</span>
           <span class="badge-pill badge-accent">DAY ${progDay}/66</span>
         </div>
         <div class="muted-text">${zh ? `目標起床 ${state.profile.wakeTime || '07:00'} · 強度 ${{steady:'穩健',balanced:'標準',intense:'硬派'}[state.profile.intensity] || state.profile.intensity}` : `Wake ${state.profile.wakeTime || '07:00'} · ${state.profile.intensity}`}</div>
@@ -3514,18 +4503,21 @@
         </div>
       </section>
 
-      <section class="card row-between">
-        <div class="row-start">
+      <section class="card row-between" style="flex-wrap:wrap;gap:10px;">
+        <div class="row-start" style="min-width:0;flex:1 1 200px;">
           <div class="avatar-stack">
             <img src="${getAvatarImg('male')}" alt="">
             <img src="${getAvatarImg('female')}" alt="">
           </div>
-          <div>
+          <div style="min-width:0;">
             <div class="eyebrow eyebrow-brand">${zh ? '好友連勝圈' : 'FRIEND STREAK'}</div>
-            <div class="row-start" style="gap:5px;margin-top:2px;">${icon('flame', 15)}<strong>${streak} ${zh ? '日連勝' : 'Days'}</strong> · <span class="muted-text">${friends.length} ${zh ? '位好友' : 'friends'}</span></div>
+            <div class="row-start" style="gap:5px;margin-top:2px;white-space:nowrap;">${icon('flame', 15)}<strong>${streak} ${zh ? '日連勝' : 'Days'}</strong> · <span class="muted-text">${friends.length} ${zh ? '位好友' : 'friends'}</span></div>
           </div>
         </div>
-        <button class="btn btn-sm btn-cream" data-action="share-progress">${icon('share', 14)} ${zh ? '分享' : 'Nudge'}</button>
+        <div class="row-start" style="gap:6px;flex-shrink:0;">
+          <button class="btn btn-sm" data-action="open-friend-challenges">${icon('swords', 14)} ${zh ? '挑戰' : 'Duels'}</button>
+          <button class="btn btn-sm btn-cream" data-action="share-progress">${icon('share', 14)} ${zh ? '分享' : 'Nudge'}</button>
+        </div>
       </section>
 
       <div class="stat-2x2">
@@ -3548,6 +4540,21 @@
       </div>
 
       ${renderSeventyTrackerCard(false)}
+
+      <section class="card card-stack">
+        <div class="row-between">
+          <div class="eyebrow eyebrow-gold">${zh ? '賽季外觀與稱號裝備' : 'SEASON COSMETICS'}</div>
+          <button class="btn btn-sm" data-action="set-subview" data-sub="main">${zh ? '去賽季領獎' : 'Season'}</button>
+        </div>
+        <div class="chip-row">
+          ${SEASON_REWARDS.filter((r) => r.type !== 'cardpack' && state.season.claimedRewards.includes(r.id)).map((r) => {
+            const cos = (state.season && state.season.cosmetics) || {};
+            const slotKey = r.type === 'frame' ? 'frameId' : (r.type === 'wallpaper' ? 'wallpaperId' : 'titleId');
+            const eq = cos[slotKey] === r.id;
+            return `<button class="chip ${eq ? 'active' : ''}" data-action="equip-season-item" data-id="${r.id}">${eq ? icon('check', 12) : ''} <span>${escapeHtml(zh ? r.titleZh : r.titleEn)}</span></button>`;
+          }).join('') || `<span class="muted-text">${zh ? '尚未解鎖賽季外觀（150 XP 起解鎖第一個頭像框）' : 'No season cosmetics unlocked yet (first frame unlocks at 150 XP).'}</span>`}
+        </div>
+      </section>
 
       <section class="card card-stack">
         <div class="eyebrow">${zh ? '最近動態' : 'RECENT ACTIVITY'}</div>
@@ -4628,8 +5635,8 @@
     return `
       ${renderToolHeader(t('cardsTitle'))}
       <div class="tarot-stage">
-        <div class="tarot-card rar-${pinned.rarity} ${ui.cardFlipping ? 'flipping' : ''}">
-          <img class="tarot-card-bg" src="./assets-v2/hero-night-city.jpg" alt="">
+        <div class="tarot-card rar-${pinned.rarity} ${ui.cardFlipping ? 'flipping' : ''}" data-action="flip-tarot-preview">
+          <img class="tarot-card-bg" src="${getEquippedWallpaperSrc() || './assets-v2/hero-night-city.jpg'}" alt="">
           <div class="row-between">
             <span class="img-chip" style="color:${STAT_META[pinned.stat].color};">${statIcon(pinned.stat, 13)} ${STAT_META[pinned.stat].en} · ${pinned.rarity.toUpperCase()}</span>
             <span class="img-chip">${collected.size}/${CARDS.length}</span>
@@ -5007,22 +6014,47 @@
         </div>
       </form>
 
-      <div class="eyebrow">${zh ? '每日提醒' : 'REMINDERS'}</div>
+      <div class="eyebrow">${zh ? '通知排程與連勝警報' : 'NOTIFICATION SCHEDULE'}</div>
       <div class="settings-group">
-        <div class="settings-row">
-          <div class="row-start">${icon('bell', 17)}<span>${zh ? '提醒時間' : 'Reminder Time'}</span></div>
-          <div class="row-start">
-            <input class="input" type="time" value="${state.settings.reminderTime}" data-setting-time aria-label="Reminder time" style="width:110px;min-height:38px;padding:4px 8px;">
-            <button class="toggle-sw ${state.settings.reminderEnabled ? 'on' : ''}" data-action="toggle-reminder" aria-label="Toggle reminder" aria-pressed="${state.settings.reminderEnabled}"></button>
-          </div>
-        </div>
-        <div class="settings-row">
-          <span class="muted-text">${zh ? `通知權限：${notifPerm}` : `Permission: ${notifPerm}`}</span>
-          <div class="row-start">
-            <button class="btn btn-sm" data-action="req-notif">${zh ? '授權' : 'Allow'}</button>
-            <button class="btn btn-sm" data-action="test-notif">${zh ? '測試' : 'Test'}</button>
-          </div>
-        </div>
+        ${(() => {
+          const r = ensureRemindersShape();
+          const nextInfo = getNextReminderSummary();
+          return `
+            ${REMINDER_SLOTS.map((slot) => {
+              const cfg = r[slot.key];
+              return `
+                <div class="settings-row" style="gap:8px;">
+                  <div class="row-start" style="min-width:0;flex:1;">
+                    ${icon('bell', 16)}
+                    <span style="font-size:13px;font-weight:700;">${zh ? slot.zh : slot.en}</span>
+                  </div>
+                  <div class="row-start" style="gap:8px;flex-shrink:0;">
+                    <input class="input" type="time" value="${cfg.time}" data-reminder-slot="${slot.key}" aria-label="${zh ? slot.zh : slot.en}" style="width:96px;min-height:36px;padding:4px 6px;font-size:12px;">
+                    <button class="toggle-sw ${cfg.enabled ? 'on' : ''}" data-action="toggle-reminder-slot" data-slot="${slot.key}" aria-label="Toggle ${slot.key}" aria-pressed="${cfg.enabled}"></button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div class="settings-row" style="flex-wrap:wrap;gap:8px;">
+              <div>
+                <div class="muted-text">${zh ? `通知權限：${notifPerm}` : `Permission: ${notifPerm}`}</div>
+                <div class="muted-text" style="font-size:11px;">${nextInfo ? (zh ? `下次排程：${nextInfo.time} (${nextInfo.diffMin} 分鐘後)` : `Next alert: ${nextInfo.time} (in ${nextInfo.diffMin}m)`) : (zh ? '未有啟用中嘅排程' : 'No active schedules')}</div>
+              </div>
+              <div class="row-start" style="gap:6px;">
+                <button class="btn btn-sm" data-action="req-notif">${zh ? '授權通知' : 'Allow'}</button>
+                <button class="btn btn-sm btn-primary" style="min-height:34px;" data-action="test-notif">${zh ? '測試通知' : 'Test'}</button>
+              </div>
+            </div>
+            ${ui.lastNotifStatus ? `<div style="padding:8px 14px;border-bottom:1px solid var(--line);"><div class="ai-status-box ok">${escapeHtml(ui.lastNotifStatus)}</div></div>` : ''}
+            <div style="padding:10px 14px;">
+              <div class="muted-text" style="font-size:11px;line-height:1.45;">
+                ${zh
+                  ? '網頁版限制說明：App 開啟期間會以 setTimeout + Service Worker showNotification 準時提示。因為無雲端 Push Server，當 iOS PWA 完全關閉（背景被系統殺掉）時未必能準時彈出。'
+                  : 'Web PWA limitation: Fires reliably via setTimeout + Service Worker showNotification while the app is open. Without a remote push server, iOS may not wake a fully closed PWA.'}
+              </div>
+            </div>
+          `;
+        })()}
       </div>
 
       <div class="eyebrow">${zh ? '跨裝置同步碼' : 'DEVICE SYNC CODE'}</div>
@@ -5082,22 +6114,39 @@
   /* =========================================================================
    * 11. MAIN RENDER & EVENT DELEGATION
    * ========================================================================= */
+  function applyScreenMotion(root, screenKey) {
+    const changed = ui.lastScreenKey !== '' && ui.lastScreenKey !== screenKey;
+    ui.lastScreenKey = screenKey;
+    const main = root.querySelector('.main-content');
+    if (!main) return;
+    if (!changed) {
+      main.classList.add('no-enter-anim');
+      return;
+    }
+    const cls = ui.navDir === 'forward' ? 'anim-slide-in'
+      : (ui.navDir === 'back' ? 'anim-slide-back' : 'anim-fade-up');
+    main.classList.add(cls);
+  }
+
   function render() {
     const root = document.getElementById('app');
     if (!root) return;
 
     if (ui.showPaywall) {
       root.innerHTML = renderPaywallScreen(Boolean(state.onboarded && state.paywallUnlocked));
+      applyScreenMotion(root, `paywall:${state.onboarded ? '1' : '0'}`);
       return;
     }
 
     if (!state.onboarded) {
       root.innerHTML = renderOnboarding();
+      applyScreenMotion(root, `ob:${ui.onboardStep}`);
       return;
     }
 
     if (!state.paywallUnlocked) {
       root.innerHTML = renderPaywallScreen(false);
+      applyScreenMotion(root, 'paywall:locked');
       return;
     }
 
@@ -5115,6 +6164,8 @@
       ${renderBottomNav()}
       ${renderFocusLockOverlay()}
     `;
+    const key = `${ui.tab}:${ui.subView}:${ui.seasonTab || 'league'}`;
+    applyScreenMotion(root, key);
   }
 
   function handleActionClick(btn) {
@@ -5134,23 +6185,27 @@
         break;
 
       case 'switch-tab':
+        ui.navDir = 'fade';
         ui.tab = btn.dataset.tab;
         ui.subView = ui.tab === 'workout' ? 'templates' : 'main';
         render();
         break;
 
       case 'set-subview':
+        ui.navDir = btn.dataset.sub === 'main' ? 'back' : 'forward';
         ui.subView = btn.dataset.sub;
         render();
         break;
 
       case 'open-settings':
+        ui.navDir = 'forward';
         ui.tab = 'tools';
         ui.subView = 'settings';
         render();
         break;
 
       case 'open-tool':
+        ui.navDir = 'forward';
         if (btn.dataset.tool === 'workout') {
           ui.tab = 'workout';
           ui.subView = 'templates';
@@ -5165,18 +6220,21 @@
         break;
 
       case 'open-workout':
+        ui.navDir = 'forward';
         ui.tab = 'workout';
         ui.subView = 'templates';
         render();
         break;
 
       case 'open-character':
+        ui.navDir = 'forward';
         ui.tab = 'rating';
         ui.subView = 'character';
         render();
         break;
 
       case 'open-achievements':
+        ui.navDir = 'forward';
         ui.tab = 'rating';
         ui.subView = 'achievements';
         render();
@@ -5187,6 +6245,7 @@
         break;
 
       case 'open-profile':
+        ui.navDir = 'forward';
         ui.tab = 'season';
         ui.subView = 'profile';
         render();
@@ -5240,10 +6299,57 @@
         break;
       }
 
+      case 'qe-difficulty': {
+        ui.qeDifficulty = btn.dataset.val || 'medium';
+        const hid = document.getElementById('qe-diff');
+        if (hid) hid.value = ui.qeDifficulty;
+        const form = document.getElementById('quest-editor-form');
+        if (form) {
+          form.querySelectorAll('[data-action="qe-difficulty"]').forEach((c) => {
+            c.classList.toggle('active', c.dataset.val === ui.qeDifficulty);
+          });
+        }
+        const xpIn = document.getElementById('qe-xp');
+        if (xpIn) {
+          const defXp = { easy: 15, medium: 30, hard: 60 }[ui.qeDifficulty] || 30;
+          xpIn.value = String(defXp);
+        }
+        break;
+      }
+
+      case 'qe-pick-blueprint': {
+        const bp = QUEST_BLUEPRINTS.find((x) => x.id === btn.dataset.id);
+        if (!bp) break;
+        const zh = isZh();
+        const titleEl = document.getElementById('qe-title');
+        const statEl = document.getElementById('qe-stat');
+        const diffEl = document.getElementById('qe-diff');
+        const xpEl = document.getElementById('qe-xp');
+        const tgtEl = document.getElementById('qe-target');
+        const stpEl = document.getElementById('qe-step');
+        const unitEl = document.getElementById('qe-unit');
+        if (titleEl) titleEl.value = zh ? bp.titleZh : bp.titleEn;
+        if (statEl) statEl.value = bp.stat;
+        if (diffEl) diffEl.value = bp.difficulty || 'medium';
+        if (xpEl) xpEl.value = String(bp.xp);
+        if (tgtEl) tgtEl.value = String(bp.target || 1);
+        if (stpEl) stpEl.value = String(bp.step || 1);
+        if (unitEl) unitEl.value = zh ? (bp.unitZh || '次') : (bp.unitEn || 'done');
+        ui.qeStat = bp.stat;
+        ui.qeDifficulty = bp.difficulty || 'medium';
+        const form = document.getElementById('quest-editor-form');
+        if (form) {
+          form.querySelectorAll('[data-action="qe-stat"]').forEach((c) => c.classList.toggle('active', c.dataset.stat === bp.stat));
+          form.querySelectorAll('[data-action="qe-difficulty"]').forEach((c) => c.classList.toggle('active', c.dataset.val === ui.qeDifficulty));
+        }
+        showToast(zh ? `已套用模板：${bp.titleZh}` : `Applied template: ${bp.titleEn}`);
+        break;
+      }
+
       case 'qe-xp-step': {
         const xpIn = document.getElementById('qe-xp');
         if (xpIn) {
-          const next = clamp((Number(xpIn.value) || 30) + (Number(btn.dataset.delta) || 0), 15, 60);
+          const next = clamp((Number(xpIn.value) || 30) + (Number(btn.dataset.delta) || 0), 10, 80);
           xpIn.value = String(next);
         }
         break;
@@ -5251,16 +6357,24 @@
 
       // Onboarding actions
       case 'ob-next':
-        ui.onboardStep = Math.min(9, ui.onboardStep + 1);
+        ui.navDir = 'forward';
+        ui.onboardStep = Math.min(15, ui.onboardStep + 1);
         render();
         break;
       case 'ob-prev':
+        ui.navDir = 'back';
         ui.onboardStep = Math.max(0, ui.onboardStep - 1);
         render();
         break;
       case 'ob-ans-pick':
         if (ui.onboardDraft && ui.onboardDraft.answers && btn.dataset.key) {
           ui.onboardDraft.answers[btn.dataset.key] = btn.dataset.val;
+          render();
+        }
+        break;
+      case 'ob-toggle-reminder':
+        if (ui.onboardDraft) {
+          ui.onboardDraft.reminderEnabled = !ui.onboardDraft.reminderEnabled;
           render();
         }
         break;
@@ -5295,7 +6409,8 @@
         finishOnboarding();
         break;
       case 'ob-to-paywall':
-        ui.onboardStep = 9;
+        ui.navDir = 'forward';
+        ui.onboardStep = 15;
         ui.showPaywall = true;
         render();
         break;
@@ -5311,6 +6426,7 @@
             unlockedAt: state.subscription && state.subscription.unlockedAt ? state.subscription.unlockedAt : todayStr(),
             mode: 'personal-free'
           };
+          ui.navDir = 'back';
           ui.showPaywall = false;
           saveState();
           render();
@@ -5320,13 +6436,15 @@
         }
         break;
       case 'open-paywall':
+        ui.navDir = 'forward';
         ui.showPaywall = true;
         render();
         break;
       case 'close-paywall':
+        ui.navDir = 'back';
         ui.showPaywall = false;
-        if (!state.onboarded && ui.onboardStep === 9) {
-          ui.onboardStep = 8;
+        if (!state.onboarded && ui.onboardStep === 15) {
+          ui.onboardStep = 14;
         }
         render();
         break;
@@ -5353,6 +6471,9 @@
         state.selectedDate = btn.dataset.date;
         saveState();
         render();
+        break;
+      case 'step-quest':
+        stepQuestProgress(state.selectedDate || todayStr(), btn.dataset.id, Number(btn.dataset.dir) || 1);
         break;
       case 'toggle-quest':
         toggleQuestComplete(state.selectedDate || todayStr(), btn.dataset.id);
@@ -5394,10 +6515,38 @@
         const sr = SEASON_REWARDS.find((r) => r.id === btn.dataset.id);
         if (!sr || state.season.claimedRewards.includes(sr.id) || state.totalXp < sr.minXp) break;
         state.season.claimedRewards.push(sr.id);
+        if (!state.season.cosmetics) state.season.cosmetics = { frameId: null, wallpaperId: null, titleId: null };
+        if (sr.type === 'cardpack') {
+          const pool = CARDS.filter((c) => !state.cards.collectedIds.includes(c.id));
+          const picks = (pool.length ? pool : CARDS).slice(0, 2);
+          picks.forEach((c) => {
+            if (!state.cards.collectedIds.includes(c.id)) state.cards.collectedIds.push(c.id);
+          });
+          if (picks[0]) state.cards.pinnedCardId = picks[0].id;
+        } else {
+          const slotKey = sr.type === 'frame' ? 'frameId' : (sr.type === 'wallpaper' ? 'wallpaperId' : 'titleId');
+          if (!state.season.cosmetics[slotKey]) state.season.cosmetics[slotKey] = sr.id;
+        }
         grantXp(sr.rewardXp, 'confidence', 15);
+        playSfx('perfect');
         saveState();
         render();
         showToast(isZh() ? `領取 ${sr.titleZh} (+${sr.rewardXp} XP)` : `Claimed ${sr.titleEn} (+${sr.rewardXp} XP)`);
+        break;
+      }
+      case 'equip-season-item': {
+        const sr = SEASON_REWARDS.find((r) => r.id === btn.dataset.id);
+        if (!sr || sr.type === 'cardpack' || !state.season.claimedRewards.includes(sr.id)) break;
+        if (!state.season.cosmetics) state.season.cosmetics = { frameId: null, wallpaperId: null, titleId: null };
+        const slotKey = sr.type === 'frame' ? 'frameId' : (sr.type === 'wallpaper' ? 'wallpaperId' : 'titleId');
+        const nextVal = state.season.cosmetics[slotKey] === sr.id ? null : sr.id;
+        state.season.cosmetics[slotKey] = nextVal;
+        playSfx('card');
+        saveState();
+        render();
+        showToast(nextVal
+          ? (isZh() ? `已裝備：${sr.titleZh}` : `Equipped: ${sr.titleEn}`)
+          : (isZh() ? `已卸下：${sr.titleZh}` : `Unequipped: ${sr.titleEn}`));
         break;
       }
       case 'gen-invite-code': {
@@ -5432,6 +6581,108 @@
         saveState();
         render();
         break;
+      case 'season-tab':
+        ui.seasonTab = btn.dataset.tab === 'friends' ? 'friends' : 'league';
+        render();
+        break;
+      case 'open-friend-challenges':
+        ui.navDir = 'back';
+        ui.tab = 'season';
+        ui.subView = 'main';
+        ui.seasonTab = 'friends';
+        render();
+        break;
+      case 'ch-set-type':
+        ui.chCreateType = btn.dataset.val || 'streak';
+        render();
+        break;
+      case 'ch-set-days':
+        ui.chCreateDays = Number(btn.dataset.val) || 7;
+        render();
+        break;
+      case 'ch-copy-code':
+        if (ui.exportedChallengeCode) {
+          shareText('Life Reset Challenge Code', ui.exportedChallengeCode).then((ok) =>
+            showToast(ok ? (isZh() ? '代碼已複製／分享' : 'Code copied/shared') : (isZh() ? '請手動複製代碼' : 'Copy code manually'))
+          );
+        }
+        break;
+      case 'ch-copy-invite': {
+        const ch = (state.season.challenges || []).find((x) => x.id === btn.dataset.id);
+        if (!ch) break;
+        const code = buildChallengeInviteCode(ch);
+        ui.exportedChallengeCode = code;
+        ui.exportedChallengeId = ch.id;
+        ui.exportedChallengeKind = 'invite';
+        render();
+        shareText('Life Reset Challenge', code).catch(() => {});
+        break;
+      }
+      case 'ch-gen-update': {
+        const ch = (state.season.challenges || []).find((x) => x.id === btn.dataset.id);
+        if (!ch) break;
+        const code = buildChallengeUpdateCode(ch);
+        ui.exportedChallengeCode = code;
+        ui.exportedChallengeId = ch.id;
+        ui.exportedChallengeKind = 'update';
+        render();
+        showToast(isZh() ? '已產生 LRU1 進度更新碼！分享俾朋友貼上即可同步。' : 'Generated LRU1 progress update code!');
+        break;
+      }
+      case 'ch-claim-reward': {
+        const ch = (state.season.challenges || []).find((x) => x.id === btn.dataset.id);
+        if (!ch || ch.rewardClaimed) break;
+        const ev = evaluateChallengeStatus(ch);
+        if (!ev.canClaimReward) break;
+        const mult = ev.verdict === 'win' ? 1 : (ev.verdict === 'loss' ? 0.5 : 0.75);
+        const xpGain = Math.max(20, Math.round(ch.rewardXp * mult));
+        ch.rewardClaimed = true;
+        grantXp(xpGain, 'confidence', 25);
+        playSfx('perfect');
+        saveState();
+        render();
+        showToast(isZh() ? `完成朋友挑戰！獲得 +${xpGain} XP` : `Challenge reward claimed! +${xpGain} XP`);
+        break;
+      }
+      case 'ch-delete':
+        state.season.challenges = (state.season.challenges || []).filter((x) => x.id !== btn.dataset.id);
+        saveState();
+        render();
+        break;
+      case 'gen-sample-challenge': {
+        const existing = (state.season.challenges || [])[0];
+        if (existing) {
+          const sampleUpd = {
+            v: 1,
+            id: existing.id,
+            senderName: existing.oppName || 'Sora',
+            senderVal: Math.max(1, Math.min(existing.target, Math.round(existing.target * 0.6))),
+            sentAt: todayStr()
+          };
+          ui.challengeCodeInput = `LRU1-${encodeBase64Utf8(JSON.stringify(sampleUpd))}`;
+          showToast(isZh() ? '已填入示範對手進度更新碼 (LRU1)，按匯入即可測試同步！' : 'Sample LRU1 update code filled. Tap Import to sync!');
+        } else {
+          const today = todayStr();
+          const sampleInv = {
+            v: 1,
+            id: `ch_demo_${Date.now()}`,
+            title: isZh() ? 'Sora 的 7 日連勝對決' : "Sora's 7D Streak Duel",
+            type: 'streak',
+            durationDays: 7,
+            target: 7,
+            rewardXp: 130,
+            startDate: addDays(today, -2),
+            endDate: addDays(today, 4),
+            senderName: 'Sora',
+            senderVal: 3,
+            sentAt: today
+          };
+          ui.challengeCodeInput = `LRC1-${encodeBase64Utf8(JSON.stringify(sampleInv))}`;
+          showToast(isZh() ? '已填入示範挑戰邀請碼 (LRC1)，按匯入即可加入！' : 'Sample LRC1 challenge code filled. Tap Import!');
+        }
+        render();
+        break;
+      }
 
       // Workout
       case 'wk-start-template': {
@@ -5851,6 +7102,12 @@
         saveState();
         render();
         break;
+      case 'flip-tarot-preview':
+        ui.cardFlipping = true;
+        playSfx('card');
+        render();
+        setTimeout(() => { ui.cardFlipping = false; }, 520);
+        break;
       case 'draw-card': {
         const today = todayStr();
         const freeToday = state.cards.lastDrawDate !== today;
@@ -5896,10 +7153,20 @@
         showToast(isZh() ? '已播放升級音效與震動回饋' : 'Played SFX & haptics test');
         break;
       case 'toggle-reminder':
-        state.settings.reminderEnabled = !state.settings.reminderEnabled;
-        saveState();
-        render();
+      case 'toggle-reminder-slot': {
+        const r = ensureRemindersShape();
+        const slotKey = btn.dataset.slot || 'evening';
+        if (r[slotKey]) {
+          r[slotKey].enabled = !r[slotKey].enabled;
+          if (slotKey === 'evening') {
+            state.settings.reminderEnabled = r[slotKey].enabled;
+          }
+          saveState();
+          scheduleReminders();
+          render();
+        }
         break;
+      }
       case 'req-notif':
         if (typeof window !== 'undefined' && 'Notification' in window) {
           Notification.requestPermission().then((perm) => {
@@ -5911,7 +7178,11 @@
         }
         break;
       case 'test-notif':
-        triggerAppNotification('Life Reset', isZh() ? '通知測試成功！準備完成今日任務。' : 'Reminder test successful!');
+        triggerAppNotification(
+          'Life Reset',
+          isZh() ? '通知測試成功！準備完成今日任務延續連勝。' : 'Reminder test successful! Keep your streak alive.',
+          { tag: 'lr-test' }
+        );
         break;
       case 'gen-sync-code':
         encodeSyncCode(state).then((code) => {
@@ -5932,15 +7203,12 @@
       case 'confirm-import-sync': {
         if (!ui.pendingSyncState) break;
         const incoming = ui.pendingSyncState;
-        const merged = deepMerge(createEmptyState(), incoming);
-        if (merged.onboarded && incoming.paywallUnlocked === undefined) {
-          merged.paywallUnlocked = true;
-        }
-        state = merged;
+        state = migrateLoadedState(incoming);
         ui.pendingSyncState = null;
         ui.syncCodeInput = '';
         ui.exportedSyncCode = '';
         saveState();
+        scheduleReminders();
         closeModal();
         ui.tab = 'home';
         ui.subView = 'main';
@@ -5991,7 +7259,11 @@
       const fd = new FormData(form);
       const title = String(fd.get('title') || '').trim();
       const stat = String(fd.get('stat') || 'discipline');
-      const xp = clamp(Number(fd.get('xp')) || 30, 15, 60);
+      const difficulty = ['easy', 'medium', 'hard'].includes(String(fd.get('difficulty'))) ? String(fd.get('difficulty')) : 'medium';
+      const xp = clamp(Number(fd.get('xp')) || 30, 10, 80);
+      const target = clamp(Number(fd.get('target')) || 1, 1, 30000);
+      const step = clamp(Number(fd.get('step')) || 1, 1, Math.max(1, target));
+      const unit = String(fd.get('unit') || '').trim() || (isZh() ? '次' : 'done');
       if (!title) return;
       if (ui.editingQuestId) {
         const q = state.quests.find((x) => x.id === ui.editingQuestId);
@@ -5999,8 +7271,13 @@
           q.titleZh = title;
           q.titleEn = title;
           q.stat = stat;
+          q.difficulty = difficulty;
           q.xp = xp;
           q.statXp = Math.round(xp * 0.72);
+          q.target = target;
+          q.step = step;
+          q.unitZh = unit;
+          q.unitEn = unit;
         }
       } else {
         state.quests.push({
@@ -6008,8 +7285,13 @@
           titleZh: title,
           titleEn: title,
           stat,
+          difficulty,
           xp,
           statXp: Math.round(xp * 0.72),
+          target,
+          step,
+          unitZh: unit,
+          unitEn: unit,
           tag: 'custom'
         });
       }
@@ -6033,6 +7315,106 @@
       saveState();
       render();
       showToast(firstToday ? (isZh() ? 'Check-in 已儲存！+10 XP' : 'Check-in saved! +10 XP') : (isZh() ? 'Check-in 已更新' : 'Check-in updated'));
+      return;
+    }
+
+    if (form.id === 'create-challenge-form') {
+      const fd = new FormData(form);
+      const type = ['streak', 'quests', 'xp'].includes(String(fd.get('type'))) ? String(fd.get('type')) : 'streak';
+      const durationDays = clamp(Number(fd.get('durationDays')) || 7, 7, 21);
+      const meta = getChallengeMeta(type, durationDays);
+      const customTitle = String(fd.get('title') || '').trim();
+      const startDate = todayStr();
+      const endDate = addDays(startDate, durationDays - 1);
+      const ch = {
+        id: uid('ch'),
+        title: customTitle || (isZh() ? meta.labelZh : meta.labelEn),
+        type,
+        durationDays,
+        target: meta.target,
+        rewardXp: meta.rewardXp,
+        startDate,
+        endDate,
+        createdBy: state.profile.name,
+        oppName: '',
+        oppValue: 0,
+        oppUpdatedAt: null,
+        rewardClaimed: false,
+        createdAt: Date.now()
+      };
+      if (!state.season.challenges) state.season.challenges = [];
+      state.season.challenges.unshift(ch);
+      ui.exportedChallengeCode = buildChallengeInviteCode(ch);
+      ui.exportedChallengeId = ch.id;
+      ui.exportedChallengeKind = 'invite';
+      saveState();
+      render();
+      showToast(isZh() ? '挑戰已建立並產生 LRC1 挑戰碼！' : 'Challenge created & LRC1 code ready!');
+      return;
+    }
+
+    if (form.id === 'import-challenge-form') {
+      const fd = new FormData(form);
+      const raw = String(fd.get('code') || '').trim();
+      if (!state.season.challenges) state.season.challenges = [];
+      if (raw.startsWith('LRC1-')) {
+        try {
+          const obj = JSON.parse(decodeBase64Utf8(raw.slice(5)));
+          if (!obj || !obj.id || !obj.type || !obj.startDate || !obj.endDate) throw new Error('bad');
+          const existing = state.season.challenges.find((x) => x.id === obj.id);
+          if (existing) {
+            existing.oppName = String(obj.senderName || 'Friend').slice(0, 24);
+            existing.oppValue = Math.max(0, Number(obj.senderVal) || 0);
+            existing.oppUpdatedAt = obj.sentAt || todayStr();
+          } else {
+            state.season.challenges.unshift({
+              id: String(obj.id),
+              title: String(obj.title || 'Friend Challenge').slice(0, 48),
+              type: ['streak', 'quests', 'xp'].includes(obj.type) ? obj.type : 'streak',
+              durationDays: Number(obj.durationDays) || 7,
+              target: Math.max(1, Number(obj.target) || 7),
+              rewardXp: Math.max(40, Number(obj.rewardXp) || 120),
+              startDate: String(obj.startDate),
+              endDate: String(obj.endDate),
+              createdBy: String(obj.senderName || 'Friend').slice(0, 24),
+              oppName: String(obj.senderName || 'Friend').slice(0, 24),
+              oppValue: Math.max(0, Number(obj.senderVal) || 0),
+              oppUpdatedAt: obj.sentAt || todayStr(),
+              rewardClaimed: false,
+              createdAt: Date.now()
+            });
+          }
+          ui.challengeCodeInput = '';
+          saveState();
+          render();
+          showToast(isZh() ? `已加入 ${obj.senderName || '朋友'} 的挑戰！` : `Joined ${obj.senderName || 'friend'}'s challenge!`);
+        } catch (e) {
+          showToast(isZh() ? 'LRC1 挑戰碼格式無效' : 'Invalid LRC1 challenge code');
+        }
+        return;
+      }
+      if (raw.startsWith('LRU1-')) {
+        try {
+          const obj = JSON.parse(decodeBase64Utf8(raw.slice(5)));
+          if (!obj || !obj.id) throw new Error('bad');
+          const ch = state.season.challenges.find((x) => x.id === obj.id);
+          if (!ch) {
+            showToast(isZh() ? '找不到對應挑戰，請先匯入該挑戰的 LRC1 挑戰碼！' : 'Matching challenge not found. Import its LRC1 invite first.');
+            return;
+          }
+          ch.oppName = String(obj.senderName || ch.oppName || 'Friend').slice(0, 24);
+          ch.oppValue = Math.max(0, Number(obj.senderVal) || 0);
+          ch.oppUpdatedAt = obj.sentAt || todayStr();
+          ui.challengeCodeInput = '';
+          saveState();
+          render();
+          showToast(isZh() ? `已同步 ${ch.oppName} 的最新進度！` : `Synced ${ch.oppName}'s latest progress!`);
+        } catch (e) {
+          showToast(isZh() ? 'LRU1 更新碼格式無效' : 'Invalid LRU1 update code');
+        }
+        return;
+      }
+      showToast(isZh() ? '代碼需以 LRC1- 或 LRU1- 開頭' : 'Code must start with LRC1- or LRU1-');
       return;
     }
 
@@ -6267,10 +7649,17 @@
       const tEl = e.target;
       if (tEl.dataset.obField && ui.onboardDraft) {
         ui.onboardDraft[tEl.dataset.obField] = tEl.value;
+        if (tEl.dataset.obField === 'bedTime' && ui.onboardDraft.answers) {
+          ui.onboardDraft.answers.bedTime = tEl.value;
+        }
+      } else if (tEl.dataset.obAnsNum && ui.onboardDraft && ui.onboardDraft.answers) {
+        ui.onboardDraft.answers[tEl.dataset.obAnsNum] = Number(tEl.value) || 0;
       } else if (tEl.dataset.obRange && ui.onboardDraft) {
         ui.onboardDraft.answers[tEl.dataset.obRange] = Number(tEl.value);
         const suffix = tEl.dataset.obRange === 'sleepHours' || tEl.dataset.obRange === 'screenHours' ? 'h'
-          : (tEl.dataset.obRange === 'exercisePerWeek' ? 'x' : (tEl.dataset.obRange === 'readingMinutes' ? 'm' : ''));
+          : (tEl.dataset.obRange === 'exercisePerWeek' ? 'x'
+          : (tEl.dataset.obRange === 'readingMinutes' ? 'm'
+          : (tEl.dataset.obRange === 'waterCups' ? (isZh() ? '杯' : 'c') : '')));
         const valEl = document.querySelector(`[data-ob-val="${tEl.dataset.obRange}"]`)
           || (tEl.previousElementSibling && tEl.previousElementSibling.querySelector('strong'));
         if (valEl) valEl.textContent = `${tEl.value}${suffix}`;
@@ -6300,6 +7689,8 @@
         if (s) s[tEl.dataset.wkInput] = Number(tEl.value) || 0;
       } else if (tEl.id === 'friend-code-in') {
         ui.friendCodeInput = tEl.value;
+      } else if (tEl.id === 'challenge-code-in') {
+        ui.challengeCodeInput = tEl.value;
       } else if (tEl.id === 'sync-code-in') {
         ui.syncCodeInput = tEl.value;
       }
@@ -6311,9 +7702,22 @@
         ui.onboardDraft.answers[tEl.dataset.obAns] = tEl.value;
       } else if (tEl.dataset.counterEx !== undefined) {
         timers.counter.exerciseId = tEl.value;
+      } else if (tEl.dataset.reminderSlot !== undefined) {
+        const r = ensureRemindersShape();
+        const slotKey = tEl.dataset.reminderSlot;
+        if (r[slotKey]) {
+          r[slotKey].time = tEl.value || r[slotKey].time;
+          if (slotKey === 'evening') state.settings.reminderTime = r[slotKey].time;
+          saveState();
+          scheduleReminders();
+          render();
+        }
       } else if (tEl.dataset.settingTime !== undefined) {
+        const r = ensureRemindersShape();
         state.settings.reminderTime = tEl.value || '21:00';
+        r.evening.time = state.settings.reminderTime;
         saveState();
+        scheduleReminders();
       } else if (tEl.dataset.photoTarget && tEl.files && tEl.files[0]) {
         const target = tEl.dataset.photoTarget;
         compressImageFile(tEl.files[0]).then((dataUrl) => {
@@ -6339,11 +7743,9 @@
           try {
             const parsed = JSON.parse(String(reader.result || ''));
             if (!parsed || typeof parsed !== 'object' || !('totalXp' in parsed)) throw new Error('Invalid');
-            state = deepMerge(createEmptyState(), parsed);
-            if (state.onboarded && parsed.paywallUnlocked === undefined) {
-              state.paywallUnlocked = true;
-            }
+            state = migrateLoadedState(parsed);
             saveState();
+            scheduleReminders();
             ui.tab = 'home';
             ui.subView = 'main';
             render();
@@ -6402,6 +7804,7 @@
     applyScreenDeepLink();
     setupDelegatedEvents();
     ensureTicker();
+    scheduleReminders();
     render();
     updateAppBadge();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -6421,6 +7824,7 @@
       if (!document.hidden) {
         updateAppBadge();
         syncWakeLock();
+        scheduleReminders();
       }
     });
     registerServiceWorker();
