@@ -212,7 +212,22 @@
     { id: 'q_gratitude', titleZh: '寫下 3 件今日贏咗或感恩嘅事', titleEn: 'List 3 daily wins or gratitudes', stat: 'confidence', difficulty: 'easy', xp: 15, statXp: 12, target: 3, step: 1, unitZh: '件', unitEn: 'wins', tag: 'journal' },
     { id: 'q_social_hi', titleZh: '主動問候朋友／同學或讚美別人', titleEn: 'Initiate 2 genuine check-ins', stat: 'confidence', difficulty: 'easy', xp: 20, statXp: 16, target: 2, step: 1, unitZh: '次', unitEn: 'chats', tag: 'social' },
     { id: 'q_voice_practice', titleZh: '大聲朗讀或錄音練習表達 5 分鐘', titleEn: '5-min vocal clarity & posture drill', stat: 'confidence', difficulty: 'medium', xp: 30, statXp: 22, target: 5, step: 1, unitZh: '分鐘', unitEn: 'min', tag: 'social' },
-    { id: 'q_comfort_zone', titleZh: '跨出舒適圈：完成 1 件高難度社交/公開任務', titleEn: 'Comfort-zone breakthrough action', stat: 'confidence', difficulty: 'hard', xp: 70, statXp: 48, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'social' }
+    { id: 'q_comfort_zone', titleZh: '跨出舒適圈：完成 1 件高難度社交/公開任務', titleEn: 'Comfort-zone breakthrough action', stat: 'confidence', difficulty: 'hard', xp: 70, statXp: 48, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'social' },
+    // v7 expansion (+14 = 48 templates)
+    { id: 'q_plank', titleZh: '平板支撐累積秒數', titleEn: 'Accumulate plank hold', stat: 'strength', difficulty: 'medium', xp: 30, statXp: 22, target: 120, step: 30, unitZh: '秒', unitEn: 'sec', tag: 'pushup' },
+    { id: 'q_burpees', titleZh: '波比跳燃脂挑戰', titleEn: 'Burpee conditioning reps', stat: 'strength', difficulty: 'hard', xp: 55, statXp: 38, target: 30, step: 10, unitZh: '下', unitEn: 'reps', tag: 'fitness' },
+    { id: 'q_stairs', titleZh: '行樓梯代替搭𨋢', titleEn: 'Take stairs instead of lift', stat: 'strength', difficulty: 'easy', xp: 15, statXp: 12, target: 5, step: 1, unitZh: '層', unitEn: 'floors', tag: 'steps' },
+    { id: 'q_make_bed', titleZh: '起床即刻整理床鋪', titleEn: 'Make bed right after waking', stat: 'discipline', difficulty: 'easy', xp: 10, statXp: 8, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'core' },
+    { id: 'q_plan_tomorrow', titleZh: '睡前寫低明日三大優先事項', titleEn: 'Plan tomorrow top 3 before bed', stat: 'discipline', difficulty: 'easy', xp: 20, statXp: 15, target: 3, step: 1, unitZh: '項', unitEn: 'items', tag: 'journal' },
+    { id: 'q_no_spend', titleZh: '全日零衝動消費', titleEn: 'Zero impulse spending day', stat: 'discipline', difficulty: 'medium', xp: 35, statXp: 25, target: 1, step: 1, unitZh: '日', unitEn: 'day', tag: 'diet' },
+    { id: 'q_single_task', titleZh: '單一任務清單：逐項完成唔跳項', titleEn: 'Single-task list without switching', stat: 'focus', difficulty: 'medium', xp: 35, statXp: 24, target: 5, step: 1, unitZh: '項', unitEn: 'items', tag: 'focus' },
+    { id: 'q_breath_reset', titleZh: '專注前箱式呼吸重置', titleEn: 'Box-breathing reset before work', stat: 'focus', difficulty: 'easy', xp: 15, statXp: 12, target: 4, step: 1, unitZh: '輪', unitEn: 'rounds', tag: 'meditation' },
+    { id: 'q_teach_back', titleZh: '將今日學到嘅嘢講俾人聽', titleEn: 'Teach back one thing learned', stat: 'wisdom', difficulty: 'medium', xp: 35, statXp: 25, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'study' },
+    { id: 'q_math_drill', titleZh: '心算／邏輯題訓練', titleEn: 'Mental math & logic drills', stat: 'wisdom', difficulty: 'easy', xp: 20, statXp: 15, target: 20, step: 5, unitZh: '題', unitEn: 'problems', tag: 'study' },
+    { id: 'q_podcast', titleZh: '聽一集知識型 Podcast 並記重點', titleEn: 'Knowledge podcast + key notes', stat: 'wisdom', difficulty: 'easy', xp: 20, statXp: 15, target: 1, step: 1, unitZh: '集', unitEn: 'episode', tag: 'reading' },
+    { id: 'q_eye_contact', titleZh: '對話時保持眼神接觸練習', titleEn: 'Eye-contact conversation practice', stat: 'confidence', difficulty: 'easy', xp: 20, statXp: 15, target: 3, step: 1, unitZh: '次', unitEn: 'chats', tag: 'social' },
+    { id: 'q_help_someone', titleZh: '主動幫一個人解決小問題', titleEn: 'Help someone with one thing', stat: 'confidence', difficulty: 'easy', xp: 25, statXp: 18, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'social' },
+    { id: 'q_mirror_talk', titleZh: '對鏡練習自我介紹／演講', titleEn: 'Mirror talk & presentation drill', stat: 'confidence', difficulty: 'medium', xp: 30, statXp: 22, target: 5, step: 1, unitZh: '分鐘', unitEn: 'min', tag: 'social' }
   ];
 
   const BOSSES = [
@@ -814,7 +829,27 @@
     { id: 'c_f5', stat: 'focus', rarity: 'epic', titleZh: '雷射心流', titleEn: 'Laser Flow State', quoteZh: '所有雜音退場，只剩低你同眼前最關鍵嘅目標。', quoteEn: 'Noise fades away; only you and the craft remain.' },
     { id: 'c_f6', stat: 'focus', rarity: 'common', titleZh: '視線清場', titleEn: 'Clean Horizon', quoteZh: '書桌乾淨一寸，思緒就清晰一分。', quoteEn: 'Clear your desk to clear the mental static.' },
     { id: 'c_f7', stat: 'focus', rarity: 'epic', titleZh: '深海潛行', titleEn: 'Deep Dive Mode', quoteZh: '唔睇反應、唔追熱搜，連續深潛一小時嘅產出抵過散亂一日。', quoteEn: 'One unbroken deep hour outweighs eight distracted ones.' },
-    { id: 'c_leg_f', stat: 'focus', rarity: 'legendary', titleZh: '星辰焦點 · 無界心流', titleEn: 'Astral Focus', quoteZh: '心無旁騖之時，時間會站喺你嗰邊，將微光聚成烈焰。', quoteEn: 'When attention gathers into a single beam, ordinary hours ignite.' }
+    { id: 'c_leg_f', stat: 'focus', rarity: 'legendary', titleZh: '星辰焦點 · 無界心流', titleEn: 'Astral Focus', quoteZh: '心無旁騖之時，時間會站喺你嗰邊，將微光聚成烈焰。', quoteEn: 'When attention gathers into a single beam, ordinary hours ignite.' },
+
+    // v7 expansion (+18 = 60 cards)
+    { id: 'c_w8', stat: 'wisdom', rarity: 'common', titleZh: '寫低先諗得清', titleEn: 'Write to Think', quoteZh: '腦入面打結嘅事，寫成三行字通常就解開一半。', quoteEn: 'Tangled thoughts untie once written in three lines.' },
+    { id: 'c_w9', stat: 'wisdom', rarity: 'rare', titleZh: '慢即是快', titleEn: 'Slow Is Smooth', quoteZh: '做啱一次，勝過做錯三次再補鑊。', quoteEn: 'Doing it right once beats redoing it three times.' },
+    { id: 'c_w10', stat: 'wisdom', rarity: 'epic', titleZh: '第二層思考', titleEn: 'Second-Order Thinking', quoteZh: '唔只問下一步會點，仲要問再下一步會點。', quoteEn: 'Ask not only what happens next, but what happens after that.' },
+    { id: 'c_c8', stat: 'confidence', rarity: 'common', titleZh: '唔使等批准', titleEn: 'No Permission Needed', quoteZh: '你嘅進步唔需要任何人點頭先開始。', quoteEn: 'Your growth needs no one’s approval to begin.' },
+    { id: 'c_c9', stat: 'confidence', rarity: 'rare', titleZh: '失敗係數據', titleEn: 'Failure Is Data', quoteZh: '一次唔得唔代表你唔得，只代表呢個方法唔得。', quoteEn: 'One failed attempt indicts the method, not you.' },
+    { id: 'c_c10', stat: 'confidence', rarity: 'epic', titleZh: '企喺自己嗰邊', titleEn: 'On Your Own Side', quoteZh: '用同朋友講嘢嘅語氣同自己講嘢，你會行得更遠。', quoteEn: 'Speak to yourself like a friend and you will go further.' },
+    { id: 'c_s7', stat: 'strength', rarity: 'common', titleZh: '行多一步', titleEn: 'One More Step', quoteZh: '唔使跑贏全世界，行多一步已經贏緊尋日。', quoteEn: 'You only need one more step than yesterday.' },
+    { id: 'c_s8', stat: 'strength', rarity: 'rare', titleZh: '汗水係收據', titleEn: 'Sweat Receipts', quoteZh: '每一滴汗都係你俾未來自己嘅收據。', quoteEn: 'Every drop of sweat is a receipt for your future self.' },
+    { id: 'c_s9', stat: 'strength', rarity: 'epic', titleZh: '身體係基地', titleEn: 'Body Is Base Camp', quoteZh: '所有野心都要有個強壯嘅身體做基地先攻得上。', quoteEn: 'Every ambition needs a strong body as its base camp.' },
+    { id: 'c_d7', stat: 'discipline', rarity: 'common', titleZh: '清單唔會呃人', titleEn: 'The List Is Honest', quoteZh: '跟清單做，唔跟心情做，日子自然穩陣。', quoteEn: 'Follow the list, not the mood, and days stay steady.' },
+    { id: 'c_d8', stat: 'discipline', rarity: 'rare', titleZh: '早五分鐘', titleEn: 'Five Minutes Early', quoteZh: '所有事早五分鐘準備，焦慮會少一半。', quoteEn: 'Prepare five minutes early and anxiety halves.' },
+    { id: 'c_d9', stat: 'discipline', rarity: 'epic', titleZh: '守約者', titleEn: 'Oath Keeper', quoteZh: '對自己守約嘅人，時間會慢慢企喺佢嗰邊。', quoteEn: 'Time sides with those who keep promises to themselves.' },
+    { id: 'c_f8', stat: 'focus', rarity: 'common', titleZh: '一件事做完先', titleEn: 'Finish One Thing', quoteZh: '完成一件細事嘅滿足感，勝過開十件大事。', quoteEn: 'Finishing one small thing beats starting ten big ones.' },
+    { id: 'c_f9', stat: 'focus', rarity: 'rare', titleZh: '通知係稅', titleEn: 'Notifications Are Tax', quoteZh: '每一次彈出通知，都係向你專注力收稅。', quoteEn: 'Every ping taxes your attention.' },
+    { id: 'c_f10', stat: 'focus', rarity: 'epic', titleZh: '靜水深流', titleEn: 'Still Water Runs Deep', quoteZh: '表面平靜、底下全速，先係高手嘅專注。', quoteEn: 'Calm on the surface, full speed underneath.' },
+    { id: 'c_leg_w2', stat: 'wisdom', rarity: 'legendary', source: 'boss', titleZh: '星圖學者 · 萬象歸一', titleEn: 'Star Chart Sage', quoteZh: '將散落嘅知識連成星圖，你先睇得清自己條路。', quoteEn: 'Connect scattered knowledge into a chart and your path appears.' },
+    { id: 'c_leg_s2', stat: 'strength', rarity: 'legendary', source: 'boss', titleZh: '不滅引擎 · 心臟轟鳴', titleEn: 'Undying Engine', quoteZh: '心跳聲就係你體內永不停機嘅引擎聲。', quoteEn: 'Your heartbeat is an engine that never switches off.' },
+    { id: 'c_leg_c2', stat: 'confidence', rarity: 'legendary', source: 'season', titleZh: '賽季傳奇 · 破曉旗手', titleEn: 'Season Legend: Dawn Standard', quoteZh: '舉起自己面旗行前，後面嘅人自然會跟上。', quoteEn: 'Raise your own standard and others will follow.' }
   ];
 
   const BREATH_PATTERNS = [
@@ -1190,6 +1225,7 @@
     journalSearch: '',
     journalMoodFilter: 'all',
     journalPhotoPreview: '',
+    journalPhotos: [],
     editingJournalId: null,
     cardFilter: 'all',
     cardRarityFilter: 'all',
@@ -1280,7 +1316,7 @@
         clone.tools.calorieEntries = clone.tools.calorieEntries.map((e) => Object.assign({}, e, { photoDataUrl: '' }));
       }
       if (Array.isArray(clone.journal)) {
-        clone.journal = clone.journal.map((j) => Object.assign({}, j, { photoDataUrl: '' }));
+        clone.journal = clone.journal.map((j) => Object.assign({}, j, { photoDataUrl: '', photos: [] }));
       }
     }
     return clone;
@@ -2764,7 +2800,7 @@
     state.profile = {
       name: (d.name || '').trim() || 'Challenger',
       classId: d.classId,
-      avatar: d.avatar === 'female' ? 'female' : 'male',
+      avatar: AVATAR_OPTIONS.some((o) => o.id === d.avatar) ? d.avatar : 'male',
       wakeTime: d.wakeTime || '07:00',
       bedTime: d.bedTime || d.answers.bedTime || '23:30',
       intensity: d.intensity,
@@ -3742,6 +3778,21 @@
         <span class="badge-pill">${icon('dumbbell', 12)} ${escapeHtml(zh ? (ex.equipmentZh || (ex.equipmentFree ? '徒手' : '器械')) : (ex.equipmentEn || (ex.equipmentFree ? 'Bodyweight' : 'Gear')))}</span>
         <span class="badge-pill">${icon('layers', 12)} ${ex.sets} × ${ex.reps}${ex.weight ? ` · ${ex.weight}kg` : ''}</span>
       </div>
+      <div class="ex-demo ex-demo-${ex.muscle}" aria-hidden="true">
+        <svg viewBox="0 0 200 110" class="ex-demo-svg">
+          <line x1="10" y1="96" x2="190" y2="96" class="ex-ground"/>
+          <g class="ex-figure">
+            <circle cx="100" cy="26" r="9" class="ex-head"/>
+            <line x1="100" y1="35" x2="100" y2="62" class="ex-limb ex-torso"/>
+            <line x1="100" y1="42" x2="78" y2="58" class="ex-limb ex-arm-l"/>
+            <line x1="100" y1="42" x2="122" y2="58" class="ex-limb ex-arm-r"/>
+            <line x1="100" y1="62" x2="86" y2="94" class="ex-limb ex-leg-l"/>
+            <line x1="100" y1="62" x2="114" y2="94" class="ex-limb ex-leg-r"/>
+          </g>
+          <circle cx="100" cy="55" r="34" class="ex-pulse"/>
+        </svg>
+        <div class="ex-demo-label">${zh ? '動作節奏示範 · 跟住呼吸做' : 'FORM RHYTHM DEMO · BREATHE WITH IT'}</div>
+      </div>
       <div class="card-2 card-stack" style="gap:6px;">
         <div class="eyebrow eyebrow-brand">${zh ? '動作重點' : 'FORM CUE'}</div>
         <div style="font-weight:700;font-size:13px;">${escapeHtml(zh ? ex.cueZh : (ex.cueEn || ex.cueZh))}</div>
@@ -3930,16 +3981,28 @@
     return `<span style="color:${color};display:inline-flex;align-items:center;">${icon(map[statKey] || 'star', size)}</span>`;
   }
 
+  const AVATAR_OPTIONS = [
+    { id: 'male', zh: '男主角', en: 'Male Lead', img: './assets-v2/profile-avatar-male.jpg', charImg: './assets-v2/character-male.jpg' },
+    { id: 'female', zh: '女主角', en: 'Female Lead', img: './assets-v2/profile-avatar-female.jpg', charImg: './assets-v2/character-female.jpg' },
+    { id: 'rogue', zh: '夜城浪人', en: 'Night Rogue', img: './assets-v2/insight-rogue-hero.jpg', charImg: './assets-v2/insight-rogue-hero.jpg' },
+    { id: 'sentinel', zh: '破曉哨兵', en: 'Dawn Sentinel', img: './assets-v2/rating-side-character.jpg', charImg: './assets-v2/rating-side-character.jpg' },
+    { id: 'champion', zh: '賽季冠軍', en: 'Season Champion', img: './assets-v2/achievement-season-trophy.jpg', charImg: './assets-v2/achievement-season-trophy.jpg' },
+    { id: 'sage', zh: '智慧賢者', en: 'Wisdom Sage', img: './assets-v2/achievement-wisdom-book.jpg', charImg: './assets-v2/achievement-wisdom-book.jpg' }
+  ];
+
   function getAvatar() {
-    return state.profile && state.profile.avatar === 'female' ? 'female' : 'male';
+    const a = state.profile && state.profile.avatar;
+    return AVATAR_OPTIONS.some((o) => o.id === a) ? a : 'male';
   }
 
   function getAvatarImg(gender) {
-    return `./assets-v2/profile-avatar-${gender === 'female' ? 'female' : 'male'}.jpg`;
+    const opt = AVATAR_OPTIONS.find((o) => o.id === (gender || getAvatar()));
+    return opt ? opt.img : './assets-v2/profile-avatar-male.jpg';
   }
 
   function getCharacterImg(gender) {
-    return `./assets-v2/character-${gender === 'female' ? 'female' : 'male'}.jpg`;
+    const opt = AVATAR_OPTIONS.find((o) => o.id === (gender || getAvatar()));
+    return opt ? opt.charImg : './assets-v2/character-male.jpg';
   }
 
   function getQuestImage(q) {
@@ -4400,21 +4463,15 @@
           <div class="eyebrow eyebrow-brand">${zh ? '角色建立' : 'CHARACTER SETUP'}</div>
           <h2 class="ob-question">${zh ? '揀選角色外觀、稱呼與職業' : 'Choose your avatar, name & class'}</h2>
         </div>
-        <div class="avatar-pick-grid">
-          <button type="button" class="avatar-pick-card ${d.avatar === 'male' ? 'selected' : ''}" data-action="ob-avatar" data-avatar="male">
-            <img src="./assets-v2/character-male.jpg" alt="Male Hero">
+        <div class="avatar-pick-grid avatar-pick-grid-6">
+          ${AVATAR_OPTIONS.map((o) => `
+          <button type="button" class="avatar-pick-card ${d.avatar === o.id ? 'selected' : ''}" data-action="ob-avatar" data-avatar="${o.id}">
+            <img src="${o.charImg}" alt="${zh ? o.zh : o.en}">
             <div class="avatar-pick-meta">
-              <strong style="font-size:13px;">${zh ? '男主角' : 'Male'}</strong>
-              ${d.avatar === 'male' ? `<span class="img-chip" style="background:var(--cream);color:#070708;">${icon('check', 12)}</span>` : ''}
+              <strong style="font-size:12px;">${zh ? o.zh : o.en}</strong>
+              ${d.avatar === o.id ? `<span class="img-chip" style="background:var(--cream);color:#070708;">${icon('check', 12)}</span>` : ''}
             </div>
-          </button>
-          <button type="button" class="avatar-pick-card ${d.avatar === 'female' ? 'selected' : ''}" data-action="ob-avatar" data-avatar="female">
-            <img src="./assets-v2/character-female.jpg" alt="Female Hero">
-            <div class="avatar-pick-meta">
-              <strong style="font-size:13px;">${zh ? '女主角' : 'Female'}</strong>
-              ${d.avatar === 'female' ? `<span class="img-chip" style="background:var(--cream);color:#070708;">${icon('check', 12)}</span>` : ''}
-            </div>
-          </button>
+          </button>`).join('')}
         </div>
         <div class="field">
           <label class="field-label" for="ob-name">${zh ? '玩家名稱' : 'Player Name'}</label>
@@ -6409,8 +6466,7 @@
         </div>
         <div class="muted-text">${zh ? `目標起床 ${state.profile.wakeTime || '07:00'} · 強度 ${{steady:'穩健',balanced:'標準',intense:'硬派'}[state.profile.intensity] || state.profile.intensity}` : `Wake ${state.profile.wakeTime || '07:00'} · ${state.profile.intensity}`}</div>
         <div class="segmented" style="margin-top:6px;">
-          <button class="seg-btn ${gender === 'male' ? 'active' : ''}" data-action="toggle-avatar" data-avatar="male">${zh ? '男主角形象' : 'Male Avatar'}</button>
-          <button class="seg-btn ${gender === 'female' ? 'active' : ''}" data-action="toggle-avatar" data-avatar="female">${zh ? '女主角形象' : 'Female Avatar'}</button>
+          ${AVATAR_OPTIONS.map((o) => `<button type="button" class="avatar-thumb ${gender === o.id ? 'active' : ''}" data-action="toggle-avatar" data-avatar="${o.id}" aria-label="${zh ? o.zh : o.en}"><img src="${o.img}" alt=""><span>${zh ? o.zh : o.en}</span></button>`).join('')}
         </div>
       </section>
 
@@ -7719,12 +7775,10 @@
         </div>
         <label class="upload-drop" for="jr-photo">
           ${icon('camera', 20)}
-          <span>${zh ? '點擊附上相片（本地壓縮儲存）' : 'Tap to attach photo (compressed)'}</span>
-          <input id="jr-photo" class="sr-only-input" type="file" accept="image/*" capture="environment" data-photo-target="journal">
+          <span>${zh ? '點擊附上相片（最多 4 張，本地壓縮儲存）' : 'Tap to attach photos (up to 4, compressed)'}</span>
+          <input id="jr-photo" class="sr-only-input" type="file" accept="image/*" multiple data-photo-target="journal">
         </label>
-        ${(ui.journalPhotoPreview || (editing && editing.photoDataUrl))
-          ? `<img class="photo-preview" src="${ui.journalPhotoPreview || editing.photoDataUrl}" alt="Journal preview">`
-          : ''}
+        ${(() => { const ph = (ui.journalPhotos && ui.journalPhotos.length) ? ui.journalPhotos : (editing ? (editing.photos && editing.photos.length ? editing.photos : (editing.photoDataUrl ? [editing.photoDataUrl] : [])) : []); return ph.length ? `<div class="journal-photo-grid">${ph.map((src, i) => `<div class="journal-photo-cell"><img src="${src}" alt="Journal photo ${i + 1}"><button type="button" class="journal-photo-remove" data-action="jr-remove-photo" data-idx="${i}" aria-label="Remove photo">${icon('x', 12)}</button></div>`).join('')}</div>` : ''; })()}
         <button type="submit" class="cta-primary">${editing ? t('save') : (zh ? '發佈日記 (+30 XP)' : 'Publish Entry (+30 XP)')}</button>
       </form>
 
@@ -7744,9 +7798,11 @@
           const mObj = moods.find((x) => x.id === j.mood) || moods[1];
           return `
             <article class="card journal-card">
-              ${j.photoDataUrl
-                ? `<img class="journal-cover" src="${j.photoDataUrl}" alt="Journal attachment">`
-                : `<img class="journal-cover strip" src="${mObj.art}" alt="">`}
+              ${(j.photos && j.photos.length > 1)
+                ? `<div class="journal-photo-grid cover">${j.photos.slice(0, 4).map((src) => `<div class="journal-photo-cell"><img src="${src}" alt="Journal attachment"></div>`).join('')}</div>`
+                : (j.photoDataUrl
+                  ? `<img class="journal-cover" src="${j.photoDataUrl}" alt="Journal attachment">`
+                  : `<img class="journal-cover strip" src="${mObj.art}" alt="">`)}
               <div class="journal-body">
                 <div class="row-between">
                   <div class="row-start">
@@ -8077,8 +8133,7 @@
         <div class="settings-row">
           <div class="row-start"><img class="top-avatar-img" src="${getAvatarImg()}" alt=""><span style="font-weight:700;">${zh ? '角色外觀' : 'Avatar'}</span></div>
           <div class="segmented" style="width:150px;">
-            <button type="button" class="seg-btn ${gender === 'male' ? 'active' : ''}" style="min-height:30px;font-size:11px;" data-action="toggle-avatar" data-avatar="male">${zh ? '男' : 'Male'}</button>
-            <button type="button" class="seg-btn ${gender === 'female' ? 'active' : ''}" style="min-height:30px;font-size:11px;" data-action="toggle-avatar" data-avatar="female">${zh ? '女' : 'Female'}</button>
+            ${AVATAR_OPTIONS.map((o) => `<button type="button" class="avatar-thumb sm ${gender === o.id ? 'active' : ''}" data-action="toggle-avatar" data-avatar="${o.id}" aria-label="${zh ? o.zh : o.en}"><img src="${o.img}" alt=""></button>`).join('')}
           </div>
         </div>
         <div class="settings-row">
@@ -8437,7 +8492,7 @@
         break;
 
       case 'toggle-avatar':
-        state.profile.avatar = btn.dataset.avatar === 'female' ? 'female' : 'male';
+        state.profile.avatar = AVATAR_OPTIONS.some((o) => o.id === btn.dataset.avatar) ? btn.dataset.avatar : 'male';
         saveState();
         render();
         break;
@@ -8569,7 +8624,7 @@
         break;
       case 'ob-avatar':
         if (ui.onboardDraft) {
-          ui.onboardDraft.avatar = btn.dataset.avatar === 'female' ? 'female' : 'male';
+          ui.onboardDraft.avatar = AVATAR_OPTIONS.some((o) => o.id === btn.dataset.avatar) ? btn.dataset.avatar : 'male';
           render();
         }
         break;
@@ -9434,14 +9489,25 @@
         ui.journalMoodFilter = btn.dataset.mood;
         render();
         break;
-      case 'jr-edit':
+      case 'jr-edit': {
         ui.editingJournalId = btn.dataset.id;
-        ui.journalPhotoPreview = '';
+        const je = state.journal.find((j) => j.id === btn.dataset.id);
+        ui.journalPhotos = je ? ((je.photos && je.photos.length) ? je.photos.slice(0, 4) : (je.photoDataUrl ? [je.photoDataUrl] : [])) : [];
+        ui.journalPhotoPreview = ui.journalPhotos[0] || '';
         render();
         break;
+      }
+      case 'jr-remove-photo': {
+        const idx = parseInt(btn.dataset.idx, 10);
+        if (!isNaN(idx)) ui.journalPhotos.splice(idx, 1);
+        ui.journalPhotoPreview = ui.journalPhotos[0] || '';
+        render();
+        break;
+      }
       case 'jr-cancel-edit':
         ui.editingJournalId = null;
         ui.journalPhotoPreview = '';
+        ui.journalPhotos = [];
         render();
         break;
       case 'jr-delete':
@@ -9956,10 +10022,12 @@
           entry.title = title;
           entry.mood = mood;
           entry.text = text;
-          if (ui.journalPhotoPreview) entry.photoDataUrl = ui.journalPhotoPreview;
+          entry.photos = (ui.journalPhotos || []).slice(0, 4);
+          entry.photoDataUrl = entry.photos[0] || '';
         }
         ui.editingJournalId = null;
         ui.journalPhotoPreview = '';
+        ui.journalPhotos = [];
         saveState();
         render();
         showToast(isZh() ? '日記已更新' : 'Journal updated');
@@ -9973,10 +10041,12 @@
         title,
         mood,
         text,
-        photoDataUrl: ui.journalPhotoPreview || '',
+        photoDataUrl: (ui.journalPhotos && ui.journalPhotos[0]) || ui.journalPhotoPreview || '',
+        photos: (ui.journalPhotos || []).slice(0, 4),
         createdAt: Date.now()
       });
       ui.journalPhotoPreview = '';
+      ui.journalPhotos = [];
 
       // Automatically complete today's journal quest if present and not yet done
       const jrQuest = state.quests.find((q) => q.tag === 'journal' || q.id === 'q_journal');
@@ -10112,21 +10182,33 @@
         scheduleReminders();
       } else if (tEl.dataset.photoTarget && tEl.files && tEl.files[0]) {
         const target = tEl.dataset.photoTarget;
-        compressImageFile(tEl.files[0]).then((dataUrl) => {
-          if (target === 'calorie') {
-            ui.caloriePhotoPreview = dataUrl;
-            ui.calorieAiStatus = '';
-            ui.calorieAiError = false;
+        if (target === 'journal' && tEl.files.length > 1) {
+          const files = Array.from(tEl.files).slice(0, Math.max(0, 4 - (ui.journalPhotos || []).length));
+          Promise.all(files.map((f) => compressImageFile(f).catch(() => null))).then((urls) => {
+            urls.filter(Boolean).forEach((u) => ui.journalPhotos.push(u));
+            ui.journalPhotos = ui.journalPhotos.slice(0, 4);
+            ui.journalPhotoPreview = ui.journalPhotos[0] || '';
             render();
-            analyzeMealPhotoWithGemini(dataUrl);
-          } else {
-            ui.journalPhotoPreview = dataUrl;
-            render();
-            showToast(isZh() ? '相片已壓縮並載入' : 'Photo compressed & ready');
-          }
-        }).catch(() => {
-          showToast(isZh() ? '相片處理失敗或檔案過大' : 'Photo could not be processed');
-        });
+            showToast(isZh() ? `已載入 ${ui.journalPhotos.length}/4 張相片` : `${ui.journalPhotos.length}/4 photos ready`);
+          });
+        } else {
+          compressImageFile(tEl.files[0]).then((dataUrl) => {
+            if (target === 'calorie') {
+              ui.caloriePhotoPreview = dataUrl;
+              ui.calorieAiStatus = '';
+              ui.calorieAiError = false;
+              render();
+              analyzeMealPhotoWithGemini(dataUrl);
+            } else {
+              if ((ui.journalPhotos || []).length < 4) ui.journalPhotos.push(dataUrl);
+              ui.journalPhotoPreview = ui.journalPhotos[0] || dataUrl;
+              render();
+              showToast(isZh() ? `相片已壓縮並載入（${ui.journalPhotos.length}/4）` : `Photo ready (${ui.journalPhotos.length}/4)`);
+            }
+          }).catch(() => {
+            showToast(isZh() ? '相片處理失敗或檔案過大' : 'Photo could not be processed');
+          });
+        }
       } else if (tEl.dataset.importHealth !== undefined && tEl.files && tEl.files[0]) {
         parseAppleHealthXmlFile(tEl.files[0]);
       } else if (tEl.dataset.importJson !== undefined && tEl.files && tEl.files[0]) {
