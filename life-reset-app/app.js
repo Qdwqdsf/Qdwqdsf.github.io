@@ -1789,6 +1789,198 @@
     };
   }
 
+
+  // ===== v9: Journey map, streak milestones, evolution, water, share card =====
+  const STREAK_MILESTONES = [7, 14, 33, 47, 66, 96, 132];
+  const EVOLUTION_STAGES = [
+    { minLevel: 1, nameZh: '覺醒者', nameEn: 'Awakened', descZh: '破曉第一步，系統已啟動', descEn: 'First dawn step, system online' },
+    { minLevel: 3, nameZh: '夜行者', nameEn: 'Night Walker', descZh: '喺夜城入面穩定前行', descEn: 'Moving steady through the night city' },
+    { minLevel: 5, nameZh: '破曉騎士', nameEn: 'Dawn Knight', descZh: '自律成為你嘅武器', descEn: 'Discipline is now your weapon' },
+    { minLevel: 8, nameZh: '系統主宰', nameEn: 'System Sovereign', descZh: '習慣已經自動運轉', descEn: 'Habits now run on autopilot' },
+    { minLevel: 12, nameZh: '重生傳說', nameEn: 'Reborn Legend', descZh: '66 日之後嘅全新身份', descEn: 'A new identity beyond Day 66' }
+  ];
+  function getEvolutionStage(level) {
+    let cur = EVOLUTION_STAGES[0], next = null;
+    EVOLUTION_STAGES.forEach((st) => { if (level >= st.minLevel) cur = st; else if (!next) next = st; });
+    return { cur, next };
+  }
+  function renderJourneyMapCard() {
+    const zh = isZh();
+    const today = todayStr();
+    const start = state.programStartDate || today;
+    const progDay = Math.max(1, Math.min(66, diffDays(start, today) + 1));
+    const lv = getLevelInfo();
+    const evo = getEvolutionStage(lv.level);
+    let cells = '';
+    for (let d = 1; d <= 66; d++) {
+      const dateStr = addDays(start, d - 1);
+      const log = state.dayLogs[dateStr];
+      let cls = 'journey-cell';
+      if (dateStr > today) cls += ' future';
+      else if (log && log.perfectDayAwarded) cls += ' perfect';
+      else if (isQualifyingDay(dateStr)) cls += ' qualified';
+      else if (log && (log.completedIds.length || log.skippedIds.length)) cls += ' partial';
+      else if (dateStr < today) cls += ' missed';
+      if (dateStr === today) cls += ' today';
+      if (dateStr === state.selectedDate) cls += ' selected';
+      cells += `<button type="button" class="${cls}" data-action="select-date" data-date="${dateStr}" aria-label="Day ${d} ${dateStr}" title="Day ${d} · ${dateStr}">${d}</button>`;
+    }
+    const nextMs = STREAK_MILESTONES.find((m) => getStreak() < m);
+    return `
+      <section class="card journey-card">
+        <div class="row-between">
+          <div>
+            <div class="eyebrow eyebrow-brand">${zh ? '66 日旅程地圖' : '66-DAY JOURNEY MAP'}</div>
+            <div style="font-weight:900;font-size:16px;margin-top:2px;">${zh ? `第 ${progDay} 日 · 仲有 ${Math.max(0, 66 - progDay)} 日` : `Day ${progDay} · ${Math.max(0, 66 - progDay)} days left`}</div>
+          </div>
+          <button class="btn btn-sm" data-action="share-progress-card">${icon('share', 14)} ${zh ? '分享圖' : 'Share'}</button>
+        </div>
+        <div class="journey-grid">${cells}</div>
+        <div class="journey-legend">
+          <span><i class="jl perfect"></i>${zh ? '完美日' : 'Perfect'}</span>
+          <span><i class="jl qualified"></i>${zh ? '達標 ≥2' : 'Qualified'}</span>
+          <span><i class="jl partial"></i>${zh ? '有進度' : 'Partial'}</span>
+          <span><i class="jl missed"></i>${zh ? '未達標' : 'Missed'}</span>
+          <span><i class="jl future"></i>${zh ? '未來' : 'Future'}</span>
+        </div>
+        <div class="row-between" style="margin-top:10px;gap:8px;flex-wrap:wrap;">
+          <span class="badge-pill badge-accent">${icon('flame', 12)} ${getStreak()}D ${zh ? '連勝' : 'Streak'}${nextMs ? (zh ? ` · 下個里程碑 ${nextMs} 日` : ` · Next milestone ${nextMs}D`) : ''}</span>
+          <span class="badge-pill">${zh ? '進化形態' : 'Evolution'}：${zh ? evo.cur.nameZh : evo.cur.nameEn}${evo.next ? ` → LV.${evo.next.minLevel} ${zh ? evo.next.nameZh : evo.next.nameEn}` : ''}</span>
+        </div>
+      </section>`;
+  }
+  function maybeCelebrateStreakMilestone() {
+    const streak = getStreak();
+    if (!STREAK_MILESTONES.includes(streak)) return false;
+    if (!Array.isArray(state.celebratedStreakMilestones)) state.celebratedStreakMilestones = [];
+    if (state.celebratedStreakMilestones.includes(streak)) return false;
+    state.celebratedStreakMilestones.push(streak);
+    const bonus = streak >= 66 ? 200 : streak >= 33 ? 120 : streak >= 14 ? 60 : 30;
+    state.totalXp += bonus;
+    saveState();
+    const zh = isZh();
+    playSfx('perfect');
+    openFullscreenModal(`
+      <img class="modal-fs-bg" src="./assets-v2/achievement-sunrise.jpg" alt="">
+      <div class="modal-fs-grad"></div>
+      ${renderParticlesHtml()}
+      <div class="row-between">
+        <span class="img-chip">${icon('flame', 13)} STREAK MILESTONE</span>
+        <button class="icon-btn sm" data-action="close-modal" aria-label="${t('close')}">${icon('x', 16)}</button>
+      </div>
+      <div class="card-stack" style="gap:10px;align-items:center;">
+        <div class="eyebrow eyebrow-brand">${zh ? '連勝里程碑達成' : 'STREAK MILESTONE'}</div>
+        <div class="big-num" style="font-size:64px;color:var(--brand);">${streak}D</div>
+        <h2 class="screen-title">${zh ? `連續 ${streak} 日達標！` : `${streak} days in a row!`}</h2>
+        <p class="sub-text" style="max-width:300px;margin:0;">${zh ? '習慣正在變成你嘅身份，唔好斷鏈。' : 'The habit is becoming your identity. Do not break the chain.'}</p>
+        <div class="badge-pill badge-success">+${bonus} XP ${zh ? '里程碑獎勵' : 'Milestone bonus'}</div>
+      </div>
+      <button class="cta-primary" data-action="close-modal">${zh ? '繼續連勝' : 'Keep the streak'}</button>
+    `);
+    return true;
+  }
+  function rerollQuest(questId) {
+    const zh = isZh();
+    if (state.settings.hardMode) { showToast(zh ? '硬核模式鎖定任務，唔可以重抽' : 'Hard Mode locks quests'); return; }
+    const idx = state.quests.findIndex((q) => q.id === questId);
+    if (idx < 0) return;
+    const today = todayStr();
+    const log = getDayLog(today);
+    if (log.completedIds.includes(questId) || log.skippedIds.includes(questId)) {
+      showToast(zh ? '今日已處理嘅任務唔可以重抽' : 'Already handled today'); return;
+    }
+    const cur = state.quests[idx];
+    const usedTitles = new Set(state.quests.map((q) => q.titleZh));
+    let pool = QUEST_BLUEPRINTS.filter((b) => !usedTitles.has(b.titleZh) && b.stat === cur.stat);
+    if (!pool.length) pool = QUEST_BLUEPRINTS.filter((b) => !usedTitles.has(b.titleZh));
+    if (!pool.length) { showToast(zh ? '任務庫已用晒' : 'Quest library exhausted'); return; }
+    const bp = pool[Math.floor(Math.random() * pool.length)];
+    state.quests[idx] = Object.assign({}, cur, {
+      titleZh: bp.titleZh, titleEn: bp.titleEn, stat: bp.stat, difficulty: bp.difficulty || 'medium',
+      xp: bp.xp, statXp: bp.statXp, target: bp.target || 1, step: bp.step || 1,
+      unitZh: bp.unitZh || '次', unitEn: bp.unitEn || 'done', blueprintId: bp.id
+    });
+    ui.questMenuId = null;
+    saveState(); render();
+    showToast(zh ? `已重抽新任務：${bp.titleZh}` : `New quest: ${bp.titleEn}`);
+  }
+  function getWaterToday() {
+    if (!state.tools.waterLogs || typeof state.tools.waterLogs !== 'object') state.tools.waterLogs = {};
+    return state.tools.waterLogs[todayStr()] || 0;
+  }
+  function renderWaterTool() {
+    const zh = isZh();
+    const cups = getWaterToday();
+    const goal = state.tools.waterGoal || 8;
+    const pct = Math.min(100, Math.round((cups / goal) * 100));
+    const drops = Array.from({ length: goal }, (_, i) =>
+      `<span class="water-drop ${i < cups ? 'filled' : ''}">${icon('droplet', 22)}</span>`).join('');
+    return `
+      ${renderToolHeader(zh ? '飲水追蹤' : 'Water Tracker')}
+      <section class="card card-stack" style="align-items:center;text-align:center;">
+        <div class="eyebrow eyebrow-brand">HYDRATION</div>
+        <div class="big-num" style="font-size:56px;">${cups}<span style="font-size:24px;color:var(--ink-2);"> / ${goal} ${zh ? '杯' : 'cups'}</span></div>
+        <div class="water-drops">${drops}</div>
+        <div class="progress-track" style="width:100%;"><div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#38bdf8,#2563eb);"></div></div>
+        <p class="sub-text" style="margin:0;">${cups >= goal ? (zh ? '今日飲水達標，身體系統運作良好。' : 'Hydration goal reached today.') : (zh ? `仲差 ${goal - cups} 杯達標（每杯約 250ml）` : `${goal - cups} cups to go (~250ml each)`)}</p>
+        <div class="row-start" style="gap:10px;">
+          <button class="btn" data-action="water-remove" aria-label="-1">−1</button>
+          <button class="cta-primary" style="width:auto;padding:12px 28px;" data-action="water-add">${icon('droplet', 16)} ${zh ? '飲一杯' : 'Drink a cup'}</button>
+        </div>
+        <div class="row-start" style="gap:6px;flex-wrap:wrap;justify-content:center;">
+          <span class="muted-text" style="font-size:12px;">${zh ? '每日目標' : 'Daily goal'}:</span>
+          ${[6, 8, 10, 12].map((g) => `<button class="btn btn-sm ${g === goal ? 'btn-active' : ''}" data-action="water-goal" data-goal="${g}">${g} ${zh ? '杯' : ''}</button>`).join('')}
+        </div>
+        <p class="muted-text" style="font-size:11px;margin:0;">${zh ? '達標當日 +15 XP（每日一次）' : '+15 XP on reaching goal (once daily)'}</p>
+      </section>`;
+  }
+  function shareProgressCard() {
+    const zh = isZh();
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080; canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 1350);
+    grad.addColorStop(0, '#141417'); grad.addColorStop(1, '#070708');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = '#FF6A00'; ctx.fillRect(0, 0, 1080, 14);
+    const lv = getLevelInfo();
+    const progDay = Math.max(1, Math.min(66, diffDays(state.programStartDate || todayStr(), todayStr()) + 1));
+    const evo = getEvolutionStage(lv.level);
+    ctx.fillStyle = '#FF6A00'; ctx.font = '700 34px sans-serif';
+    ctx.fillText('LIFE RESET · 66 DAY HABIT', 72, 120);
+    ctx.fillStyle = '#F3EDE2'; ctx.font = 'italic 900 220px sans-serif';
+    ctx.fillText('DAY ' + progDay, 64, 360);
+    ctx.font = '700 44px sans-serif'; ctx.fillStyle = '#9a958c';
+    ctx.fillText('/ 66', 72, 440);
+    const rows = [
+      [zh ? '連勝' : 'STREAK', getStreak() + (zh ? ' 日' : ' days')],
+      [zh ? '等級' : 'LEVEL', 'LV.' + lv.level + ' · ' + (zh ? evo.cur.nameZh : evo.cur.nameEn)],
+      [zh ? '總經驗' : 'TOTAL XP', String(state.totalXp) + ' XP'],
+      [zh ? '今日任務' : 'TODAY', (getDayLog(todayStr()).completedIds.length) + ' / ' + state.quests.length]
+    ];
+    rows.forEach((r, i) => {
+      const y = 580 + i * 150;
+      ctx.fillStyle = '#1A1A1E'; ctx.fillRect(72, y - 70, 936, 120);
+      ctx.strokeStyle = '#2A2A2F'; ctx.strokeRect(72, y - 70, 936, 120);
+      ctx.fillStyle = '#9a958c'; ctx.font = '700 32px sans-serif'; ctx.fillText(r[0], 108, y);
+      ctx.fillStyle = '#F3EDE2'; ctx.font = '900 52px sans-serif';
+      ctx.textAlign = 'right'; ctx.fillText(r[1], 972, y + 6); ctx.textAlign = 'left';
+    });
+    ctx.fillStyle = '#FF6A00'; ctx.font = '700 34px sans-serif';
+    ctx.fillText(zh ? '唔好斷鏈 · 繼續破曉' : 'Do not break the chain', 72, 1260);
+    canvas.toBlob(async (blob) => {
+      if (!blob) { showToast(zh ? '生成分享圖失敗' : 'Share card failed'); return; }
+      const file = new File([blob], 'life-reset-progress.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'Life Reset' }); return; } catch (e) { /* fall through */ }
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'life-reset-progress.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      showToast(zh ? '分享圖已下載' : 'Progress card downloaded');
+    }, 'image/png');
+  }
+
   function renderSeventyTrackerCard(compact = false) {
     const zh = isZh();
     const p = getProgram70Progress();
@@ -2014,6 +2206,8 @@
     } else if (perfectTriggered) {
       playSfx('perfect');
       openPerfectDayModal(perfectBonus);
+    } else if (maybeCelebrateStreakMilestone()) {
+      spawnFloatingXp(awardXp);
     } else {
       playSfx('quest');
       spawnFloatingXp(awardXp);
@@ -5295,6 +5489,8 @@
 
         ${renderSeventyTrackerCard(true)}
 
+        ${renderJourneyMapCard()}
+
         ${fx.equippedItems.length ? `
           <button type="button" class="effects-strip" data-action="open-character">
             <div class="row-between" style="width:100%;">
@@ -5400,6 +5596,7 @@
                   <div class="quest-menu-bar">
                     ${!done && !skipped && !isFuture ? `<button class="btn btn-sm" data-action="skip-quest" data-id="${q.id}">${icon('skip-forward', 14)} ${t('skip')}</button>` : ''}
                     ${!state.settings.hardMode ? `
+                      <button class="btn btn-sm" data-action="reroll-quest" data-id="${q.id}">${icon('refresh', 14)} ${zh ? '重抽' : 'Reroll'}</button>
                       <button class="btn btn-sm" data-action="edit-quest" data-id="${q.id}">${icon('pencil', 14)} ${t('edit')}</button>
                       <button class="btn btn-sm btn-danger" data-action="delete-quest" data-id="${q.id}">${icon('trash', 14)} ${t('delete')}</button>
                     ` : `<span class="muted-text" style="padding:0 6px;">${icon('lock', 12)} Hard Mode</span>`}
@@ -6929,6 +7126,7 @@
     if (sub === 'meditation') return `<main class="main-content">${renderMeditationTool()}</main>`;
     if (sub === 'focuslock') return `<main class="main-content">${renderFocusLockTool()}</main>`;
     if (sub === 'counter') return `<main class="main-content">${renderCounterTool()}</main>`;
+    if (sub === 'water') return `<main class="main-content">${renderWaterTool()}</main>`;
     if (sub === 'journal') return `<main class="main-content">${renderJournalScreen(true)}</main>`;
     if (sub === 'cards') return `<main class="main-content">${renderCardsScreen()}</main>`;
     if (sub === 'settings') return `<main class="main-content">${renderSettingsScreen()}</main>`;
@@ -6938,12 +7136,13 @@
       { id: 'workout', icon: 'dumbbell', img: './assets-v2/workout-hero.jpg', titleZh: '體能訓練中心', titleEn: 'Workout Hub', descZh: '課表、組數計時與紀錄', descEn: 'Plans, sets & history' },
       { id: 'calories', icon: 'utensils', img: './assets-v2/quest-wake-water.jpg', titleZh: '卡路里與食物庫', titleEn: 'Calorie Tracker', descZh: '本地食物估算＋餐食相片', descEn: 'Local DB + meal photo' },
       { id: 'pomodoro', icon: 'clock', img: './assets-v2/quest-focus-study.jpg', titleZh: '專注番茄鐘', titleEn: 'Focus Pomodoro', descZh: '圓形倒數＋Focus XP', descEn: 'Deep work timer + XP' },
-      { id: 'books', icon: 'book-open', img: './assets-v2/quest-reading.jpg', titleZh: '精選書摘與筆記', titleEn: 'Book Summaries', descZh: '8 篇原創精要＋個人筆記', descEn: 'Original summaries + notes' },
+      { id: 'books', icon: 'book-open', img: './assets-v2/quest-reading.jpg', titleZh: '精選書摘與筆記', titleEn: 'Book Summaries', descZh: '18 篇原創精要＋個人筆記', descEn: 'Original summaries + notes' },
       { id: 'meditation', icon: 'wind', img: './assets-v2/meditation.jpg', titleZh: '呼吸引導冥想', titleEn: 'Meditation', descZh: '4-7-8 / 箱式＋語音提示', descEn: 'Guided breath + voice' },
       { id: 'focuslock', icon: 'shield', img: './assets-v2/insight-rogue-hero.jpg', titleZh: '專注鎖定 Focus Lock', titleEn: 'Focus Lock', descZh: '全螢幕專注誓約鎖定', descEn: 'Fullscreen pledge lock' },
       { id: 'counter', icon: 'hash', img: './assets-v2/quest-pushup.jpg', titleZh: '運動次數計數器', titleEn: 'Rep Counter', descZh: '大按鈕快速計次＋入帳', descEn: 'Tap counter + Strength XP' },
+      { id: 'water', icon: 'droplet', img: './assets-v2/quest-wake-water.jpg', titleZh: '飲水追蹤', titleEn: 'Water Tracker', descZh: '每日 8 杯達標 +XP', descEn: 'Daily hydration goal +XP' },
       { id: 'journal', icon: 'book', img: './assets-v2/hero-night-city.jpg', titleZh: '覆盤日記 Journal', titleEn: 'Daily Journal', descZh: '相片、心情、完成任務', descEn: 'Mood, photo, quest log' },
-      { id: 'cards', icon: 'layers', img: './assets-v2/character-female.jpg', titleZh: '勵志卡牌圖鑑', titleEn: 'Motivational Cards', descZh: '抽取並收藏 25 張卡牌', descEn: 'Draw & collect 25 cards' }
+      { id: 'cards', icon: 'layers', img: './assets-v2/character-female.jpg', titleZh: '勵志卡牌圖鑑', titleEn: 'Motivational Cards', descZh: '抽取並收藏 60 張卡牌', descEn: 'Draw & collect 60 cards' }
     ];
 
     return `
@@ -8574,6 +8773,44 @@
       case 'rating-mode':
         ui.ratingMode = btn.dataset.mode || 'current';
         render();
+        break;
+
+
+      case 'reroll-quest':
+        rerollQuest(btn.dataset.id);
+        break;
+
+      case 'share-progress-card':
+        shareProgressCard();
+        break;
+
+      case 'water-add': {
+        if (!state.tools.waterLogs || typeof state.tools.waterLogs !== 'object') state.tools.waterLogs = {};
+        const td = todayStr();
+        state.tools.waterLogs[td] = Math.min(30, (state.tools.waterLogs[td] || 0) + 1);
+        const goal = state.tools.waterGoal || 8;
+        if (state.tools.waterLogs[td] === goal && state.tools.waterXpDate !== td) {
+          state.tools.waterXpDate = td;
+          state.totalXp += 15;
+          state.statXp.discipline = (state.statXp.discipline || 0) + 10;
+          playSfx('quest');
+          showToast(isZh() ? '飲水達標 +15 XP' : 'Hydration goal +15 XP');
+        }
+        saveState(); render();
+        break;
+      }
+
+      case 'water-remove': {
+        if (!state.tools.waterLogs || typeof state.tools.waterLogs !== 'object') state.tools.waterLogs = {};
+        const td2 = todayStr();
+        state.tools.waterLogs[td2] = Math.max(0, (state.tools.waterLogs[td2] || 0) - 1);
+        saveState(); render();
+        break;
+      }
+
+      case 'water-goal':
+        state.tools.waterGoal = Number(btn.dataset.goal) || 8;
+        saveState(); render();
         break;
 
       case 'quest-menu':
