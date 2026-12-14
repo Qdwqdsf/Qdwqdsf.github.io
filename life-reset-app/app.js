@@ -216,23 +216,149 @@
   ];
 
   const BOSSES = [
-    { id: 'boss_1', unlockDay: 7, nameZh: '懶散迷霧 Sloth Mist', nameEn: 'Sloth Mist', maxHp: 300, rewardXp: 80, loreZh: '第一週最大的阻礙：拖延與「明天再開始」。', loreEn: 'Week 1 guardian of procrastination and excuses.' },
-    { id: 'boss_2', unlockDay: 14, nameZh: '碎片幽靈 Scroll Wraith', nameEn: 'Scroll Wraith', maxHp: 550, rewardXp: 120, loreZh: '用無限短片吞噬你專注力的數碼幽靈。', loreEn: 'Feeds on fragmented attention and endless feeds.' },
-    { id: 'boss_3', unlockDay: 28, nameZh: '倦怠巨像 Burnout Golem', nameEn: 'Burnout Golem', maxHp: 900, rewardXp: 180, loreZh: '第 28 日的撞牆期，唯有節奏與恢復能擊破。', loreEn: 'Mid-journey wall tested by recovery and steady rhythm.' },
-    { id: 'boss_4', unlockDay: 42, nameZh: '自我懷疑 Shadow Doubt', nameEn: 'Shadow Doubt', maxHp: 1300, rewardXp: 240, loreZh: '低聲問你「堅持下去有意義嗎」的內心幻影。', loreEn: 'Whispers whether consistency really matters.' },
-    { id: 'boss_5', unlockDay: 56, nameZh: '鬆懈領主 Comfort Lord', nameEn: 'Comfort Lord', maxHp: 1750, rewardXp: 320, loreZh: '接近終點前最危險的安逸陷阱。', loreEn: 'The final temptation to coast before Day 66.' },
-    { id: 'boss_6', unlockDay: 66, nameZh: '舊我殘響 Past Echo', nameEn: 'Past Echo', maxHp: 2400, rewardXp: 500, loreZh: '66 日終極試煉：徹底告別舊習慣循環。', loreEn: 'Day 66 final trial: break the old loop for good.' }
+    {
+      id: 'boss_7', unlockDay: 1, nameZh: '拖延哨兵 Drift Sentinel', nameEn: 'Drift Sentinel',
+      maxHp: 280, rewardXp: 60, rewardStat: 'discipline', rewardGearId: 'gear_obsidian_ring', rewardCardId: 'c_leg_d',
+      loreZh: '第 1 日守門試煉：阻擋你踏出第一步嘅惰性陰影。', loreEn: 'Day 1 gatekeeper feeding on hesitation and delayed starts.',
+      phases: [
+        { minPct: 66, nameZh: '怠惰結界', nameEn: 'Idle Veil' },
+        { minPct: 31, nameZh: '雜念突襲', nameEn: 'Restless Surge' },
+        { minPct: 0, nameZh: '破曉決戰', nameEn: 'Dawn Stand' }
+      ]
+    },
+    {
+      id: 'boss_1', unlockDay: 7, nameZh: '懶散迷霧 Sloth Mist', nameEn: 'Sloth Mist',
+      maxHp: 300, rewardXp: 80, rewardStat: 'confidence', rewardCardId: 'c_s_pack1',
+      loreZh: '第一週最大的阻礙：拖延與「明天再開始」。', loreEn: 'Week 1 guardian of procrastination and excuses.',
+      phases: [
+        { minPct: 66, nameZh: '拖延迷陣', nameEn: 'Excuse Fog' },
+        { minPct: 31, nameZh: '藉口狂潮', nameEn: 'Delay Tempest' },
+        { minPct: 0, nameZh: '霧散時刻', nameEn: 'Final Clearing' }
+      ]
+    },
+    {
+      id: 'boss_2', unlockDay: 14, nameZh: '碎片幽靈 Scroll Wraith', nameEn: 'Scroll Wraith',
+      maxHp: 550, rewardXp: 120, rewardStat: 'focus', rewardCardId: 'c_s_pack2',
+      loreZh: '用無限短片吞噬你專注力的數碼幽靈。', loreEn: 'Feeds on fragmented attention and endless feeds.',
+      phases: [
+        { minPct: 66, nameZh: '紅點幻象', nameEn: 'Ping Mirage' },
+        { minPct: 31, nameZh: '無限瀑布流', nameEn: 'Infinite Feed' },
+        { minPct: 0, nameZh: '斷網封印', nameEn: 'Signal Sever' }
+      ]
+    },
+    {
+      id: 'boss_3', unlockDay: 28, nameZh: '倦怠巨像 Burnout Golem', nameEn: 'Burnout Golem',
+      maxHp: 900, rewardXp: 180, rewardStat: 'strength',
+      loreZh: '第 28 日的撞牆期，唯有節奏與恢復能擊破。', loreEn: 'Mid-journey wall tested by recovery and steady rhythm.',
+      phases: [
+        { minPct: 66, nameZh: '沉重石甲', nameEn: 'Heavy Shell' },
+        { minPct: 31, nameZh: '疲勞震盪', nameEn: 'Fatigue Quake' },
+        { minPct: 0, nameZh: '核心裂解', nameEn: 'Core Fracture' }
+      ]
+    },
+    {
+      id: 'boss_4', unlockDay: 42, nameZh: '自我懷疑 Shadow Doubt', nameEn: 'Shadow Doubt',
+      maxHp: 1300, rewardXp: 240, rewardStat: 'confidence',
+      loreZh: '低聲問你「堅持下去有意義嗎」的內心幻影。', loreEn: 'Whispers whether consistency really matters.',
+      phases: [
+        { minPct: 66, nameZh: '低語干擾', nameEn: 'Quiet Whisper' },
+        { minPct: 31, nameZh: '記憶否定', nameEn: 'Mirrored Doubt' },
+        { minPct: 0, nameZh: '自我確信', nameEn: 'Unshaken Will' }
+      ]
+    },
+    {
+      id: 'boss_5', unlockDay: 56, nameZh: '鬆懈領主 Comfort Lord', nameEn: 'Comfort Lord',
+      maxHp: 1750, rewardXp: 320, rewardStat: 'discipline',
+      loreZh: '接近終點前最危險的安逸陷阱。', loreEn: 'The final temptation to coast before Day 66.',
+      phases: [
+        { minPct: 66, nameZh: '安逸王座', nameEn: 'Velvet Trap' },
+        { minPct: 31, nameZh: '半途誘惑', nameEn: 'Early Victory' },
+        { minPct: 0, nameZh: '紀律審判', nameEn: 'Iron Verdict' }
+      ]
+    },
+    {
+      id: 'boss_6', unlockDay: 66, nameZh: '舊我殘響 Past Echo', nameEn: 'Past Echo',
+      maxHp: 2400, rewardXp: 500, rewardStat: 'wisdom', rewardCardId: 'c_leg_w',
+      loreZh: '66 日終極試煉：徹底告別舊習慣循環。', loreEn: 'Day 66 final trial: break the old loop for good.',
+      phases: [
+        { minPct: 66, nameZh: '慣性迴圈', nameEn: 'Old Loop' },
+        { minPct: 31, nameZh: '宿命回響', nameEn: 'Echoing Habit' },
+        { minPct: 0, nameZh: '新生蛻變', nameEn: 'Rebirth Strike' }
+      ]
+    },
+    {
+      id: 'boss_8', unlockDay: 66, nameZh: '虛無終焉 Void Sovereign', nameEn: 'Void Sovereign',
+      maxHp: 3200, rewardXp: 700, rewardStat: 'confidence', rewardCardId: 'c_leg_c',
+      loreZh: '傳說級最終挑戰：唯有 66 日全能覺醒者能擊碎。', loreEn: 'Apex post-66 trial for fully awakened challengers.',
+      phases: [
+        { minPct: 66, nameZh: '虛空領域', nameEn: 'Void Domain' },
+        { minPct: 31, nameZh: '秩序崩解', nameEn: 'Abyssal Pulse' },
+        { minPct: 0, nameZh: '破曉審判', nameEn: 'Solar Rupture' }
+      ]
+    }
   ];
 
   const GEAR_ITEMS = [
-    { id: 'gear_headband', slot: 'Head', nameZh: '破曉頭帶', nameEn: 'Dawn Headband', reqType: 'level', reqVal: 1, reqDescZh: 'Lv.1 解鎖', reqDescEn: 'Unlock Lv.1', bonus: '+2 Focus' },
-    { id: 'gear_wrist', slot: 'Wrist', nameZh: '自律護腕', nameEn: 'Iron Wristwrap', reqType: 'streak', reqVal: 3, reqDescZh: '3 日連勝解鎖', reqDescEn: '3-Day Streak', bonus: '+3 Discipline' },
-    { id: 'gear_cloak', slot: 'Cloak', nameZh: '專注斗篷', nameEn: 'Deep Focus Cloak', reqType: 'xp', reqVal: 350, reqDescZh: '350 XP 解鎖', reqDescEn: '350 Total XP', bonus: '+4 Focus' },
-    { id: 'gear_boots', slot: 'Boots', nameZh: '行者戰靴', nameEn: 'Stride Boots', reqType: 'workouts', reqVal: 2, reqDescZh: '完成 2 次訓練', reqDescEn: '2 Workouts', bonus: '+4 Strength' },
-    { id: 'gear_tome', slot: 'Relic', nameZh: '沉思典籍', nameEn: 'Reflector Tome', reqType: 'journals', reqVal: 3, reqDescZh: '3 篇日記解鎖', reqDescEn: '3 Journal Entries', bonus: '+5 Wisdom' },
-    { id: 'gear_gauntlet', slot: 'Hands', nameZh: '鍛造拳套', nameEn: 'Forge Gauntlets', reqType: 'workouts', reqVal: 6, reqDescZh: '完成 6 次訓練', reqDescEn: '6 Workouts', bonus: '+6 Strength' },
-    { id: 'gear_crown', slot: 'Crown', nameZh: '破關冠冕', nameEn: 'Slayer Crest', reqType: 'bosses', reqVal: 2, reqDescZh: '擊敗 2 隻 Boss', reqDescEn: 'Defeat 2 Bosses', bonus: '+6 Confidence' },
-    { id: 'gear_sunrise', slot: 'Aura', nameZh: '66日破曉光環', nameEn: 'Day 66 Sunrise Aura', reqType: 'streak', reqVal: 21, reqDescZh: '21 日連勝解鎖', reqDescEn: '21-Day Streak', bonus: '+10 All Stats' }
+    {
+      id: 'gear_headband', slot: 'Head', nameZh: '破曉頭帶', nameEn: 'Dawn Headband',
+      reqType: 'level', reqVal: 1, reqDescZh: 'Lv.1 解鎖', reqDescEn: 'Unlock Lv.1',
+      bonus: '+10% XP · +15% Focus', effectZh: '全任務 +10% XP · Focus 屬性 +15%', effectEn: '+10% All Quest XP · +15% Focus XP',
+      effect: { allXpPct: 10, statXpPct: { focus: 15 } }
+    },
+    {
+      id: 'gear_wrist', slot: 'Wrist', nameZh: '自律護腕', nameEn: 'Iron Wristwrap',
+      reqType: 'streak', reqVal: 3, reqDescZh: '3 日連勝解鎖', reqDescEn: '3-Day Streak',
+      bonus: '-40% 跳過罰扣 · +15% DIS', effectZh: '跳過懲罰 -40% · Discipline +15%', effectEn: '-40% Skip Penalty · +15% Discipline XP',
+      effect: { skipPenaltyRedPct: 40, statXpPct: { discipline: 15 } }
+    },
+    {
+      id: 'gear_obsidian_ring', slot: 'Ring', nameZh: '黑曜破敵戒', nameEn: 'Obsidian Boss Ring',
+      reqType: 'bosses', reqVal: 1, reqDescZh: '擊敗 1 隻 Boss', reqDescEn: 'Defeat 1 Boss',
+      bonus: '+20% Boss 傷 · -25% 罰扣', effectZh: 'Boss 傷害 +20% · 跳過懲罰 -25%', effectEn: '+20% Boss DMG · -25% Skip Penalty',
+      effect: { bossDmgPct: 20, skipPenaltyRedPct: 25 }
+    },
+    {
+      id: 'gear_chrono_lens', slot: 'Lens', nameZh: '時序鏡片', nameEn: 'Chrono Focus Lens',
+      reqType: 'focus', reqVal: 2, reqDescZh: '2 次專注/書摘', reqDescEn: '2 Focus/Book Logs',
+      bonus: '+20% 專注書摘 · +15% WIS', effectZh: '番茄鐘/書摘/Lock +20% XP · Wisdom +15%', effectEn: '+20% Focus & Book XP · +15% Wisdom XP',
+      effect: { focusToolXpPct: 20, statXpPct: { wisdom: 15 } }
+    },
+    {
+      id: 'gear_cloak', slot: 'Cloak', nameZh: '專注斗篷', nameEn: 'Deep Focus Cloak',
+      reqType: 'xp', reqVal: 350, reqDescZh: '350 XP 解鎖', reqDescEn: '350 Total XP',
+      bonus: '+25% 專注工具 · +15% FOC', effectZh: '專注工具 +25% XP · Focus +15%', effectEn: '+25% Focus Tools XP · +15% Focus XP',
+      effect: { focusToolXpPct: 25, statXpPct: { focus: 15 } }
+    },
+    {
+      id: 'gear_boots', slot: 'Boots', nameZh: '行者戰靴', nameEn: 'Stride Boots',
+      reqType: 'workouts', reqVal: 2, reqDescZh: '完成 2 次訓練', reqDescEn: '2 Workouts',
+      bonus: '+20% 訓練 XP · +15% STR', effectZh: '訓練結算 +20% XP · Strength +15%', effectEn: '+20% Workout XP · +15% Strength XP',
+      effect: { workoutXpPct: 20, statXpPct: { strength: 15 } }
+    },
+    {
+      id: 'gear_tome', slot: 'Relic', nameZh: '沉思典籍', nameEn: 'Reflector Tome',
+      reqType: 'journals', reqVal: 3, reqDescZh: '3 篇日記解鎖', reqDescEn: '3 Journal Entries',
+      bonus: '+20% WIS · +15% Boss 傷', effectZh: 'Wisdom +20% XP · Boss 傷害 +15%', effectEn: '+20% Wisdom XP · +15% Boss DMG',
+      effect: { statXpPct: { wisdom: 20 }, bossDmgPct: 15 }
+    },
+    {
+      id: 'gear_gauntlet', slot: 'Hands', nameZh: '鍛造拳套', nameEn: 'Forge Gauntlets',
+      reqType: 'workouts', reqVal: 6, reqDescZh: '完成 6 次訓練', reqDescEn: '6 Workouts',
+      bonus: '+25% Boss 傷 · +20% STR', effectZh: 'Boss 傷害 +25% · Strength +20%', effectEn: '+25% Boss DMG · +20% Strength XP',
+      effect: { bossDmgPct: 25, statXpPct: { strength: 20 } }
+    },
+    {
+      id: 'gear_crown', slot: 'Crown', nameZh: '破關冠冕', nameEn: 'Slayer Crest',
+      reqType: 'bosses', reqVal: 2, reqDescZh: '擊敗 2 隻 Boss', reqDescEn: 'Defeat 2 Bosses',
+      bonus: '+40% 完美日 · +20% CON', effectZh: '完美一日獎勵 +40% · Confidence +20%', effectEn: '+40% Perfect Day Bonus · +20% Confidence XP',
+      effect: { perfectDayBonusPct: 40, statXpPct: { confidence: 20 } }
+    },
+    {
+      id: 'gear_sunrise', slot: 'Aura', nameZh: '66日破曉光環', nameEn: 'Day 66 Sunrise Aura',
+      reqType: 'streak', reqVal: 21, reqDescZh: '21 日連勝解鎖', reqDescEn: '21-Day Streak',
+      bonus: '+15% XP · 連勝護盾', effectZh: '全任務 +15% XP · 連勝護盾 (擋1日斷簽) · +20% 完美日', effectEn: '+15% All XP · Streak Shield (1 gap) · +20% Perfect Day',
+      effect: { allXpPct: 15, streakShield: 1, perfectDayBonusPct: 20 }
+    }
   ];
 
   const ACHIEVEMENTS = [
@@ -247,7 +373,21 @@
     { id: 'ach_focus', titleZh: '深度心流 Deep Flow', titleEn: 'Deep Flow', descZh: '完成 2 次番茄鐘或專注鎖定', descEn: 'Finish 2 Focus/Lock sessions' },
     { id: 'ach_boss', titleZh: '初試屠魔 Boss Slayer', titleEn: 'Boss Slayer', descZh: '擊敗第 1 隻心魔 Boss', descEn: 'Defeat your first Boss' },
     { id: 'ach_book', titleZh: '開卷有益 Bookworm', titleEn: 'Bookworm', descZh: '閱讀 3 本精選書摘', descEn: 'Read 3 book summaries' },
-    { id: 'ach_day21', titleZh: '習慣成形 Day 21', titleEn: 'Day 21 Habit', descZh: '累積 21 日有達標紀錄', descEn: 'Log 21 qualifying days' }
+    { id: 'ach_day21', titleZh: '習慣成形 Day 21', titleEn: 'Day 21 Habit', descZh: '累積 21 日有達標紀錄', descEn: 'Log 21 qualifying days' },
+    { id: 'ach_quests10', titleZh: '十戰突破 Tenfold', titleEn: 'Tenfold Clear', descZh: '累計完成 10 個每日任務', descEn: 'Complete 10 total quests' },
+    { id: 'ach_quests50', titleZh: '五十征程 Half-Century', titleEn: 'Half-Century', descZh: '累計完成 50 個每日任務', descEn: 'Complete 50 total quests' },
+    { id: 'ach_quests100', titleZh: '百煉成鋼 Centurion', titleEn: 'Centurion', descZh: '累計完成 100 個每日任務', descEn: 'Complete 100 total quests' },
+    { id: 'ach_streak14', titleZh: '雙週秩序 Fortnight', titleEn: 'Fortnight Lock', descZh: '達成 14 日連勝', descEn: 'Reach a 14-day streak' },
+    { id: 'ach_streak30', titleZh: '月輪不息 30-Day Core', titleEn: '30-Day Core', descZh: '達成 30 日連勝', descEn: 'Reach a 30-day streak' },
+    { id: 'ach_lv10', titleZh: '十級破界 Level 10', titleEn: 'Level 10 Ascent', descZh: '角色達到 Lv.10', descEn: 'Reach character Level 10' },
+    { id: 'ach_lv20', titleZh: '廿級宗師 Level 20', titleEn: 'Level 20 Paragon', descZh: '角色達到 Lv.20', descEn: 'Reach character Level 20' },
+    { id: 'ach_boss3', titleZh: '三魔討伐 Triple Purge', titleEn: 'Triple Purge', descZh: '擊敗至少 3 隻心魔 Boss', descEn: 'Defeat 3 Shadow Bosses' },
+    { id: 'ach_gear3', titleZh: '武裝整備 Armorer', titleEn: 'Gear Collector', descZh: '解鎖至少 3 件進度裝備', descEn: 'Unlock 3 pieces of gear' },
+    { id: 'ach_workout5', titleZh: '重塑體魄 Iron Habit', titleEn: 'Iron Habit', descZh: '完成 5 次訓練紀錄', descEn: 'Complete 5 workout sessions' },
+    { id: 'ach_book8', titleZh: '博覽群書 Archivist', titleEn: 'Knowledge Seeker', descZh: '閱讀 8 本精選書摘', descEn: 'Read 8 book summaries' },
+    { id: 'ach_cards15', titleZh: '星圖構築 Deck Builder', titleEn: 'Deck Builder', descZh: '收集至少 15 張勵志卡牌', descEn: 'Collect 15 motivational cards' },
+    { id: 'ach_cards30', titleZh: '傳說藏家 Grand Curator', titleEn: 'Grand Curator', descZh: '收集至少 30 張勵志卡牌', descEn: 'Collect 30 motivational cards' },
+    { id: 'ach_perfect3', titleZh: '三日完美 Triad Perfect', titleEn: 'Triad Perfect', descZh: '累積 3 日獲得 Perfect Day', descEn: 'Achieve 3 Perfect Days' }
   ];
 
   const LEAGUES = [
@@ -279,38 +419,83 @@
   ];
 
   const EXERCISES = [
-    { id: 'ex_pushup', nameZh: '標準掌上壓 Push-up', nameEn: 'Push-up', muscle: 'chest', equipmentFree: true, sets: 3, reps: 12, weight: 0, cueZh: '核心收緊，胸口貼近地面再推起。' },
-    { id: 'ex_incline_pushup', nameZh: '上斜掌上壓 Incline Push-up', nameEn: 'Incline Push-up', muscle: 'chest', equipmentFree: true, sets: 3, reps: 15, weight: 0, cueZh: '雙手撐穩高處，肩胛下沉。' },
-    { id: 'ex_dips', nameZh: '椅邊臂屈伸 Bench Dips', nameEn: 'Bench Dips', muscle: 'arms', equipmentFree: true, sets: 3, reps: 12, weight: 0, cueZh: '手肘向後收，感受三頭肌發力。' },
-    { id: 'ex_squat', nameZh: '徒手深蹲 Bodyweight Squat', nameEn: 'Bodyweight Squat', muscle: 'legs', equipmentFree: true, sets: 4, reps: 15, weight: 0, cueZh: '膝蓋對齊腳尖，臀部向後坐。' },
-    { id: 'ex_lunge', nameZh: '弓箭步蹲 Reverse Lunge', nameEn: 'Reverse Lunge', muscle: 'legs', equipmentFree: true, sets: 3, reps: 12, weight: 0, cueZh: '軀幹直立，後膝輕觸近地面。' },
-    { id: 'ex_calf', nameZh: '站姿提踵 Calf Raise', nameEn: 'Calf Raise', muscle: 'legs', equipmentFree: true, sets: 3, reps: 20, weight: 0, cueZh: '頂峰停頓 1 秒再慢落。' },
-    { id: 'ex_plank', nameZh: '平板支撐 Plank (秒)', nameEn: 'Plank (sec)', muscle: 'core', equipmentFree: true, sets: 3, reps: 45, weight: 0, cueZh: '骨盆微後傾，避免塌腰。' },
-    { id: 'ex_hollow', nameZh: '死蟲式 Dead Bug', nameEn: 'Dead Bug', muscle: 'core', equipmentFree: true, sets: 3, reps: 14, weight: 0, cueZh: '下背全程貼實地板。' },
-    { id: 'ex_crunch', nameZh: '單車捲腹 Bicycle Crunch', nameEn: 'Bicycle Crunch', muscle: 'core', equipmentFree: true, sets: 3, reps: 20, weight: 0, cueZh: '慢速控制轉體，不要拉扯頸部。' },
-    { id: 'ex_superman', nameZh: '超人背伸展 Superman Hold', nameEn: 'Superman Hold', muscle: 'back', equipmentFree: true, sets: 3, reps: 15, weight: 0, cueZh: '夾緊肩胛與臀部，強化下背。' },
-    { id: 'ex_pullup', nameZh: '引體上升 Pull-up', nameEn: 'Pull-up', muscle: 'back', equipmentFree: false, sets: 3, reps: 6, weight: 0, cueZh: '胸口拉向單槓，控制下放。' },
-    { id: 'ex_row_db', nameZh: '單臂啞鈴划船 Dumbbell Row', nameEn: 'Dumbbell Row', muscle: 'back', equipmentFree: false, sets: 3, reps: 12, weight: 12, cueZh: '手肘貼近身體拉向髖部。' },
-    { id: 'ex_bench_db', nameZh: '啞鈴臥推 Dumbbell Press', nameEn: 'Dumbbell Press', muscle: 'chest', equipmentFree: false, sets: 4, reps: 10, weight: 14, cueZh: '肩胛穩定，下放呈 45 度夾角。' },
-    { id: 'ex_ohp_db', nameZh: '啞鈴肩推 Overhead Press', nameEn: 'Overhead Press', muscle: 'shoulders', equipmentFree: false, sets: 3, reps: 10, weight: 10, cueZh: '肋骨內收，垂直向上推舉。' },
-    { id: 'ex_pike', nameZh: '派克俯臥撐 Pike Push-up', nameEn: 'Pike Push-up', muscle: 'shoulders', equipmentFree: true, sets: 3, reps: 10, weight: 0, cueZh: '臀部抬高呈倒 V，鍛鍊三角肌。' },
-    { id: 'ex_lat_raise', nameZh: '側平舉 Lateral Raise', nameEn: 'Lateral Raise', muscle: 'shoulders', equipmentFree: false, sets: 3, reps: 14, weight: 6, cueZh: '手肘微曲，向兩側延伸抬起。' },
-    { id: 'ex_curl_db', nameZh: '啞鈴二頭彎舉 Bicep Curl', nameEn: 'Bicep Curl', muscle: 'arms', equipmentFree: false, sets: 3, reps: 12, weight: 8, cueZh: '大臂固定，避免借力晃動。' },
-    { id: 'ex_goblet', nameZh: '高腳杯深蹲 Goblet Squat', nameEn: 'Goblet Squat', muscle: 'legs', equipmentFree: false, sets: 4, reps: 12, weight: 14, cueZh: '雙手托住啞鈴於胸前，挺胸下蹲。' },
-    { id: 'ex_rdl', nameZh: '羅馬尼亞硬舉 Dumbbell RDL', nameEn: 'Dumbbell RDL', muscle: 'legs', equipmentFree: false, sets: 3, reps: 12, weight: 16, cueZh: '髖關節摺疊向後推，感受膕繩肌拉伸。' },
-    { id: 'ex_burpee', nameZh: '波比跳 Burpee', nameEn: 'Burpee', muscle: 'cardio', equipmentFree: true, sets: 3, reps: 12, weight: 0, cueZh: '保持呼吸節奏，落地輕盈。' },
-    { id: 'ex_jj', nameZh: '開合跳 Jumping Jacks', nameEn: 'Jumping Jacks', muscle: 'cardio', equipmentFree: true, sets: 3, reps: 35, weight: 0, cueZh: '快速熱身提升心率。' },
-    { id: 'ex_mtn', nameZh: '登山跑 Mountain Climbers', nameEn: 'Mountain Climbers', muscle: 'cardio', equipmentFree: true, sets: 3, reps: 30, weight: 0, cueZh: '雙手撐實，膝蓋交替快速提向胸口。' },
-    { id: 'ex_glute', nameZh: '臀橋 Glute Bridge', nameEn: 'Glute Bridge', muscle: 'legs', equipmentFree: true, sets: 3, reps: 16, weight: 0, cueZh: '腳跟發力推起骨盆，頂峰夾緊臀部。' },
-    { id: 'ex_w_push', nameZh: '鑽石掌上壓 Diamond Push-up', nameEn: 'Diamond Push-up', muscle: 'arms', equipmentFree: true, sets: 3, reps: 10, weight: 0, cueZh: '雙手食指拇指相觸，強化三頭與內胸。' }
+    // Chest (7)
+    { id: 'ex_pushup', nameZh: '標準掌上壓 Push-up', nameEn: 'Push-up', muscle: 'chest', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 12, weight: 0, cueZh: '核心收緊，胸口貼近地面再推起。', cueEn: 'Brace core, lower chest near floor, press cleanly.', stepsZh: ['雙手略寬於肩，肩胛下沉收緊核心。', '手肘呈約 45 度微向後收，吸氣下放至胸口距地兩指。', '呼氣推起至手肘伸直但唔鎖死。'], stepsEn: ['Hands slightly wider than shoulders, brace core and glutes.', 'Bend elbows at ~45 degrees, lowering chest two fingers above floor.', 'Drive back up evenly without flaring ribs.'] },
+    { id: 'ex_incline_pushup', nameZh: '上斜掌上壓 Incline Push-up', nameEn: 'Incline Push-up', muscle: 'chest', equipmentFree: true, equipmentZh: '穩固桌面/椅邊', equipmentEn: 'Bench / Desk', difficulty: 'beginner', sets: 3, reps: 15, weight: 0, cueZh: '雙手撐穩高處，肩胛下沉。', cueEn: 'Hands on elevated surface, keep body straight.', stepsZh: ['雙手撐喺穩固桌邊或長凳，身體成一條直線。', '控制落低胸口貼近支點，避免塌腰。', '順暢推起並維持肩頸放鬆。'], stepsEn: ['Grip a sturdy bench or desk with a straight plank line.', 'Lower chest toward edge with controlled tempo.', 'Press back up smoothly without shrugging.'] },
+    { id: 'ex_decline_pushup', nameZh: '下斜掌上壓 Decline Push-up', nameEn: 'Decline Push-up', muscle: 'chest', equipmentFree: true, equipmentZh: '椅子/台階', equipmentEn: 'Bench / Step', difficulty: 'intermediate', sets: 3, reps: 10, weight: 0, cueZh: '雙腳墊高，集中刺激上胸同前三角。', cueEn: 'Feet elevated to target upper chest.', stepsZh: ['雙腳放於椅子或矮台階，雙手與肩同寬撐地。', '收緊腹部同臀部，垂直下放胸口。', '穩定推起保持下背平直。'], stepsEn: ['Elevate feet on bench, hands planted under shoulders.', 'Keep abs tight as chest lowers smoothly.', 'Press strongly through palms to top.'] },
+    { id: 'ex_wide_pushup', nameZh: '寬距掌上壓 Wide Push-up', nameEn: 'Wide Push-up', muscle: 'chest', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 12, weight: 0, cueZh: '手距略寬，強化胸大肌拉伸感。', cueEn: 'Wider hand stance to emphasize chest stretch.', stepsZh: ['雙手比標準闊約一個半掌位。', '緩慢下降感受胸肌拉開，再發力夾胸推起。'], stepsEn: ['Set hands slightly wider than shoulder width.', 'Lower with control for a chest stretch, then squeeze up.'] },
+    { id: 'ex_bench_db', nameZh: '啞鈴臥推 Dumbbell Press', nameEn: 'Dumbbell Press', muscle: 'chest', equipmentFree: false, equipmentZh: '啞鈴 + 臥推凳', equipmentEn: 'Dumbbells + Bench', difficulty: 'intermediate', sets: 4, reps: 10, weight: 14, cueZh: '肩胛穩定，下放呈 45 度夾角。', cueEn: 'Retract shoulder blades, lower at 45° elbow angle.', stepsZh: ['仰臥踩實地面，肩胛後縮下沉。', '啞鈴落至胸側兩旁，前臂保持垂直地面。', '呼氣向內上方推合但唔相撞。'], stepsEn: ['Plant feet firmly, pinch shoulder blades back.', 'Lower dumbbells to outer chest with vertical forearms.', 'Press upward smoothly over mid-chest.'] },
+    { id: 'ex_fly_db', nameZh: '啞鈴飛鳥 Dumbbell Chest Fly', nameEn: 'Dumbbell Chest Fly', muscle: 'chest', equipmentFree: false, equipmentZh: '啞鈴 + 臥推凳', equipmentEn: 'Dumbbells + Bench', difficulty: 'intermediate', sets: 3, reps: 12, weight: 8, cueZh: '手肘微曲固定角度，像抱大樹般打開。', cueEn: 'Soft elbow bend, wide arc stretch.', stepsZh: ['仰臥舉起啞鈴，手肘微彎約 15 度鎖定。', '吸氣慢慢向兩側張開至胸口感到微拉。', '用胸肌夾合回到正上方。'], stepsEn: ['Hold dumbbells over chest with a soft 15° elbow bend.', 'Open arms in a wide arc until chest feels a stretch.', 'Squeeze pecs to bring weights back together.'] },
+    { id: 'ex_archer_pushup', nameZh: '射手掌上壓 Archer Push-up', nameEn: 'Archer Push-up', muscle: 'chest', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'advanced', sets: 3, reps: 8, weight: 0, cueZh: '單側重心下壓，另一手伸直輔助。', cueEn: 'Shift load to one arm while extending the other.', stepsZh: ['雙手寬距撐地，重心移向左側彎曲手肘下降。', '右側手臂保持伸直滑出輔助，推起後換邊。'], stepsEn: ['Take a wide stance; bend one arm to lower toward that hand.', 'Keep opposite arm straight for balance, then alternate sides.'] },
+
+    // Back (7)
+    { id: 'ex_superman', nameZh: '超人背伸展 Superman Hold', nameEn: 'Superman Hold', muscle: 'back', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 3, reps: 15, weight: 0, cueZh: '夾緊肩胛與臀部，強化下背。', cueEn: 'Squeeze upper back and glutes, lift smoothly.', stepsZh: ['俯臥伸直雙手雙腳，視線望向地面保護頸椎。', '同時輕抬胸口與大腿離地，頂峰停 1-2 秒。'], stepsEn: ['Lie face down, gaze at floor to keep neck neutral.', 'Lift chest and legs gently together, pause 1–2s at top.'] },
+    { id: 'ex_snow_angel', nameZh: '俯臥天使劃背 Prone Snow Angel', nameEn: 'Prone Y-T-W Angel', muscle: 'back', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 12, weight: 0, cueZh: '手臂貼近水平劃半圓，激活中下斜方肌。', cueEn: 'Sweep arms overhead to sides to wake mid-back.', stepsZh: ['俯臥微抬上胸，雙手由頭頂呈 Y 字慢掃向臀部兩側。', '全程保持肩膊遠離耳朵。'], stepsEn: ['Hover chest slightly; sweep arms from overhead Y to sides.', 'Keep shoulders depressed away from ears throughout.'] },
+    { id: 'ex_inv_row', nameZh: '桌底反向划船 Inverted Row', nameEn: 'Inverted Row', muscle: 'back', equipmentFree: true, equipmentZh: '穩固桌子/低槓', equipmentEn: 'Sturdy Table / Low Bar', difficulty: 'intermediate', sets: 3, reps: 10, weight: 0, cueZh: '身體保持筆直，胸口拉向桌緣。', cueEn: 'Pull chest toward bar with rigid plank body.', stepsZh: ['仰臥於穩固桌下，正手握實邊緣。', '收緊臀腹，發力夾背將胸口拉近桌面，慢放還原。'], stepsEn: ['Lie beneath a sturdy table/bar and grip slightly wider than shoulders.', 'Drive elbows back to bring chest to bar, then lower slowly.'] },
+    { id: 'ex_pullup', nameZh: '引體上升 Pull-up', nameEn: 'Pull-up', muscle: 'back', equipmentFree: false, equipmentZh: '單槓 Pull-up Bar', equipmentEn: 'Pull-up Bar', difficulty: 'advanced', sets: 3, reps: 6, weight: 0, cueZh: '胸口拉向單槓，控制下放。', cueEn: 'Drive elbows down, chest toward bar, controlled negative.', stepsZh: ['雙手比肩略寬正握單槓，先沉肩啟動背闊肌。', '手肘向下後方拉至下巴過槓，控制 2 秒落返原位。'], stepsEn: ['Grip bar slightly wider than shoulders and depress scapulae.', 'Pull chest toward bar, then lower with a 2-second control.'] },
+    { id: 'ex_chinup', nameZh: '反手引體 Chin-up', nameEn: 'Chin-up', muscle: 'back', equipmentFree: false, equipmentZh: '單槓 Pull-up Bar', equipmentEn: 'Pull-up Bar', difficulty: 'intermediate', sets: 3, reps: 7, weight: 0, cueZh: '掌心向自己，二頭肌與背闊肌協同發力。', cueEn: 'Supinated grip engaging lats and biceps.', stepsZh: ['雙手與肩同寬反手握槓，身體保持微前傾。', '拉起至鎖骨近槓，頂峰夾背 1 秒。'], stepsEn: ['Take shoulder-width underhand grip without swinging.', 'Pull collarbone toward bar and pause briefly at top.'] },
+    { id: 'ex_row_db', nameZh: '單臂啞鈴划船 Dumbbell Row', nameEn: 'Dumbbell Row', muscle: 'back', equipmentFree: false, equipmentZh: '啞鈴 + 凳子', equipmentEn: 'Dumbbell + Bench', difficulty: 'beginner', sets: 3, reps: 12, weight: 12, cueZh: '手肘貼近身體拉向髖部。', cueEn: 'Pull elbow toward hip, keep torso square.', stepsZh: ['一手一膝撐穩凳面，背部平直。', '將啞鈴沿弧線拉向腰側褲袋位，勿轉動軀幹。'], stepsEn: ['Brace one hand and knee on bench with a flat spine.', 'Row dumbbell toward hip pocket without twisting torso.'] },
+    { id: 'ex_band_pull', nameZh: '彈力帶面拉 Face Pull', nameEn: 'Band Face Pull', muscle: 'back', equipmentFree: false, equipmentZh: '彈力帶 Resistance Band', equipmentEn: 'Resistance Band', difficulty: 'beginner', sets: 3, reps: 15, weight: 0, cueZh: '拉向額頭高度並外旋雙手，改善圓肩。', cueEn: 'Pull toward forehead with external rotation for posture.', stepsZh: ['將彈力帶固定於胸至眼高位置。', '向臉部兩側拉開並保持手肘高於手腕，夾緊後肩。'], stepsEn: ['Anchor band at face height and step back for tension.', 'Pull hands toward ears with elbows high, squeezing rear delts.'] },
+
+    // Legs (8)
+    { id: 'ex_squat', nameZh: '徒手深蹲 Bodyweight Squat', nameEn: 'Bodyweight Squat', muscle: 'legs', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 4, reps: 15, weight: 0, cueZh: '膝蓋對齊腳尖，臀部向後坐。', cueEn: 'Sit hips back, track knees over toes.', stepsZh: ['雙腳略寬於肩、腳尖微外展。', '髖膝同時屈曲坐落至大腿平行地面，腳跟發力站起。'], stepsEn: ['Stand shoulder-width, toes turned slightly out.', 'Lower until thighs are parallel, keeping heels planted.'] },
+    { id: 'ex_lunge', nameZh: '弓箭步蹲 Reverse Lunge', nameEn: 'Reverse Lunge', muscle: 'legs', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 12, weight: 0, cueZh: '軀幹直立，後膝輕觸近地面。', cueEn: 'Step back cleanly, keep front shin steady.', stepsZh: ['單腳向後退一大步，重心保持於前腳掌及腳跟。', '下蹲至前後膝呈約 90 度，前腳推地起身。'], stepsEn: ['Step back into a split stance with upright torso.', 'Lower until both knees hit ~90°, drive through front heel.'] },
+    { id: 'ex_calf', nameZh: '站姿提踵 Calf Raise', nameEn: 'Calf Raise', muscle: 'legs', equipmentFree: true, equipmentZh: '徒手/台階邊緣', equipmentEn: 'Step / Bodyweight', difficulty: 'beginner', sets: 3, reps: 20, weight: 0, cueZh: '頂峰停頓 1 秒再慢落。', cueEn: 'Full ankle extension with a 1-sec top pause.', stepsZh: ['雙腳前掌踩於地面或台階邊。', '踮起至最高點停 1 秒，控制 2 秒落返最低點。'], stepsEn: ['Press onto balls of feet to full height.', 'Pause 1s at peak contraction before lowering slowly.'] },
+    { id: 'ex_glute', nameZh: '臀橋 Glute Bridge', nameEn: 'Glute Bridge', muscle: 'legs', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 3, reps: 16, weight: 0, cueZh: '腳跟發力推起骨盆，頂峰夾緊臀部。', cueEn: 'Drive through heels, squeeze glutes without hyperextending.', stepsZh: ['仰臥屈膝踩實地面，雙腳與臀同寬。', '呼氣夾臀抬起髖部至肩髖膝成直線，停 1 秒放下。'], stepsEn: ['Lie on back with knees bent and feet hip-width.', 'Drive through heels to align shoulders, hips, and knees.'] },
+    { id: 'ex_split_squat', nameZh: '保加利亞分腿蹲 Bulgarian Split Squat', nameEn: 'Bulgarian Split Squat', muscle: 'legs', equipmentFree: true, equipmentZh: '椅子/矮凳', equipmentEn: 'Chair / Bench', difficulty: 'intermediate', sets: 3, reps: 10, weight: 0, cueZh: '後腳背置於凳面，前腳垂直下蹲。', cueEn: 'Rear foot elevated, deep single-leg drive.', stepsZh: ['背對椅子站立，將一隻腳背放於椅面。', '軀幹微前傾，前腳下蹲至大腿平行後推起。'], stepsEn: ['Rest rear laces on a bench behind you.', 'Drop straight down on front leg, then press through mid-foot.'] },
+    { id: 'ex_wall_sit', nameZh: '靠牆靜蹲 Wall Sit (秒)', nameEn: 'Wall Sit (sec)', muscle: 'legs', equipmentFree: true, equipmentZh: '牆壁 Wall', equipmentEn: 'Wall', difficulty: 'beginner', sets: 3, reps: 45, weight: 0, cueZh: '背部貼實牆壁，膝蓋維持 90 度。', cueEn: 'Hold 90° knee bend with back pressed to wall.', stepsZh: ['背靠牆滑落至大腿與地面平行，小腿垂直地面。', '均勻呼吸維持秒數，雙手唔好撐大腿。'], stepsEn: ['Slide down wall until thighs are parallel to floor.', 'Keep hands off thighs and breathe steadily.'] },
+    { id: 'ex_goblet', nameZh: '高腳杯深蹲 Goblet Squat', nameEn: 'Goblet Squat', muscle: 'legs', equipmentFree: false, equipmentZh: '啞鈴/壺鈴', equipmentEn: 'Dumbbell / Kettlebell', difficulty: 'intermediate', sets: 4, reps: 12, weight: 14, cueZh: '雙手托住啞鈴於胸前，挺胸下蹲。', cueEn: 'Hold weight at chest, elbows inside knees at bottom.', stepsZh: ['雙手垂直捧住啞鈴上端貼胸口。', '深蹲至手肘輕觸膝蓋內側，保持脊柱中立起身。'], stepsEn: ['Cup dumbbell at collarbone with elbows tucked.', 'Squat deep so elbows brush inner knees, then stand tall.'] },
+    { id: 'ex_rdl', nameZh: '羅馬尼亞硬舉 Dumbbell RDL', nameEn: 'Dumbbell RDL', muscle: 'legs', equipmentFree: false, equipmentZh: '啞鈴 Dumbbells', equipmentEn: 'Dumbbells', difficulty: 'intermediate', sets: 3, reps: 12, weight: 16, cueZh: '髖關節摺疊向後推，感受膕繩肌拉伸。', cueEn: 'Hinge hips back with soft knees and flat spine.', stepsZh: ['雙手握啞鈴放於大腿前，膝微曲鎖定角度。', '臀部向牆後推，啞鈴貼小腿滑落至膝下後夾臀起身。'], stepsEn: ['Keep knees softly bent and shins vertical.', 'Push hips back, gliding weights along thighs to mid-shin, then stand.'] },
+
+    // Shoulders (6)
+    { id: 'ex_pike', nameZh: '派克俯臥撐 Pike Push-up', nameEn: 'Pike Push-up', muscle: 'shoulders', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'intermediate', sets: 3, reps: 10, weight: 0, cueZh: '臀部抬高呈倒 V，鍛鍊三角肌。', cueEn: 'Inverted-V pike stance targeting front/mid delts.', stepsZh: ['撐地抬高臀部呈倒 V 字，雙手比肩略寬。', '頭頂向前下方三角位置落低近地再推返起。'], stepsEn: ['Form an inverted V with high hips.', 'Lower crown of head forward of hands, then press back up.'] },
+    { id: 'ex_ohp_db', nameZh: '啞鈴肩推 Overhead Press', nameEn: 'Overhead Press', muscle: 'shoulders', equipmentFree: false, equipmentZh: '啞鈴 Dumbbells', equipmentEn: 'Dumbbells', difficulty: 'intermediate', sets: 3, reps: 10, weight: 10, cueZh: '肋骨內收，垂直向上推舉。', cueEn: 'Brace ribs down, press weights vertically overhead.', stepsZh: ['站姿或坐姿將啞鈴舉至耳側，手肘微向前 30 度。', '核心收緊唔好反腰，垂直推上頭頂上方。'], stepsEn: ['Hold dumbbells at ear level with elbows slightly forward.', 'Keep ribs stacked over pelvis and press overhead.'] },
+    { id: 'ex_lat_raise', nameZh: '側平舉 Lateral Raise', nameEn: 'Lateral Raise', muscle: 'shoulders', equipmentFree: false, equipmentZh: '啞鈴 Dumbbells', equipmentEn: 'Dumbbells', difficulty: 'beginner', sets: 3, reps: 14, weight: 6, cueZh: '手肘微曲，向兩側延伸抬起。', cueEn: 'Lead with elbows out to shoulder height.', stepsZh: ['雙手微曲握輕啞鈴放於身側。', '向兩側遠處延伸舉至肩高，慢放落回唔好甩動。'], stepsEn: ['Raise arms smoothly outward to shoulder height.', 'Avoid shrugging traps; control the descent.'] },
+    { id: 'ex_front_raise', nameZh: '啞鈴前平舉 Front Raise', nameEn: 'Dumbbell Front Raise', muscle: 'shoulders', equipmentFree: false, equipmentZh: '啞鈴 Dumbbells', equipmentEn: 'Dumbbells', difficulty: 'beginner', sets: 3, reps: 12, weight: 6, cueZh: '穩定軀幹，單臂或雙臂平舉至視線高度。', cueEn: 'Raise cleanly to eye level without torso swing.', stepsZh: ['雙腳與肩同寬站穩，啞鈴置於大腿前。', '控制速度舉至肩同高停半秒再慢放。'], stepsEn: ['Stand tall and raise weights in front to shoulder height.', 'Pause briefly, then lower without leaning back.'] },
+    { id: 'ex_rear_fly', nameZh: '俯身後三角飛鳥 Rear Delt Fly', nameEn: 'Rear Delt Fly', muscle: 'shoulders', equipmentFree: false, equipmentZh: '啞鈴 Dumbbells', equipmentEn: 'Dumbbells', difficulty: 'intermediate', sets: 3, reps: 14, weight: 5, cueZh: '髖摺疊俯身，向兩側打開強化後肩。', cueEn: 'Hinge torso and sweep arms out to hit rear delts.', stepsZh: ['屈髖俯身約 45–60 度，背部保持平直。', '微曲手肘向兩側外展舉起啞鈴，集中後肩發力。'], stepsEn: ['Hinge hips to ~45° with flat back.', 'Sweep dumbbells wide to squeeze rear shoulders.'] },
+    { id: 'ex_shoulder_tap', nameZh: '平板摸肩 Plank Shoulder Tap', nameEn: 'Plank Shoulder Tap', muscle: 'shoulders', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 20, weight: 0, cueZh: '雙腳略開穩定骨盆，交替輕拍對側肩膊。', cueEn: 'Keep hips rock-steady while alternating shoulder taps.', stepsZh: ['高平板撐姿，雙腳分開略闊過肩以防晃動。', '右手慢拍左肩停一拍後放返地面，換邊重複。'], stepsEn: ['Hold a high plank with feet slightly wide.', 'Tap opposite shoulder gently without shifting hips.'] },
+
+    // Arms (6)
+    { id: 'ex_dips', nameZh: '椅邊臂屈伸 Bench Dips', nameEn: 'Bench Dips', muscle: 'arms', equipmentFree: true, equipmentZh: '穩固椅子/長凳', equipmentEn: 'Bench / Chair', difficulty: 'beginner', sets: 3, reps: 12, weight: 0, cueZh: '手肘向後收，感受三頭肌發力。', cueEn: 'Tuck elbows back, keep torso close to bench edge.', stepsZh: ['雙手撐於椅緣指尖向前，背部貼近椅邊。', '屈肘下放至上臂近水平，推起伸直。'], stepsEn: ['Grip bench edge behind you with close elbows.', 'Lower smoothly to ~90° elbow bend, then press up.'] },
+    { id: 'ex_w_push', nameZh: '鑽石掌上壓 Diamond Push-up', nameEn: 'Diamond Push-up', muscle: 'arms', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'intermediate', sets: 3, reps: 10, weight: 0, cueZh: '雙手食指拇指相觸，強化三頭與內胸。', cueEn: 'Close triangle grip targeting triceps.', stepsZh: ['雙手拇指與食指於胸正下方拼成三角。', '手肘貼近身體兩側下降，感受三頭肌推起。'], stepsEn: ['Form a diamond under chest with thumbs and index fingers.', 'Keep elbows close as you lower and press back up.'] },
+    { id: 'ex_curl_db', nameZh: '啞鈴二頭彎舉 Bicep Curl', nameEn: 'Bicep Curl', muscle: 'arms', equipmentFree: false, equipmentZh: '啞鈴 Dumbbells', equipmentEn: 'Dumbbells', difficulty: 'beginner', sets: 3, reps: 12, weight: 8, cueZh: '大臂固定，避免借力晃動。', cueEn: 'Pin elbows to ribs and curl cleanly.', stepsZh: ['大臂夾緊身側，掌心向前握啞鈴。', '彎舉至肩前擠壓二頭肌，慢速落返幾乎伸直。'], stepsEn: ['Pin upper arms at sides and curl weights smoothly.', 'Squeeze biceps at top, lower under full control.'] },
+    { id: 'ex_hammer_curl', nameZh: '錘式彎舉 Hammer Curl', nameEn: 'Hammer Curl', muscle: 'arms', equipmentFree: false, equipmentZh: '啞鈴 Dumbbells', equipmentEn: 'Dumbbells', difficulty: 'beginner', sets: 3, reps: 12, weight: 9, cueZh: '掌心相對垂直彎舉，兼顧前臂同肱肌。', cueEn: 'Neutral grip curl building biceps & forearm thickness.', stepsZh: ['雙手拳眼朝上（掌心相對）握啞鈴。', '手肘固定原地向上彎舉至肩前，慢放還原。'], stepsEn: ['Hold dumbbells with palms facing each other.', 'Curl upward with steady elbows and controlled descent.'] },
+    { id: 'ex_oh_tri', nameZh: '頭頂臂屈伸 Overhead Tricep Ext.', nameEn: 'Overhead Tricep Extension', muscle: 'arms', equipmentFree: false, equipmentZh: '單隻啞鈴', equipmentEn: '1 Dumbbell', difficulty: 'intermediate', sets: 3, reps: 12, weight: 10, cueZh: '雙手托舉啞鈴於腦後伸展三頭肌。', cueEn: 'Keep elbows narrow overhead for full tricep stretch.', stepsZh: ['雙手捧實一隻啞鈴舉過頭頂，手肘夾向耳旁。', '屈肘落向後頸再向上推直。'], stepsEn: ['Hold one dumbbell overhead with elbows tucked in.', 'Lower behind head for a deep stretch, then extend up.'] },
+    { id: 'ex_bw_tri_ext', nameZh: '跪姿三頭撐體 Bodyweight Tricep Ext.', nameEn: 'Floor Tricep Extension', muscle: 'arms', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'intermediate', sets: 3, reps: 10, weight: 0, cueZh: '前臂撐地推起成平板，純粹以三頭肌做功。', cueEn: 'Press from forearms to palms using triceps.', stepsZh: ['採平板或跪姿前臂撐地，雙手掌平貼地面。', '同時用三頭肌發力伸直雙肘撐起，再慢放回前臂。'], stepsEn: ['Start in forearm plank (or knees) with palms flat.', 'Extend both elbows simultaneously to press up, then lower.'] },
+
+    // Core (6)
+    { id: 'ex_plank', nameZh: '平板支撐 Plank (秒)', nameEn: 'Plank (sec)', muscle: 'core', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 3, reps: 45, weight: 0, cueZh: '骨盆微後傾，避免塌腰。', cueEn: 'Tuck pelvis slightly, brace abs and glutes.', stepsZh: ['前臂撐於肩正下方，雙腳併攏或略分開。', '夾緊臀部與腹部，保持耳肩髖膝成一直線。'], stepsEn: ['Forearms under shoulders, squeeze abs and glutes.', 'Hold a straight line without sagging hips.'] },
+    { id: 'ex_hollow', nameZh: '死蟲式 Dead Bug', nameEn: 'Dead Bug', muscle: 'core', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 3, reps: 14, weight: 0, cueZh: '下背全程貼實地板。', cueEn: 'Press lower back flat into floor while extending limbs.', stepsZh: ['仰臥雙手伸向天花、雙膝屈曲抬起 90 度。', '對側手腳慢伸近地同時呼氣，下背絕唔離地。'], stepsEn: ['Lie supine with arms up and knees bent 90°.', 'Extend opposite arm and leg slowly while keeping low back glued down.'] },
+    { id: 'ex_crunch', nameZh: '單車捲腹 Bicycle Crunch', nameEn: 'Bicycle Crunch', muscle: 'core', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 3, reps: 20, weight: 0, cueZh: '慢速控制轉體，不要拉扯頸部。', cueEn: 'Rotate ribs toward opposite knee smoothly.', stepsZh: ['雙手輕扶耳旁唔好用手指扯頸。', '轉動胸椎令手肘迎向對側膝蓋，另一腳伸直。'], stepsEn: ['Fingertips lightly behind ears, never pulling neck.', 'Rotate chest toward opposite knee with controlled tempo.'] },
+    { id: 'ex_side_plank', nameZh: '側平板支撐 Side Plank (秒)', nameEn: 'Side Plank (sec)', muscle: 'core', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'intermediate', sets: 3, reps: 30, weight: 0, cueZh: '側腹撐高骨盆，強化腹斜肌同腰側穩定。', cueEn: 'Lift hips high to target obliques and lateral stability.', stepsZh: ['單側前臂撐於肩正下方，雙腳疊放或前後交錯。', '收緊腰側把髖部推離地面，兩邊輪流。'], stepsEn: ['Stack forearm under shoulder and feet staggered or stacked.', 'Lift hips into a straight diagonal line and hold per side.'] },
+    { id: 'ex_hollow_hold', nameZh: '船式核心靜撐 Hollow Body Hold (秒)', nameEn: 'Hollow Body Hold (sec)', muscle: 'core', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'advanced', sets: 3, reps: 30, weight: 0, cueZh: '下背壓實地面，肩腿微離地呈香蕉弧形。', cueEn: 'Low back anchored, ribs tucked, hold banana curve.', stepsZh: ['仰臥壓實下背，微抬雙肩同伸直雙腳離地約 15cm。', '如感腰部浮起可屈一隻膝降低難度。'], stepsEn: ['Anchor lower back; lift shoulder blades and legs slightly.', 'Tuck one knee if lower back begins to arch.'] },
+    { id: 'ex_russian_twist', nameZh: '俄羅斯轉體 Russian Twist', nameEn: 'Russian Twist', muscle: 'core', equipmentFree: false, equipmentZh: '徒手或輕啞鈴', equipmentEn: 'Bodyweight / Dumbbell', difficulty: 'intermediate', sets: 3, reps: 20, weight: 6, cueZh: '挺直脊柱微後仰，用軀幹帶動左右轉。', cueEn: 'Long spine leaned back, rotate torso side to side.', stepsZh: ['坐姿微後傾保持胸口打開，雙腳可貼地或微抬。', '雙手合十或持輕重量左右輕觸腰側。'], stepsEn: ['Lean back slightly with a proud chest.', 'Rotate torso from ribs side to side under control.'] },
+
+    // Cardio (6)
+    { id: 'ex_burpee', nameZh: '波比跳 Burpee', nameEn: 'Burpee', muscle: 'cardio', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'intermediate', sets: 3, reps: 12, weight: 0, cueZh: '保持呼吸節奏，落地輕盈。', cueEn: 'Rhythmic breathing and soft, quiet landings.', stepsZh: ['深蹲撐地後跳成平板，收腹跳返深蹲位再輕跳起。', '初學者可改為逐隻腳後踏代替跳躍。'], stepsEn: ['Squat, hands down, step or hop to plank, return and jump softly.', 'Step back instead of jumping for a low-impact option.'] },
+    { id: 'ex_jj', nameZh: '開合跳 Jumping Jacks', nameEn: 'Jumping Jacks', muscle: 'cardio', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 35, weight: 0, cueZh: '快速熱身提升心率。', cueEn: 'Brisk warm-up rhythm on balls of feet.', stepsZh: ['前腳掌輕盈彈跳開合，雙手同時揮過頭頂拍合。', '膝蓋保持微曲吸震。'], stepsEn: ['Bounce lightly on balls of feet as arms sweep overhead.', 'Keep knees soft to absorb each landing.'] },
+    { id: 'ex_mtn', nameZh: '登山跑 Mountain Climbers', nameEn: 'Mountain Climbers', muscle: 'cardio', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 30, weight: 0, cueZh: '雙手撐實，膝蓋交替快速提向胸口。', cueEn: 'Solid plank shoulders, drive knees swiftly toward chest.', stepsZh: ['高平板撐穩肩膊，保持臀部唔好彈太高。', '交替快速提膝向胸口，維持均勻呼氣。'], stepsEn: ['Lock shoulders over wrists in a strong high plank.', 'Drive knees toward chest briskly without bouncing hips.'] },
+    { id: 'ex_high_knees', nameZh: '原地高抬腿 High Knees', nameEn: 'High Knees', muscle: 'cardio', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'beginner', sets: 3, reps: 40, weight: 0, cueZh: '提膝至髖關節高度，擺臂配合節奏。', cueEn: 'Drive knees to hip height with crisp arm swing.', stepsZh: ['前腳掌快速交替原地跑，膝蓋輪流提至腰高。', '上身保持直立勿後仰。'], stepsEn: ['Sprint in place lifting knees to hip level.', 'Pump arms actively with upright posture.'] },
+    { id: 'ex_jump_squat', nameZh: '深蹲跳 Jump Squat', nameEn: 'Jump Squat', muscle: 'cardio', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'intermediate', sets: 3, reps: 12, weight: 0, cueZh: '爆發跳起，落地順勢緩衝回到深蹲。', cueEn: 'Explode upward and land quietly into a soft squat.', stepsZh: ['下蹲約半蹲至平行位，雙臂後擺蓄力。', '爆發向上跳起，前腳掌先落地並即時屈膝緩衝。'], stepsEn: ['Drop into a controlled squat and explode upward.', 'Land softly toe-to-heel directly into the next rep.'] },
+    { id: 'ex_skater', nameZh: '滑冰側跳 Skater Hops', nameEn: 'Skater Hops', muscle: 'cardio', equipmentFree: true, equipmentZh: '徒手 Bodyweight', equipmentEn: 'Bodyweight', difficulty: 'intermediate', sets: 3, reps: 20, weight: 0, cueZh: '左右橫向跳躍穩定單腳重心，強化心肺與敏捷。', cueEn: 'Lateral bounds landing stably on one leg.', stepsZh: ['由右腳向左側橫向跳出，左腳落地微屈膝穩住。', '右腳輕點後方保持平衡，再跳返右側。'], stepsEn: ['Bound laterally from foot to foot like a speed skater.', 'Stick each single-leg landing softly before rebounding.'] },
+
+    // Mobility (6)
+    { id: 'ex_cat_cow', nameZh: '貓牛式脊柱流動 Cat-Cow Flow', nameEn: 'Cat-Cow Flow', muscle: 'mobility', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 2, reps: 12, weight: 0, cueZh: '配合吸呼氣逐節活動胸椎與骨盆。', cueEn: 'Sync breath with smooth spinal flexion and extension.', stepsZh: ['四足跪姿，手腕於肩下、膝蓋於髖下。', '吸氣微沉腹抬胸看前方，呼氣拱背推地低頭。'], stepsEn: ['Set hands under shoulders and knees under hips.', 'Inhale to lift chest (Cow); exhale to round spine (Cat).'] },
+    { id: 'ex_worlds_greatest', nameZh: '世界最佳伸展 World’s Greatest Stretch', nameEn: 'World’s Greatest Stretch', muscle: 'mobility', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 2, reps: 8, weight: 0, cueZh: '同時打開髖屈肌、膕繩肌與胸椎轉動。', cueEn: 'All-in-one hip flexor, hamstring & thoracic opener.', stepsZh: ['弓步前跨，內側手肘下探近前腳踝。', '再將該側手臂旋轉打開望向天花，伸直前腳拉後腿。'], stepsEn: ['Step into a deep lunge, drop inside elbow toward ankle.', 'Rotate chest and reach arm skyward, then alternate sides.'] },
+    { id: 'ex_9090_hip', nameZh: '90/90 髖關節切換 90/90 Hip Switch', nameEn: '90/90 Hip Switch', muscle: 'mobility', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 2, reps: 10, weight: 0, cueZh: '改善久坐導致的髖內外旋僵硬。', cueEn: 'Unlock tight sitting hips through internal/external rotation.', stepsZh: ['坐姿雙腳前後屈膝各呈 90 度。', '挺直上身，左右擺動雙膝切換方向（初學可用手撐後）。'], stepsEn: ['Sit with front and back knees bent at 90 degrees.', 'Rotate knees smoothly from side to side keeping torso tall.'] },
+    { id: 'ex_thoracic_open', nameZh: '側臥胸椎打開 Thoracic Open Book', nameEn: 'Thoracic Open Book', muscle: 'mobility', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 2, reps: 10, weight: 0, cueZh: '膝蓋固定於地面，打開上胸紓緩肩頸繃緊。', cueEn: 'Anchor top knee and rotate upper back wide open.', stepsZh: ['側臥屈膝 90 度，下方手臂向前伸直。', '上方手臂像翻書般慢慢打開轉向另一側，呼氣停留 2 秒。'], stepsEn: ['Lie on side with knees bent 90° and arms stacked forward.', 'Sweep top arm open like a book while keeping knees anchored.'] },
+    { id: 'ex_down_dog', nameZh: '下犬式小腿踩踏 Down-Dog Calf Pedal', nameEn: 'Down-Dog Calf Pedal', muscle: 'mobility', equipmentFree: true, equipmentZh: '徒手/瑜珈墊', equipmentEn: 'Mat / Bodyweight', difficulty: 'beginner', sets: 2, reps: 16, weight: 0, cueZh: '拉伸小腿、足底與背闊肌。', cueEn: 'Decompress shoulders and lengthen calves & hamstrings.', stepsZh: ['推高臀部成倒 V，手掌均勻壓實地面。', '左右腳跟輪流輕踩向地面，感受小腿後側延展。'], stepsEn: ['Press hips up and back into an inverted V.', 'Pedal heels alternately toward floor to lengthen calves.'] },
+    { id: 'ex_shoulder_disloc', nameZh: '長毛巾肩關節繞環 Band/Towel Pass-Through', nameEn: 'Shoulder Pass-Through', muscle: 'mobility', equipmentFree: true, equipmentZh: '毛巾或彈力帶', equipmentEn: 'Towel / Band', difficulty: 'beginner', sets: 2, reps: 12, weight: 0, cueZh: '寬握毛巾緩慢繞過頭頂至後方，打開前胸與肩關節。', cueEn: 'Wide-grip overhead pass-through to open chest & shoulders.', stepsZh: ['雙手寬握長毛巾或彈力帶，手臂全程伸直。', '慢速從體前舉過頭頂繞向身後再繞回。'], stepsEn: ['Grip a towel or band wide with straight elbows.', 'Arc arms slowly overhead and behind, then back forward.'] }
   ];
 
   const WORKOUT_TEMPLATES = [
-    { id: 'wt_zero', nameZh: '零器材全身喚醒 (20 分鐘)', nameEn: 'Zero-Gear Full Body (20m)', items: ['ex_jj', 'ex_pushup', 'ex_squat', 'ex_superman', 'ex_plank'] },
-    { id: 'wt_upper', nameZh: '上肢力量推動與拉背', nameEn: 'Upper Push & Pull', items: ['ex_bench_db', 'ex_row_db', 'ex_ohp_db', 'ex_curl_db', 'ex_dips'] },
-    { id: 'wt_lower', nameZh: '下肢與核心穩定', nameEn: 'Lower & Core Power', items: ['ex_goblet', 'ex_rdl', 'ex_lunge', 'ex_glute', 'ex_hollow'] },
-    { id: 'wt_hiit', nameZh: '高強度燃脂 HIIT', nameEn: 'Bodyweight HIIT Burn', items: ['ex_burpee', 'ex_mtn', 'ex_squat', 'ex_crunch', 'ex_jj'] },
-    { id: 'wt_quick', nameZh: '早安 10 分鐘啟動', nameEn: '10-Min Morning Ignition', items: ['ex_incline_pushup', 'ex_squat', 'ex_pike', 'ex_plank'] }
+    { id: 'wt_zero', nameZh: '零器材全身喚醒 (20 分鐘)', nameEn: 'Zero-Gear Full Body (20m)', items: ['ex_jj', 'ex_pushup', 'ex_squat', 'ex_inv_row', 'ex_plank', 'ex_worlds_greatest'] },
+    { id: 'wt_upper', nameZh: '上肢力量推動與拉背', nameEn: 'Upper Push & Pull', items: ['ex_bench_db', 'ex_row_db', 'ex_ohp_db', 'ex_band_pull', 'ex_hammer_curl', 'ex_dips'] },
+    { id: 'wt_lower', nameZh: '下肢與核心穩定', nameEn: 'Lower & Core Power', items: ['ex_goblet', 'ex_rdl', 'ex_split_squat', 'ex_glute', 'ex_hollow'] },
+    { id: 'wt_hiit', nameZh: '高強度燃脂 HIIT', nameEn: 'Bodyweight HIIT Burn', items: ['ex_burpee', 'ex_mtn', 'ex_jump_squat', 'ex_skater', 'ex_crunch'] },
+    { id: 'wt_quick', nameZh: '早安 10 分鐘啟動', nameEn: '10-Min Morning Ignition', items: ['ex_incline_pushup', 'ex_squat', 'ex_shoulder_tap', 'ex_cat_cow', 'ex_plank'] },
+    { id: 'wt_core_armor', nameZh: '核心鐵甲循環', nameEn: 'Core Armor Circuit', items: ['ex_plank', 'ex_hollow', 'ex_side_plank', 'ex_crunch', 'ex_russian_twist'] },
+    { id: 'wt_mobility', nameZh: '久坐舒緩與關節流動 (12 分鐘)', nameEn: 'Mobility & Posture Reset (12m)', items: ['ex_cat_cow', 'ex_worlds_greatest', 'ex_9090_hip', 'ex_thoracic_open', 'ex_down_dog', 'ex_shoulder_disloc'] }
   ];
 
   const FOOD_DB = [
@@ -349,125 +534,257 @@
 
   const BOOKS = [
     {
-      id: 'bk_1',
-      titleZh: '微習慣複合效應 (原創精要)',
-      titleEn: 'Compounding Micro-Habits',
-      themeZh: '行為設計',
-      themeEn: 'Behavior Design',
+      id: 'bk_1', category: 'habits', readMin: 4,
+      titleZh: '微習慣複合效應 (原創精要)', titleEn: 'Compounding Micro-Habits',
+      themeZh: '行為設計', themeEn: 'Behavior Design',
       summaryZh: '改變人生唔靠單日爆發，而係將好習慣縮細到「唔可能失敗」嘅門檻，配合環境提示與身份認同（「我係一個每日會運動嘅人」），令 1% 嘅累積喺 66 日後產生複利。',
       summaryEn: 'Lasting change relies on shrinking habits below the friction threshold, pairing cues with identity shifts so 1% daily gains compound over 66 days.',
+      takeawaysZh: ['把新習慣縮小到 2 分鐘內可以啟動，先求出現再求完美。', '用「舊習慣＋新提示＋即時回饋」設計自動迴路。', '身份認同勝過單次目標：用每日行動為自己投票。'],
+      takeawaysEn: ['Shrink any new habit under a 2-minute launch barrier.', 'Anchor cues to existing routines and reward immediately.', 'Vote for your identity daily through small kept promises.'],
       actionZh: '為今日最難嘅一個任務設計「兩分鐘啟動版本」。',
       actionEn: 'Define a 2-minute starter version for your hardest quest today.'
     },
     {
-      id: 'bk_2',
-      titleZh: '深度工作心流法則 (原創精要)',
-      titleEn: 'Deep Work Architecture',
-      themeZh: '專注力',
-      themeEn: 'Deep Focus',
+      id: 'bk_2', category: 'focus', readMin: 5,
+      titleZh: '深度工作心流法則 (原創精要)', titleEn: 'Deep Work Architecture',
+      themeZh: '專注力', themeEn: 'Deep Focus',
       summaryZh: '頻繁切換手機同訊息會留低「注意力殘留」，令大腦效率暴跌。設定固定無通知時段、明確產出目標，以及每日關機儀式，先至可以搶回思考深度。',
       summaryEn: 'Context-switching leaves attention residue. Protect distraction-free blocks, define concrete outputs, and build a clear daily shutdown ritual.',
+      takeawaysZh: ['每次睇訊息再返去工作，注意力需要十幾分鐘先能完全歸位。', '將難度最高嘅思考工作放喺每日精力最清澈嘅 90 分鐘。', '收工前寫低明日第一件事，減少大腦背景焦慮。'],
+      takeawaysEn: ['Every context switch leaves heavy attention residue.', 'Protect your sharpest 90-minute block for high-value craft.', 'Close each day with a written plan for tomorrow’s first step.'],
       actionZh: '開一次 25 分鐘 Focus Lock，期間唔睇任何社交訊息。',
       actionEn: 'Run one 25-min Focus Lock block without checking feeds.'
     },
     {
-      id: 'bk_3',
-      titleZh: '多巴胺平衡指南 (原創精要)',
-      titleEn: 'Dopamine Balance Protocol',
-      themeZh: '自律與神經科學',
-      themeEn: 'Neuroscience',
+      id: 'bk_3', category: 'focus', readMin: 4,
+      titleZh: '多巴胺平衡指南 (原創精要)', titleEn: 'Dopamine Balance Protocol',
+      themeZh: '自律與神經科學', themeEn: 'Neuroscience',
       summaryZh: '高刺激短片同無止境刷屏會拉高大腦獎賞基線，令閱讀、運動變得無聊。刻意容許適度悶氣，先做困難任務再享樂，可以重建對真實努力嘅滿足感。',
       summaryEn: 'High-stimulation feeds spike your reward baseline and make real effort feel dull. Embrace boredom and earn leisure after hard work.',
+      takeawaysZh: ['高頻快感會壓低隨後嘅動力基線，令正經事顯得枯燥。', '將娛樂擺喺完成核心任務之後，讓多巴胺配合真實產出。', '留白散步與無手機時段可以令大腦恢復敏感度。'],
+      takeawaysEn: ['Cheap high-spike feeds blunt motivation for real effort.', 'Sequence leisure after effort rather than before.', 'Intentional screen-free boredom resets reward sensitivity.'],
       actionZh: '朝早頭 30 分鐘唔睇短片，先完成第一個核心任務。',
       actionEn: 'Avoid short-form video for your first 30 waking minutes.'
     },
     {
-      id: 'bk_4',
-      titleZh: '清晨睡眠重設術 (原創精要)',
-      titleEn: 'Circadian Reset Playbook',
-      themeZh: '恢復與能量',
-      themeEn: 'Recovery',
-      summaryZh: '穩定嘅起床時間比補眠更重要。朝早接觸自然光、下午控制咖啡因、夜晚調暗螢幕亮度，能直接提升日間専注力同運動表現。',
+      id: 'bk_4', category: 'health', readMin: 4,
+      titleZh: '清晨睡眠重設術 (原創精要)', titleEn: 'Circadian Reset Playbook',
+      themeZh: '恢復與能量', themeEn: 'Recovery',
+      summaryZh: '穩定嘅起床時間比補眠更重要。朝早接觸自然光、下午控制咖啡因、夜晚調暗螢幕亮度，能直接提升日間專注力同運動表現。',
       summaryEn: 'A fixed wake time anchors your body clock better than sleeping in. Morning daylight and evening dim light sharply lift daytime energy.',
+      takeawaysZh: ['起身後 30 分鐘內接觸室外自然光，幫助校正生理時鐘。', '睡前 8 小時避免咖啡因，睡前 1 小時調暗冷白光。', '週末起床時間相差不超過 1 小時，避免「社交時差」。'],
+      takeawaysEn: ['Get outdoor daylight within 30 minutes of waking.', 'Cut caffeine ~8 hours and bright screens ~1 hour before bed.', 'Keep wake times consistent within an hour even on weekends.'],
       actionZh: '記錄今日實際睡眠時數，並預定今晚放低手機時間。',
       actionEn: 'Log last night’s sleep and set tonight’s screen curfew.'
     },
     {
-      id: 'bk_5',
-      titleZh: '斯多葛抗逆思維 (原創精要)',
-      titleEn: 'Stoic Field Manual',
-      themeZh: '心態與抗壓',
-      themeEn: 'Mindset',
+      id: 'bk_5', category: 'mindset', readMin: 5,
+      titleZh: '斯多葛抗逆思維 (原創精要)', titleEn: 'Stoic Field Manual',
+      themeZh: '心態與抗壓', themeEn: 'Mindset',
       summaryZh: '將精力集中喺「控制二分法」：自己嘅選擇、態度同今日行動屬於可控；他人評價同突發天氣屬於不可控。唔好為咗可控之外嘅事內耗。',
       summaryEn: 'Split reality into what you control—your choices, effort, and response—and what you do not. Stop burning energy on noise.',
+      takeawaysZh: ['遭遇挫折時先問：「邊部分係我今日仍可選擇？」', '情緒係訊號唔係命令，停頓三秒再決定點回應。', '預演可能出現嘅阻礙，反而令臨場保持冷靜。'],
+      takeawaysEn: ['Ask immediately: what piece of this remains under my control?', 'Treat emotion as data, pause three seconds, then choose.', 'Rehearsing friction ahead of time lowers panic in the moment.'],
       actionZh: '喺日記寫低一件你今日決定放手唔再糾結嘅事。',
       actionEn: 'Journal one worry you choose to release today.'
     },
     {
-      id: 'bk_6',
-      titleZh: '運動員復原原則 (原創精要)',
-      titleEn: 'Consistency Over Ego',
-      themeZh: '體能訓練',
-      themeEn: 'Training',
+      id: 'bk_6', category: 'health', readMin: 4,
+      titleZh: '運動員復原原則 (原創精要)', titleEn: 'Consistency Over Ego',
+      themeZh: '體能訓練', themeEn: 'Training',
       summaryZh: '新手最常犯錯係頭幾日練到傷而中斷。漸進超負荷講求「做完仲有餘力下次再嚟」，穩定紀錄組數重量，勝過偶爾一次力竭。',
       summaryEn: 'Sustainable strength beats ego lifting. Leave one rep in reserve, log your sets honestly, and prioritize showing up next session.',
+      takeawaysZh: ['留 1–2 下餘力，確保動作質素與下一次訓練準時出現。', '用筆記追蹤總組數同重量，進步係靠微幅疊加。', '睡眠同蛋白質攝取決定你恢復得有幾快。'],
+      takeawaysEn: ['Leave 1–2 reps in reserve to protect form and next-day readiness.', 'Track sets and loads honestly to steer steady progression.', 'Recovery happens during sleep and protein-rich meals.'],
       actionZh: '打開訓練分頁完成一組基礎動作並記錄重量或次數。',
       actionEn: 'Log a controlled workout session with honest reps.'
     },
     {
-      id: 'bk_7',
-      titleZh: '刻意練習飛輪 (原創精要)',
-      titleEn: 'Deliberate Skill Loop',
-      themeZh: '學習方法',
-      themeEn: 'Learning',
+      id: 'bk_7', category: 'learning', readMin: 5,
+      titleZh: '刻意練習飛輪 (原創精要)', titleEn: 'Deliberate Skill Loop',
+      themeZh: '學習方法', themeEn: 'Learning',
       summaryZh: '單純重複唔會變強；真正進步嚟自「清晰弱點目標＋即時反饋＋走出舒適圈 10%」。每次練習後花兩分鐘檢討，效率倍增。',
       summaryEn: 'Mindless repetition plateaus quickly. Improvement requires targeting a specific edge, getting feedback, and adjusting fast.',
+      takeawaysZh: ['把大目標拆成單一可測量嘅小技巧逐個擊破。', '搵到比自己快半步嘅即時回饋機制（錄音、測驗、紀錄）。', '練習結束立即寫低「邊個位仲卡住」。'],
+      takeawaysEn: ['Break broad skills into one measurable sub-skill per block.', 'Create fast feedback loops via self-tests or recordings.', 'End each session noting one specific bottleneck to fix next.'],
       actionZh: '寫低你呢個星期最想改善嘅一個具體小技能。',
       actionEn: 'Note one specific skill bottleneck to target this week.'
     },
     {
-      id: 'bk_8',
-      titleZh: '信心建立實戰法 (原創精要)',
-      titleEn: 'Evidence-Based Confidence',
-      themeZh: '自我效能',
-      themeEn: 'Confidence',
+      id: 'bk_8', category: 'mindset', readMin: 4,
+      titleZh: '信心建立實戰法 (原創精要)', titleEn: 'Evidence-Based Confidence',
+      themeZh: '自我效能', themeEn: 'Confidence',
       summaryZh: '真正嘅自信唔係對鏡叫口號，而係「向自己承諾過、而且有證據做到咗」嘅紀錄疊加。每完成一個任務，你都在為自己投票。',
       summaryEn: 'Real confidence is built from undeniable receipts of kept promises to yourself. Every completed quest is a vote for who you are.',
+      takeawaysZh: ['唔好同自己講空洞承諾；定細少少但 100% 兌現。', '定期回看已完成任務與訓練紀錄，建立客觀證據庫。', '失敗一次唔會歸零，重點係下一日即刻接返軌道。'],
+      takeawaysEn: ['Make smaller promises to yourself and honor them consistently.', 'Review logged wins so confidence rests on evidence, not hype.', 'A single slip does not erase your proof—resume the next rep.'],
       actionZh: '重溫自己過去幾日完成過嘅紀錄，認可自己嘅投入。',
       actionEn: 'Review your recent completed quests and own the proof.'
+    },
+    {
+      id: 'bk_9', category: 'mindset', readMin: 5,
+      titleZh: '沉思錄：內心堡壘 (古典原創精要)', titleEn: 'Meditations: Inner Citadel',
+      themeZh: '古典哲學 · 馬可奧勒留', themeEn: 'Classical Philosophy',
+      summaryZh: '羅馬皇帝馬可奧勒留喺戰場帳篷寫低每日自省：外在混亂永唔會停，但人可以隨時退返去自己理性與品格嘅內心堡壘，專注做好眼前當盡嘅本分。',
+      summaryEn: 'Written in Marcus Aurelius’s private notebooks: external chaos never pauses, yet you can always return to your inner citadel and act with clarity.',
+      takeawaysZh: ['朝早先預想今日可能會遇到急躁或懶惰嘅人，提前保持平靜。', '唔好抱怨環境，把「阻礙本身」當成鍛鍊品格嘅材料。', '每日臨睡前用兩分鐘檢視自己今日有冇守住原則。'],
+      takeawaysEn: ['Expect friction before the day starts so you respond calmly.', 'Turn obstacles into the very material for practicing virtue.', 'Audit your actions briefly every night without self-pity.'],
+      actionZh: '遇上今日第一個煩躁位時，默念「呢個正係練習冷靜嘅機會」。',
+      actionEn: 'Treat today’s first annoyance as a live composure rep.'
+    },
+    {
+      id: 'bk_10', category: 'habits', readMin: 5,
+      titleZh: '富蘭克林十三美德表 (古典原創精要)', titleEn: 'Franklin’s 13 Virtues Ledger',
+      themeZh: '自我修養 · 富蘭克林', themeEn: 'Self-Mastery',
+      summaryZh: '富蘭克林年輕時設計咗一張十三美德追蹤表，每次只集中一週修正一個習慣（例如節制、秩序、專注、誠實），用黑點紀錄失誤，令品格改善變成可量化工程。',
+      summaryEn: 'Benjamin Franklin turned character building into an engineering loop: focus on one virtue per week and track daily slips in a simple grid.',
+      takeawaysZh: ['唔好一次改十個壞習慣，每週鎖定一個最重要嘅弱點。', '白紙黑字紀錄失誤比靠腦記誠實十倍。', '順序循環練習，長遠會見到整體失誤率明顯下跌。'],
+      takeawaysEn: ['Target one focal habit per week instead of fixing everything at once.', 'Written tracking reveals blind spots memory conveniently hides.', 'Steady weekly cycles compress errors over months.'],
+      actionZh: '揀一個你最常甩漏嘅每日任務，今日零失誤完成佢。',
+      actionEn: 'Pick your weakest recurring quest and clear it cleanly today.'
+    },
+    {
+      id: 'bk_11', category: 'focus', readMin: 5,
+      titleZh: '孫子兵法：勝於未戰 (古典原創精要)', titleEn: 'The Art of War: Win Before Battle',
+      themeZh: '策略思維 · 古典兵法', themeEn: 'Strategic Clarity',
+      summaryZh: '兵法最高境界唔係硬碰硬苦戰，而係開打前已經佈好局面：「先為不可勝，以待敵之可勝」。放到日常自律，就係先搞掂睡眠、環境與時間表。',
+      summaryEn: 'Mastery is won in preparation before friction hits: arrange sleep, environment, and calendar so victory becomes the default outcome.',
+      takeawaysZh: ['唔好靠臨場意志力硬撐，提前一晚執好書桌與運動衫。', '避開無謂消耗精力嘅拉鋸戰，集中兵力攻下最核心 2 件事。', '知彼知己：認識自己最易分心嘅時段並提前設防。'],
+      takeawaysEn: ['Prep clothes and workspace the night before instead of relying on willpower.', 'Concentrate effort on your top 2 decisive quests.', 'Map your highest-distraction hour and block it in advance.'],
+      actionZh: '今晚訓前將明日要用嘅水樽、筆記或運動鞋擺喺視線第一眼位置。',
+      actionEn: 'Stage tomorrow’s water bottle, notes, or gear before bed tonight.'
+    },
+    {
+      id: 'bk_12', category: 'learning', readMin: 4,
+      titleZh: '論語學思並重法 (古典原創精要)', titleEn: 'Analects: Study & Reflection',
+      themeZh: '修身與學習 · 經典', themeEn: 'Wisdom & Learning',
+      summaryZh: '「學而不思則罔，思而不學則殆。」只係瘋狂吸資訊唔消化會迷失，只靠空想唔學習會虛浮。每日學完一個概念，必須配合即時筆記同實際應用。',
+      summaryEn: 'Input without reflection breeds confusion; reflection without study breeds illusion. Pair every reading block with written synthesis.',
+      takeawaysZh: ['睇完書或影片後合埋頁面，用自己說話講出三個重點。', '日省三身：今日有冇邊個承諾做漏咗？可以點修正？', '見賢思齊，把欣賞嘅優點轉化成自己明日嘅具體行動。'],
+      takeawaysEn: ['Close the page and summarize three takeaways in your own words.', 'Run a brief daily audit on honesty, follow-through, and study.', 'Translate admiration for others into one concrete habit of your own.'],
+      actionZh: '喺下面筆記欄用自己說話寫低兩句今日最受用嘅提醒。',
+      actionEn: 'Write two own-words takeaways in the notes box below.'
+    },
+    {
+      id: 'bk_13', category: 'focus', readMin: 4,
+      titleZh: '少即是多：精要主義 (原創精要)', titleEn: 'Essentialism: Less But Better',
+      themeZh: '優先次序', themeEn: 'Prioritization',
+      summaryZh: '精力有限嘅情況下，乜都想要就等於乜都做唔深。學識對「幾好」嘅事講唔好，先有空間將全部火力集中去「真正關鍵」嗰 20% 任務。',
+      summaryEn: 'Saying yes to everything dilutes your best work. Decline good-enough distractions so energy flows strictly into the vital few.',
+      takeawaysZh: ['如果唔係明確嘅「絕對要」，就應該視為「暫時唔做」。', '每日清晨先選出 1 件就算其他事都做唔晒都要完成嘅關鍵任務。', '留出緩衝時間應付突發狀況，日程表唔好塞到 100% 滿。'],
+      takeawaysEn: ['If it is not a clear essential, treat it as a polite no.', 'Pick one non-negotiable anchor task every morning.', 'Leave buffer space in your schedule rather than booking 100% full.'],
+      actionZh: '檢視今日任務清單，標記出最優先要打底完成嘅頭兩項。',
+      actionEn: 'Identify your top two non-negotiable quests for today.'
+    },
+    {
+      id: 'bk_14', category: 'habits', readMin: 5,
+      titleZh: '系統勝過目標法則 (原創精要)', titleEn: 'Systems Over Isolated Goals',
+      themeZh: '長期系統', themeEn: 'Systems Thinking',
+      summaryZh: '淨係盯住考試分數或體重目標，達標前好易焦慮、達標後又好易反彈。真正改變來自建立一個「只要跟住跑就必然進步」嘅每日系統。',
+      summaryEn: 'Fixating on outcomes triggers stress before the finish and relapse after. Build a repeatable daily system that guarantees growth by default.',
+      takeawaysZh: ['把「考高分 / 減肥」翻譯成「每日 25 分鐘溫習＋15 分鐘運動」。', '系統成功睇嘅係「連續出現率」，唔係某一日特別神勇。', '系統失靈時調整門檻與流程，而唔係怪責自己性格。'],
+      takeawaysEn: ['Translate outcome goals into daily repeatable input behaviors.', 'Measure system health by attendance rate, not lucky peaks.', 'Fix friction in your workflow when a streak dips instead of self-blame.'],
+      actionZh: '如果最近覺得太吃力，用首頁「自適應校準」調整任務難度節奏。',
+      actionEn: 'If overloaded, calibrate your daily load using Adaptive Check-in.'
+    },
+    {
+      id: 'bk_15', category: 'health', readMin: 4,
+      titleZh: '精力管理四維模型 (原創精要)', titleEn: 'Full-Energy Management',
+      themeZh: '體能與節奏', themeEn: 'Energy & Pacing',
+      summaryZh: '時間永遠只有 24 小時，但精力可以放大或耗盡。透過體能（飲食睡眠運動）、情緒（平靜感）、專注（單任務）同意義感四個維度定期充放電，先可以持久輸出。',
+      summaryEn: 'Time is fixed, yet energy is renewable. Balance physical fuel, emotional calm, single-task focus, and purpose through deliberate recovery waves.',
+      takeawaysZh: ['每專注 60–90 分鐘安排 5–10 分鐘離屏呼吸或行兩步。', '脫水與高糖午餐係下午昏沉嘅頭號元兇。', '高壓出力後必須配對明確恢復儀式，精力先會越練越大。'],
+      takeawaysEn: ['Cycle 60–90m focus waves with 5–10m screen-free recovery.', 'Hydration and steady protein prevent afternoon energy crashes.', 'Oscillating stress and true rest builds higher capacity over time.'],
+      actionZh: '完成一節專注後企起身飲杯水並做 1 分鐘深呼吸。',
+      actionEn: 'Stand, hydrate, and breathe for 60s after your next focus block.'
+    },
+    {
+      id: 'bk_16', category: 'learning', readMin: 5,
+      titleZh: '主動回憶與費曼學習法 (原創精要)', titleEn: 'Active Recall & Feynman Loop',
+      themeZh: '高效學習', themeEn: 'Memory & Mastery',
+      summaryZh: '反覆重讀筆記只會製造「好熟」嘅錯覺。迫自己合埋書本提取答案（主動回憶），並用中學生都聽得明嘅語言講解一次，先係真真正正學入腦。',
+      summaryEn: 'Passive rereading creates an illusion of mastery. Force retrieval from memory and explain concepts simply to expose gaps fast.',
+      takeawaysZh: ['閱讀 20 分鐘不如「讀 12 分鐘＋合書默寫重點 8 分鐘」。', '解釋唔順口嘅位，正正就係你未真正理解嘅盲點。', '間隔 1 日、3 日、7 日重溫一次，記憶留存率倍增。'],
+      takeawaysEn: ['Trade passive highlighting for blank-page memory retrieval.', 'Any step you cannot explain simply marks a real knowledge gap.', 'Space short reviews at Days 1, 3, and 7 for durable retention.'],
+      actionZh: '讀書或溫習後合埋資料，寫低 3 條你記得嘅核心重點。',
+      actionEn: 'Close your study material and recall 3 key points from memory.'
+    },
+    {
+      id: 'bk_17', category: 'mindset', readMin: 5,
+      titleZh: '反脆弱心態：壓力變養分 (原創精要)', titleEn: 'Antifragile Growth Mindset',
+      themeZh: '逆境成長', themeEn: 'Resilience',
+      summaryZh: '玻璃受壓會碎，石頭頂得住唔變，而「反脆弱」事物（例如肌肉同免疫系統）經過適度壓力與恢復後會變得比之前更強。小挫折正係升級觸發器。',
+      summaryEn: 'Fragile things break under stress; antifragile systems—like muscle and grit—grow stronger from calibrated challenge plus recovery.',
+      takeawaysZh: ['保留安全底線，同時主動承擔細規模、可承受風險嘅新挑戰。', '將「失敗紀錄」改寫為「數據回饋」，搵出下一次調整方向。', '唔好躲喺零壓力溫室，適度不適感先會觸發適應升級。'],
+      takeawaysEn: ['Protect your baseline while taking small, reversible challenges.', 'Reframe setbacks as diagnostic data rather than verdicts.', 'Controlled discomfort triggers adaptation when paired with recovery.'],
+      actionZh: '揀一件平時少少抗拒但有價值嘅小事，今日即刻做 5 分鐘。',
+      actionEn: 'Step into one mild-discomfort task for just 5 minutes today.'
+    },
+    {
+      id: 'bk_18', category: 'communication', readMin: 4,
+      titleZh: '深度聆聽與同理溝通 (原創精要)', titleEn: 'Active Listening Craft',
+      themeZh: '溝通與自信', themeEn: 'Communication',
+      summaryZh: '多數人聽人講嘢時只係喺度等自己插嘴。放低手機、複述確認對方重點、並先理解感受再提出建議，唔單止減少衝突，仲會大幅提升你嘅社交氣場與信任度。',
+      summaryEn: 'Most listeners wait for their turn to speak. Put devices away, reflect back key points, and validate before advising to build instant trust.',
+      takeawaysZh: ['對話時收起手機，眼神專注係最快建立尊重嘅訊號。', '先用「你意思係咪指……」確認對方原意，再講自己睇法。', '表達立場時講具體觀察同感受，少用指責字眼。'],
+      takeawaysEn: ['Pocket your phone during conversations—undivided attention is rare.', 'Paraphrase what you heard before offering your own view.', 'Speak from concrete observations rather than sweeping labels.'],
+      actionZh: '今日同家人或朋友傾偈時，全程放低手機並多問一條關心問題。',
+      actionEn: 'Have one phone-free conversation today and ask one thoughtful follow-up.'
     }
   ];
 
   const CARDS = [
+    // Wisdom (8)
     { id: 'c_w1', stat: 'wisdom', rarity: 'common', titleZh: '問題比答案更值錢', titleEn: 'Better Questions', quoteZh: '聰明人急住講答案，智者先問清楚邊件事先真正重要。', quoteEn: 'Ask what truly matters before rushing to act.' },
     { id: 'c_w2', stat: 'wisdom', rarity: 'common', titleZh: '每日十頁複利', titleEn: 'Ten Pages a Day', quoteZh: '一日讀少少好似無感，一年後你就多咗十幾本書嘅視野。', quoteEn: 'Small daily reading silently rewires how you see the world.' },
     { id: 'c_w3', stat: 'wisdom', rarity: 'rare', titleZh: '覆盤即加速', titleEn: 'Reflection Multiplies', quoteZh: '經驗唔會自動變智慧，反思過嘅經驗先會。', quoteEn: 'Experience teaches little until you reflect on it.' },
     { id: 'c_w4', stat: 'wisdom', rarity: 'rare', titleZh: '控制二分法', titleEn: 'Control Filter', quoteZh: '將九成精力放返喺自己雙手控制到嘅選擇之上。', quoteEn: 'Pour energy strictly into what rests within your hands.' },
     { id: 'c_w5', stat: 'wisdom', rarity: 'epic', titleZh: '長期主義視角', titleEn: 'Long Horizon', quoteZh: '用六十六日同五年嘅尺度做決定，今日嘅誘惑會自動縮小。', quoteEn: 'Measure today against Day 66 and trivial distractions shrink.' },
+    { id: 'c_w6', stat: 'wisdom', rarity: 'common', titleZh: '簡明輸出', titleEn: 'Teach to Learn', quoteZh: '講得俾人明，先算真正屬於你嘅知識。', quoteEn: 'What you can explain simply is truly yours.' },
+    { id: 'c_w7', stat: 'wisdom', rarity: 'epic', titleZh: '雜訊過濾器', titleEn: 'Signal Over Noise', quoteZh: '每日睇少十條八卦，你就多出半個鐘思考自己人生方向。', quoteEn: 'Cut trivial noise to hear your own direction clearly.' },
+    { id: 'c_leg_w', stat: 'wisdom', rarity: 'legendary', source: 'boss', titleZh: '真理之燈 · 破曉典籍', titleEn: 'Lantern of Clarity', quoteZh: '世界越嘈雜，越要喺心入面點起一盞清醒同好奇心嘅燈。', quoteEn: 'In the loudest storm, keep a quiet lantern of clarity burning.' },
 
+    // Confidence (8)
     { id: 'c_c1', stat: 'confidence', rarity: 'common', titleZh: '兌現小承諾', titleEn: 'Kept Promises', quoteZh: '每次你講到做到，自信就厚實一分。', quoteEn: 'Every kept promise to yourself builds quiet certainty.' },
     { id: 'c_c2', stat: 'confidence', rarity: 'common', titleZh: '先做再完美', titleEn: 'Action Before Polish', quoteZh: '粗糙地開始，永遠贏過喺腦入面完美地拖延。', quoteEn: 'An imperfect start beats a flawless plan never launched.' },
     { id: 'c_c3', stat: 'confidence', rarity: 'rare', titleZh: '證據勝過口號', titleEn: 'Proof Over Hype', quoteZh: '你唔需要說服自己好勁，你只需要睇返自己做過嘅紀錄。', quoteEn: 'You do not need hype when you have logged receipts.' },
     { id: 'c_c4', stat: 'confidence', rarity: 'rare', titleZh: '直視難題', titleEn: 'Face the Friction', quoteZh: '你一直避開嗰件事，通常就係最能令你升級嗰件事。', quoteEn: 'The task you avoid most often hides your next level.' },
     { id: 'c_c5', stat: 'confidence', rarity: 'epic', titleZh: '破曉姿態', titleEn: 'Sunrise Posture', quoteZh: '抬頭行前一步，今日嘅你已經超越尋日猶豫嘅自己。', quoteEn: 'Step forward tall; today outgrows yesterday’s hesitation.' },
+    { id: 'c_c6', stat: 'confidence', rarity: 'common', titleZh: '穩住呼吸先開口', titleEn: 'Grounded Voice', quoteZh: '慢半拍呼吸再表達，你嘅聲音會多一份篤定力量。', quoteEn: 'One calm breath before speaking turns nerves into poise.' },
+    { id: 'c_c7', stat: 'confidence', rarity: 'rare', titleZh: '比較昨日自己', titleEn: 'Yesterday’s Benchmark', quoteZh: '唯一公平嘅對手，永遠只係尋日未行動前嘅自己。', quoteEn: 'Your only fair rival is who you were yesterday.' },
+    { id: 'c_leg_c', stat: 'confidence', rarity: 'legendary', source: 'boss', titleZh: '王者之證 · 不屈榮光', titleEn: 'Sovereign Proof', quoteZh: '踏過無數次想放棄嘅夜晚依然企喺度，呢份本身就係傳奇。', quoteEn: 'Standing tall after every night you wanted to quit is proof enough.' },
 
+    // Strength (9)
     { id: 'c_s1', stat: 'strength', rarity: 'common', titleZh: '重力唔會講大話', titleEn: 'Honest Gravity', quoteZh: '每次掌上壓同深蹲，都係對身體最誠實嘅投資。', quoteEn: 'Reps never lie; every set compounds into resilience.' },
     { id: 'c_s2', stat: 'strength', rarity: 'common', titleZh: '十分鐘熱身法則', titleEn: 'Just Start Moving', quoteZh: '唔想郁嗰日，只要換好衫做 5 分鐘，狀態自然會跟上。', quoteEn: 'On low-energy days, commit to 5 minutes and momentum follows.' },
     { id: 'c_s3', stat: 'strength', rarity: 'rare', titleZh: '呼吸與核心', titleEn: 'Brace & Breathe', quoteZh: '穩住呼吸同核心，唔只撐起重量，仲撐起成日精神。', quoteEn: 'A braced core and steady breath carry you through heavy days.' },
     { id: 'c_s4', stat: 'strength', rarity: 'rare', titleZh: '休養亦是訓練', titleEn: 'Recover to Grow', quoteZh: '充足睡眠同蛋白質，係令努力真正轉化成肌肉嘅關鍵。', quoteEn: 'Sleep and fuel turn effort into real strength.' },
     { id: 'c_s5', stat: 'strength', rarity: 'epic', titleZh: '鋼鐵耐力', titleEn: 'Iron Endurance', quoteZh: '當你想停低數到三，再多做一下標準動作。', quoteEn: 'When fatigue speaks, answer with one more clean rep.' },
+    { id: 'c_s6', stat: 'strength', rarity: 'common', titleZh: '姿勢決定能量', titleEn: 'Posture Fuels Power', quoteZh: '打開胸口、收緊肩胛，疲憊感會瞬間少一半。', quoteEn: 'Open shoulders and stacked spine restore energy fast.' },
+    { id: 'c_s_pack1', stat: 'strength', rarity: 'rare', source: 'season', titleZh: '賽季限定 · 鐵血破曉', titleEn: 'Season: Iron Dawn', quoteZh: '流過嘅汗唔會蒸發，佢會悄悄刻入你嘅線條同精神。', quoteEn: 'Every drop of effort settles into quiet physical armor.' },
+    { id: 'c_s_pack2', stat: 'strength', rarity: 'epic', source: 'season', titleZh: '賽季限定 · 蒼穹行者', titleEn: 'Season: Sky Strider', quoteZh: '跑過自己以為極限嘅路段，視野會突然闊晒。', quoteEn: 'Push past your imagined limit and the horizon widens.' },
+    { id: 'c_leg_s', stat: 'strength', rarity: 'legendary', titleZh: '不朽體魄 · 泰坦之心', titleEn: 'Titan Core', quoteZh: '將身體鍛鍊成承載夢想與風浪嘅堅實戰甲。', quoteEn: 'Forge a body strong enough to carry every ambition through storm.' },
 
+    // Discipline (9)
     { id: 'c_d1', stat: 'discipline', rarity: 'common', titleZh: '心情唔係老闆', titleEn: 'Mood Is Not Boss', quoteZh: '等有動力先做只係業餘；跟清單如期行動先係專業。', quoteEn: 'Amateurs wait for motivation; professionals follow the checklist.' },
     { id: 'c_d2', stat: 'discipline', rarity: 'common', titleZh: '兩次法則', titleEn: 'Never Miss Twice', quoteZh: '偶爾失手唔緊要，絕唔俾自己連續兩日放棄。', quoteEn: 'Slip once if human, never twice in a row.' },
     { id: 'c_d3', stat: 'discipline', rarity: 'rare', titleZh: '清晨第一勝', titleEn: 'Win the Morning', quoteZh: '贏咗朝早頭一個鐘，成日嘅節奏就掌握喺你手。', quoteEn: 'Win the first waking hour and the day bends your way.' },
     { id: 'c_d4', stat: 'discipline', rarity: 'rare', titleZh: '環境設計', titleEn: 'Design Friction', quoteZh: '把手機放遠一米，把水樽放喺面前，自律會輕鬆十倍。', quoteEn: 'Put friction on distractions and ease on good habits.' },
     { id: 'c_d5', stat: 'discipline', rarity: 'epic', titleZh: '硬核誓約', titleEn: 'Iron Oath', quoteZh: '真正自由唔係想做咩就做咩，而係有能力叫停唔想做嘅壞習慣。', quoteEn: 'Discipline is the freedom to say no to short-term impulses.' },
+    { id: 'c_d6', stat: 'discipline', rarity: 'common', titleZh: '兩分鐘起跑線', titleEn: 'Two-Minute Gate', quoteZh: '最難係著鞋出門口嗰兩分鐘，過咗就順晒。', quoteEn: 'Cross the two-minute threshold and momentum handles the rest.' },
+    { id: 'c_d_pack1', stat: 'discipline', rarity: 'rare', source: 'season', titleZh: '賽季限定 · 夜城守望', titleEn: 'Season: Night Watch', quoteZh: '當全城入睡仍守住自己底線嘅人，明日會走得最遠。', quoteEn: 'Those who keep their standard in silence outrun the crowd.' },
+    { id: 'c_d_pack2', stat: 'discipline', rarity: 'epic', source: 'season', titleZh: '賽季限定 · 破曉刻度', titleEn: 'Season: Dawn Calibration', quoteZh: '唔靠一時熱血，靠精準同穩定嘅每日刻度前進。', quoteEn: 'Not bursts of hype, but calibrated daily precision wins.' },
+    { id: 'c_leg_d', stat: 'discipline', rarity: 'legendary', source: 'boss', titleZh: '66日誓約 · 永恆秩序', titleEn: 'The 66-Day Covenant', quoteZh: '六十六日唔係終點，而係你同全新自己簽下嘅長期契約。', quoteEn: 'Day 66 is not the end—it is the covenant with your new standard.' },
 
+    // Focus (8)
     { id: 'c_f1', stat: 'focus', rarity: 'common', titleZh: '單任務力量', titleEn: 'One Tab, One Task', quoteZh: '同時開十個分頁，不如專心做完眼前一件事。', quoteEn: 'One clear target beats ten half-started tabs.' },
     { id: 'c_f2', stat: 'focus', rarity: 'common', titleZh: '廿五分鐘結界', titleEn: '25-Minute Shield', quoteZh: '只要頂住頭 5 分鐘抗拒，個腦就會入到心流狀態。', quoteEn: 'Survive the first 5 minutes of resistance and flow arrives.' },
     { id: 'c_f3', stat: 'focus', rarity: 'rare', titleZh: '靜音即是超能力', titleEn: 'Silence Is Power', quoteZh: '關掉紅點通知，就等於每日多返兩個鐘完整時間。', quoteEn: 'Mute the pings to reclaim hours of unbroken clarity.' },
     { id: 'c_f4', stat: 'focus', rarity: 'rare', titleZh: '完成先過完美', titleEn: 'Finish the Block', quoteZh: '喺計時器響之前，唔好轉換方向。', quoteEn: 'Stay on the single track until the timer rings.' },
-    { id: 'c_f5', stat: 'focus', rarity: 'epic', titleZh: '雷射心流', titleEn: 'Laser Flow State', quoteZh: '所有雜音退場，只剩低你同眼前最關鍵嘅目標。', quoteEn: 'Noise fades away; only you and the craft remain.' }
+    { id: 'c_f5', stat: 'focus', rarity: 'epic', titleZh: '雷射心流', titleEn: 'Laser Flow State', quoteZh: '所有雜音退場，只剩低你同眼前最關鍵嘅目標。', quoteEn: 'Noise fades away; only you and the craft remain.' },
+    { id: 'c_f6', stat: 'focus', rarity: 'common', titleZh: '視線清場', titleEn: 'Clean Horizon', quoteZh: '書桌乾淨一寸，思緒就清晰一分。', quoteEn: 'Clear your desk to clear the mental static.' },
+    { id: 'c_f7', stat: 'focus', rarity: 'epic', titleZh: '深海潛行', titleEn: 'Deep Dive Mode', quoteZh: '唔睇反應、唔追熱搜，連續深潛一小時嘅產出抵過散亂一日。', quoteEn: 'One unbroken deep hour outweighs eight distracted ones.' },
+    { id: 'c_leg_f', stat: 'focus', rarity: 'legendary', titleZh: '星辰焦點 · 無界心流', titleEn: 'Astral Focus', quoteZh: '心無旁騖之時，時間會站喺你嗰邊，將微光聚成烈焰。', quoteEn: 'When attention gathers into a single beam, ordinary hours ignite.' }
   ];
 
   const BREATH_PATTERNS = [
@@ -657,11 +974,22 @@
       checkIns: {}, // { [dateStr]: { energy, mood, note } }
       bosses: {
         defeatedIds: [],
-        damageDealt: {}
+        damageDealt: {},
+        phaseReached: {},
+        activeBossId: 'boss_7',
+        unlockedGearIds: []
       },
       gear: {
         equipped: {} // { slot: gearId }
       },
+      adaptive: {
+        level: 'normal', // relaxed | normal | intense
+        lastEvaluatedDate: null,
+        lastDismissedDate: null,
+        lastAppliedDate: null,
+        lastSnapshot: null
+      },
+      unlockedAchievementIds: [],
       season: {
         claimedRewards: [],
         friends: [], // { id, name, classId, xp, streak, level, addedAt }
@@ -737,6 +1065,7 @@
     editingQuestId: null,
     workoutSearch: '',
     workoutMuscle: 'all',
+    workoutDiff: 'all',
     workoutEquipFree: false,
     builderName: '',
     builderItems: ['ex_pushup', 'ex_squat', 'ex_plank'],
@@ -747,8 +1076,12 @@
     journalPhotoPreview: '',
     editingJournalId: null,
     cardFilter: 'all',
+    cardRarityFilter: 'all',
     cardFlipping: false,
     selectedBookId: null,
+    bookCategory: 'all',
+    bookSearch: '',
+    insightPeriod: 14,
     friendCodeInput: '',
     exportedInviteCode: '',
     seasonTab: 'league',
@@ -851,6 +1184,21 @@
     if (merged.settings && merged.settings.reminders && !merged.settings.reminders.lastSent) {
       merged.settings.reminders.lastSent = {};
     }
+    if (!merged.bosses || typeof merged.bosses !== 'object') {
+      merged.bosses = { defeatedIds: [], damageDealt: {}, phaseReached: {}, activeBossId: 'boss_7', unlockedGearIds: [] };
+    }
+    if (!merged.bosses.phaseReached || typeof merged.bosses.phaseReached !== 'object') merged.bosses.phaseReached = {};
+    if (!Array.isArray(merged.bosses.unlockedGearIds)) merged.bosses.unlockedGearIds = [];
+    if (!merged.bosses.activeBossId || merged.bosses.defeatedIds.includes(merged.bosses.activeBossId)) {
+      const nextBoss = BOSSES.find((b) => !merged.bosses.defeatedIds.includes(b.id));
+      merged.bosses.activeBossId = nextBoss ? nextBoss.id : BOSSES[BOSSES.length - 1].id;
+    }
+    if (!merged.adaptive || typeof merged.adaptive !== 'object') {
+      merged.adaptive = { level: 'normal', lastEvaluatedDate: null, lastDismissedDate: null, lastAppliedDate: null, lastSnapshot: null };
+    }
+    if (!Array.isArray(parsed.unlockedAchievementIds)) {
+      merged.unlockedAchievementIds = merged.onboarded ? Array.from(evaluateAchievements(merged)) : [];
+    }
     return merged;
   }
 
@@ -862,7 +1210,9 @@
       const migrated = migrateLoadedState(parsed);
       const needsUpgrade = (migrated.onboarded && parsed.paywallUnlocked === undefined)
         || !parsed.settings || !parsed.settings.reminders
-        || !parsed.season || !parsed.season.cosmetics || !parsed.season.challenges;
+        || !parsed.season || !parsed.season.cosmetics || !parsed.season.challenges
+        || !parsed.adaptive || !parsed.bosses || !parsed.bosses.phaseReached
+        || !Array.isArray(parsed.unlockedAchievementIds);
       if (needsUpgrade) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (e) { /* ignore quota */ }
       }
@@ -1017,11 +1367,13 @@
 
   function getDayLog(dateStr) {
     if (!state.dayLogs[dateStr]) {
-      state.dayLogs[dateStr] = { completedIds: [], skippedIds: [], perfectDayAwarded: false, xpNet: 0, progress: {}, earnedXp: {} };
+      state.dayLogs[dateStr] = { completedIds: [], skippedIds: [], perfectDayAwarded: false, xpNet: 0, progress: {}, earnedXp: {}, earnedStatXp: {}, bossDmg: {} };
     }
     const log = state.dayLogs[dateStr];
     if (!log.progress || typeof log.progress !== 'object') log.progress = {};
     if (!log.earnedXp || typeof log.earnedXp !== 'object') log.earnedXp = {};
+    if (!log.earnedStatXp || typeof log.earnedStatXp !== 'object') log.earnedStatXp = {};
+    if (!log.bossDmg || typeof log.bossDmg !== 'object') log.bossDmg = {};
     return log;
   }
 
@@ -1041,26 +1393,187 @@
     return 'hard';
   }
 
-  function isQualifyingDay(dateStr) {
-    const log = state.dayLogs[dateStr];
+  function isQualifyingDay(dateStr, st = state) {
+    const log = st.dayLogs && st.dayLogs[dateStr];
     if (log && (log.completedIds || []).length >= 2) return true;
-    if (state.settings.hardMode && state.hardMode.lastSkipDate === dateStr) return true;
+    if (st.settings && st.settings.hardMode && st.hardMode && st.hardMode.lastSkipDate === dateStr) return true;
     return false;
   }
 
-  function getStreak() {
+  function getQualifyingDaysCount(st = state) {
+    return Object.keys((st && st.dayLogs) || {}).filter((d) => isQualifyingDay(d, st)).length;
+  }
+
+  function getStreak(st = state, ignoreShield = false) {
     const today = todayStr();
+    const startDate = (st && st.programStartDate) || today;
+    const hardMode = Boolean(st && st.settings && st.settings.hardMode);
+    let shieldsLeft = (!ignoreShield && !hardMode && st === state) ? (getActiveGearEffects(st).streakShield || 0) : 0;
     let streak = 0;
-    let cursor = isQualifyingDay(today) ? today : addDays(today, -1);
-    while (cursor >= state.programStartDate && isQualifyingDay(cursor)) {
-      streak += 1;
-      cursor = addDays(cursor, -1);
+    let cursor = isQualifyingDay(today, st) ? today : addDays(today, -1);
+    while (cursor >= startDate) {
+      if (isQualifyingDay(cursor, st)) {
+        streak += 1;
+        cursor = addDays(cursor, -1);
+      } else if (shieldsLeft > 0) {
+        shieldsLeft -= 1;
+        streak += 1;
+        cursor = addDays(cursor, -1);
+      } else {
+        break;
+      }
     }
     return streak;
   }
 
-  function getQualifyingDaysCount() {
-    return Object.keys(state.dayLogs).filter((d) => isQualifyingDay(d)).length;
+  function isGearUnlocked(item, st = state) {
+    if (!item || !st) return false;
+    if (st.bosses && Array.isArray(st.bosses.unlockedGearIds) && st.bosses.unlockedGearIds.includes(item.id)) return true;
+    const lv = getLevelInfo(st.totalXp || 0).level;
+    const streak = getStreak(st, true);
+    const qualDays = getQualifyingDaysCount(st);
+    if (item.reqType === 'level') return lv >= item.reqVal;
+    if (item.reqType === 'streak') return streak >= item.reqVal || qualDays >= item.reqVal;
+    if (item.reqType === 'xp') return (st.totalXp || 0) >= item.reqVal;
+    if (item.reqType === 'workouts') return ((st.workouts && st.workouts.history) || []).length >= item.reqVal;
+    if (item.reqType === 'journals') return (st.journal || []).length >= item.reqVal;
+    if (item.reqType === 'bosses') return ((st.bosses && st.bosses.defeatedIds) || []).length >= item.reqVal;
+    if (item.reqType === 'focus') {
+      const f = (st.tools && st.tools.focusSessions) || 0;
+      const b = ((st.tools && st.tools.booksRead) || []).length;
+      return (f + b) >= item.reqVal;
+    }
+    return false;
+  }
+
+  function getActiveGearEffects(st = state) {
+    const out = {
+      allXpPct: 0,
+      statXpPct: { wisdom: 0, confidence: 0, strength: 0, discipline: 0, focus: 0 },
+      skipPenaltyRedPct: 0,
+      perfectDayBonusPct: 0,
+      focusToolXpPct: 0,
+      workoutXpPct: 0,
+      bossDmgPct: 0,
+      streakShield: 0,
+      equippedItems: []
+    };
+    const equipped = (st && st.gear && st.gear.equipped) || {};
+    Object.values(equipped).forEach((gearId) => {
+      const item = GEAR_ITEMS.find((g) => g.id === gearId);
+      if (!item || !item.effect || !isGearUnlocked(item, st)) return;
+      out.equippedItems.push(item);
+      const ef = item.effect;
+      if (ef.allXpPct) out.allXpPct += ef.allXpPct;
+      if (ef.skipPenaltyRedPct) out.skipPenaltyRedPct += ef.skipPenaltyRedPct;
+      if (ef.perfectDayBonusPct) out.perfectDayBonusPct += ef.perfectDayBonusPct;
+      if (ef.focusToolXpPct) out.focusToolXpPct += ef.focusToolXpPct;
+      if (ef.workoutXpPct) out.workoutXpPct += ef.workoutXpPct;
+      if (ef.bossDmgPct) out.bossDmgPct += ef.bossDmgPct;
+      if (ef.streakShield) out.streakShield += ef.streakShield;
+      if (ef.statXpPct) {
+        STAT_KEYS.forEach((k) => {
+          if (ef.statXpPct[k]) out.statXpPct[k] += ef.statXpPct[k];
+        });
+      }
+    });
+    out.skipPenaltyRedPct = clamp(out.skipPenaltyRedPct, 0, 75);
+    return out;
+  }
+
+  function previewQuestXp(q) {
+    const baseXp = Number(q && q.xp) || 25;
+    const fx = getActiveGearEffects();
+    const bonusPct = fx.allXpPct + (fx.statXpPct[q.stat] || 0);
+    const finalXp = Math.max(1, Math.round(baseXp * (1 + bonusPct / 100)));
+    return { baseXp, finalXp, bonusPct };
+  }
+
+  function isBossUnlocked(boss) {
+    if (!boss) return false;
+    const progDay = getProgramDay();
+    const xpGate = Math.ceil(boss.maxHp * 0.25);
+    return boss.unlockDay <= 1 || progDay >= boss.unlockDay || state.totalXp >= xpGate;
+  }
+
+  function getBossPhaseInfo(boss, dmg = 0) {
+    const hpLeft = Math.max(0, boss.maxHp - dmg);
+    const hpPct = Math.round((hpLeft / boss.maxHp) * 100);
+    const phases = boss.phases || [
+      { minPct: 66, nameZh: '覺醒態', nameEn: 'Awakened' },
+      { minPct: 31, nameZh: '狂暴態', nameEn: 'Enraged' },
+      { minPct: 0, nameZh: '背水終態', nameEn: 'Final Stand' }
+    ];
+    let phaseIdx = 1;
+    let phase = phases[0];
+    if (hpPct <= 30) {
+      phaseIdx = 3;
+      phase = phases[2] || phases[phases.length - 1];
+    } else if (hpPct <= 65) {
+      phaseIdx = 2;
+      phase = phases[1] || phases[0];
+    }
+    return { hpLeft, hpPct, phaseIdx, phase };
+  }
+
+  function getActiveBoss() {
+    if (!state.bosses) state.bosses = { defeatedIds: [], damageDealt: {}, phaseReached: {}, activeBossId: 'boss_7', unlockedGearIds: [] };
+    const preferred = BOSSES.find((b) => b.id === state.bosses.activeBossId);
+    if (preferred && !state.bosses.defeatedIds.includes(preferred.id) && isBossUnlocked(preferred)) {
+      return preferred;
+    }
+    const next = BOSSES.find((b) => !state.bosses.defeatedIds.includes(b.id) && isBossUnlocked(b));
+    if (next) state.bosses.activeBossId = next.id;
+    return next || null;
+  }
+
+  function dealBossDamage(rawDmg, opts = {}) {
+    const targetBoss = opts.bossId ? BOSSES.find((b) => b.id === opts.bossId) : getActiveBoss();
+    if (!targetBoss || state.bosses.defeatedIds.includes(targetBoss.id) || !isBossUnlocked(targetBoss)) return null;
+    if (!state.bosses.phaseReached) state.bosses.phaseReached = {};
+    if (!state.bosses.unlockedGearIds) state.bosses.unlockedGearIds = [];
+
+    const fx = getActiveGearEffects();
+    const dealt = Math.max(1, Math.round(rawDmg * (1 + fx.bossDmgPct / 100)));
+    const prevDmg = state.bosses.damageDealt[targetBoss.id] || 0;
+    const prevPhase = getBossPhaseInfo(targetBoss, prevDmg);
+    const nextDmg = Math.min(targetBoss.maxHp, prevDmg + dealt);
+    state.bosses.damageDealt[targetBoss.id] = nextDmg;
+    const nextPhase = getBossPhaseInfo(targetBoss, nextDmg);
+    const prevRecorded = state.bosses.phaseReached[targetBoss.id] || 1;
+    const phaseChanged = nextPhase.phaseIdx > Math.max(prevPhase.phaseIdx, prevRecorded) && nextDmg < targetBoss.maxHp;
+    state.bosses.phaseReached[targetBoss.id] = Math.max(prevRecorded, nextPhase.phaseIdx);
+
+    if (opts.questLog && opts.questId) {
+      opts.questLog.bossDmg[opts.questId] = { bossId: targetBoss.id, dmg: dealt };
+    }
+
+    let defeated = false;
+    const rewards = [];
+    if (nextDmg >= targetBoss.maxHp) {
+      defeated = true;
+      state.bosses.defeatedIds.push(targetBoss.id);
+      grantXp(targetBoss.rewardXp, targetBoss.rewardStat || 'confidence', 35);
+      rewards.push(`+${targetBoss.rewardXp} XP`);
+      if (targetBoss.rewardGearId) {
+        if (!state.bosses.unlockedGearIds.includes(targetBoss.rewardGearId)) {
+          state.bosses.unlockedGearIds.push(targetBoss.rewardGearId);
+        }
+        const gItem = GEAR_ITEMS.find((g) => g.id === targetBoss.rewardGearId);
+        if (gItem) rewards.push(isZh() ? gItem.nameZh : gItem.nameEn);
+      }
+      if (targetBoss.rewardCardId) {
+        if (!state.cards.collectedIds.includes(targetBoss.rewardCardId)) {
+          state.cards.collectedIds.push(targetBoss.rewardCardId);
+        }
+        const card = CARDS.find((c) => c.id === targetBoss.rewardCardId);
+        if (card) rewards.push(isZh() ? card.titleZh : card.titleEn);
+      }
+      const nextBoss = BOSSES.find((b) => !state.bosses.defeatedIds.includes(b.id) && isBossUnlocked(b));
+      state.bosses.activeBossId = nextBoss ? nextBoss.id : targetBoss.id;
+    }
+
+    return { boss: targetBoss, dealt, phaseChanged, newPhase: nextPhase, defeated, rewards };
   }
 
   function getProgram70Progress() {
@@ -1195,20 +1708,36 @@
     const target = getQuestTarget(quest);
 
     if (doneIdx >= 0) {
-      // Uncomplete and reverse exact awarded XP
+      // Uncomplete and reverse exact awarded XP, stat XP, perfect day bonus, and non-defeated boss damage
       const revXp = (log.earnedXp && typeof log.earnedXp[questId] === 'number') ? log.earnedXp[questId] : quest.xp;
-      const ratio = quest.xp > 0 ? revXp / quest.xp : 1;
-      const revStatXp = Math.max(1, Math.round(quest.statXp * ratio));
+      const revStatXp = (log.earnedStatXp && typeof log.earnedStatXp[questId] === 'number')
+        ? log.earnedStatXp[questId]
+        : Math.max(1, Math.round(quest.statXp * (quest.xp > 0 ? revXp / quest.xp : 1)));
       log.completedIds.splice(doneIdx, 1);
       delete log.earnedXp[questId];
+      if (log.earnedStatXp) delete log.earnedStatXp[questId];
       state.totalXp = Math.max(0, state.totalXp - revXp);
       state.statXp[quest.stat] = Math.max(0, (state.statXp[quest.stat] || 0) - revStatXp);
       log.xpNet = (log.xpNet || 0) - revXp;
 
+      if (log.bossDmg && log.bossDmg[questId]) {
+        const bd = log.bossDmg[questId];
+        if (bd && bd.bossId && !state.bosses.defeatedIds.includes(bd.bossId)) {
+          state.bosses.damageDealt[bd.bossId] = Math.max(0, (state.bosses.damageDealt[bd.bossId] || 0) - (bd.dmg || 0));
+          const bObj = BOSSES.find((b) => b.id === bd.bossId);
+          if (bObj && state.bosses.phaseReached) {
+            state.bosses.phaseReached[bd.bossId] = getBossPhaseInfo(bObj, state.bosses.damageDealt[bd.bossId]).phaseIdx;
+          }
+        }
+        delete log.bossDmg[questId];
+      }
+
       if (log.perfectDayAwarded) {
+        const revPerfect = (typeof log.perfectDayXp === 'number') ? log.perfectDayXp : PERFECT_DAY_BONUS;
         log.perfectDayAwarded = false;
-        state.totalXp = Math.max(0, state.totalXp - PERFECT_DAY_BONUS);
-        log.xpNet = (log.xpNet || 0) - PERFECT_DAY_BONUS;
+        delete log.perfectDayXp;
+        state.totalXp = Math.max(0, state.totalXp - revPerfect);
+        log.xpNet = (log.xpNet || 0) - revPerfect;
       }
       saveState();
       render();
@@ -1226,17 +1755,22 @@
       return;
     }
 
-    let awardXp = quest.xp;
-    let awardStatXp = quest.statXp;
+    let baseAwardXp = quest.xp;
+    let baseStatXp = quest.statXp;
     let partialPct = 100;
     if (target > 1 && actual < target) {
       const ratio = actual / target;
       partialPct = Math.max(1, Math.round(ratio * 100));
-      awardXp = Math.max(5, Math.round(quest.xp * ratio));
-      awardStatXp = Math.max(4, Math.round(quest.statXp * ratio));
+      baseAwardXp = Math.max(5, Math.round(quest.xp * ratio));
+      baseStatXp = Math.max(4, Math.round(quest.statXp * ratio));
     } else if (target <= 1) {
       log.progress[questId] = 1;
     }
+
+    const fx = getActiveGearEffects();
+    const xpBonusPct = fx.allXpPct + (fx.statXpPct[quest.stat] || 0);
+    const awardXp = Math.max(1, Math.round(baseAwardXp * (1 + xpBonusPct / 100)));
+    const awardStatXp = Math.max(1, Math.round(baseStatXp * (1 + xpBonusPct / 100)));
 
     // Remove skipped marker if user comes back to complete it
     if (skipIdx >= 0) {
@@ -1245,16 +1779,23 @@
 
     log.completedIds.push(questId);
     log.earnedXp[questId] = awardXp;
+    log.earnedStatXp[questId] = awardStatXp;
     state.totalXp += awardXp;
     state.statXp[quest.stat] = (state.statXp[quest.stat] || 0) + awardStatXp;
     log.xpNet = (log.xpNet || 0) + awardXp;
 
+    // Deal automatic Boss damage from completing quest
+    const bossRes = dealBossDamage(Math.max(12, Math.round(awardXp * 1.1)), { questLog: log, questId });
+
     // Check Perfect Day (all active quests completed on this date)
     let perfectTriggered = false;
+    let perfectBonus = PERFECT_DAY_BONUS;
     if (state.quests.length > 0 && state.quests.every((q) => log.completedIds.includes(q.id)) && !log.perfectDayAwarded) {
+      perfectBonus = Math.round(PERFECT_DAY_BONUS * (1 + fx.perfectDayBonusPct / 100));
       log.perfectDayAwarded = true;
-      state.totalXp += PERFECT_DAY_BONUS;
-      log.xpNet += PERFECT_DAY_BONUS;
+      log.perfectDayXp = perfectBonus;
+      state.totalXp += perfectBonus;
+      log.xpNet += perfectBonus;
       perfectTriggered = true;
     }
 
@@ -1264,19 +1805,32 @@
     const newLv = getLevelInfo().level;
     saveState();
     render();
+    checkNewAchievementUnlocks();
 
     if (newLv > prevLv) {
       playSfx('levelup');
-      openLevelUpModal(newLv, perfectTriggered);
+      openLevelUpModal(newLv, perfectTriggered, perfectBonus);
     } else if (perfectTriggered) {
       playSfx('perfect');
-      openPerfectDayModal();
+      openPerfectDayModal(perfectBonus);
     } else {
       playSfx('quest');
       spawnFloatingXp(awardXp);
-      showToast(partialPct < 100
-        ? (isZh() ? `按比例完成 (${partialPct}%) · +${awardXp} XP` : `Partial (${partialPct}%) · +${awardXp} XP`)
-        : `+${awardXp} XP · ${STAT_META[quest.stat].en} +${awardStatXp}`);
+      if (bossRes && bossRes.defeated) {
+        showToast(isZh()
+          ? `+${awardXp} XP · 擊敗 ${bossRes.boss.nameZh}！(${bossRes.rewards.join(' · ')})`
+          : `+${awardXp} XP · Defeated ${bossRes.boss.nameEn}! (${bossRes.rewards.join(' · ')})`);
+      } else if (bossRes && bossRes.phaseChanged) {
+        showToast(isZh()
+          ? `+${awardXp} XP · Boss 進入 Phase ${bossRes.newPhase.phaseIdx}：${bossRes.newPhase.phase.nameZh}`
+          : `+${awardXp} XP · Boss Phase ${bossRes.newPhase.phaseIdx}: ${bossRes.newPhase.phase.nameEn}`);
+      } else {
+        const bonusNote = xpBonusPct > 0 ? ` (+${xpBonusPct}%)` : '';
+        const dmgNote = bossRes ? (isZh() ? ` · Boss -${bossRes.dealt}` : ` · Boss -${bossRes.dealt}`) : '';
+        showToast(partialPct < 100
+          ? (isZh() ? `按比例完成 (${partialPct}%) · +${awardXp} XP${dmgNote}` : `Partial (${partialPct}%) · +${awardXp} XP${dmgNote}`)
+          : `+${awardXp} XP${bonusNote} · ${STAT_META[quest.stat].en} +${awardStatXp}${dmgNote}`);
+      }
     }
   }
 
@@ -1301,14 +1855,20 @@
       }
     }
 
-    const penalty = state.settings.hardMode ? HARD_SKIP_PENALTY : NORMAL_SKIP_PENALTY;
+    const basePenalty = state.settings.hardMode ? HARD_SKIP_PENALTY : NORMAL_SKIP_PENALTY;
+    const fx = getActiveGearEffects();
+    const penalty = fx.skipPenaltyRedPct > 0
+      ? Math.max(5, Math.round(basePenalty * (1 - fx.skipPenaltyRedPct / 100)))
+      : basePenalty;
     log.skippedIds.push(questId);
     state.totalXp = Math.max(0, state.totalXp - penalty);
     log.xpNet = (log.xpNet || 0) - penalty;
     saveState();
     playSfx('skip');
     render();
-    showToast(isZh() ? `已跳過任務 (-${penalty} XP)` : `Quest skipped (-${penalty} XP)`);
+    showToast(fx.skipPenaltyRedPct > 0
+      ? (isZh() ? `已跳過任務 (-${penalty} XP · 裝備減傷 -${fx.skipPenaltyRedPct}%)` : `Quest skipped (-${penalty} XP · Gear -${fx.skipPenaltyRedPct}%)`)
+      : (isZh() ? `已跳過任務 (-${penalty} XP)` : `Quest skipped (-${penalty} XP)`));
   }
 
   function strikeBoss(bossId) {
@@ -1316,72 +1876,464 @@
     if (!boss) return;
     if (state.bosses.defeatedIds.includes(bossId)) return;
 
-    const progDay = getProgramDay();
     const xpGate = Math.ceil(boss.maxHp * 0.25);
-    if (progDay < boss.unlockDay && state.totalXp < xpGate) {
+    if (!isBossUnlocked(boss)) {
       showToast(isZh() ? `需要到達 Day ${boss.unlockDay} 或累積 ${xpGate} XP 先可以挑戰！` : `Reach Day ${boss.unlockDay} or ${xpGate} XP to challenge.`);
       return;
     }
 
+    state.bosses.activeBossId = bossId;
     const power = Math.max(40, Math.round(getOverallRating() * 2.2 + getStreak() * 12 + getLevelInfo().level * 15));
-    const currentDmg = state.bosses.damageDealt[bossId] || 0;
-    const nextDmg = Math.min(boss.maxHp, currentDmg + power);
-    state.bosses.damageDealt[bossId] = nextDmg;
-
-    if (nextDmg >= boss.maxHp) {
-      state.bosses.defeatedIds.push(bossId);
-      grantXp(boss.rewardXp, 'confidence', 35);
-      showToast(isZh() ? `擊敗 ${boss.nameZh}！獲得 +${boss.rewardXp} XP！` : `Defeated ${boss.nameEn}! +${boss.rewardXp} XP!`);
-    } else {
-      showToast(isZh() ? `造成 ${power} 點傷害！` : `Dealt ${power} DMG!`);
-    }
+    const res = dealBossDamage(power, { bossId });
     saveState();
     render();
-  }
+    checkNewAchievementUnlocks();
 
-  function isGearUnlocked(item) {
-    const lv = getLevelInfo().level;
-    const streak = getStreak();
-    if (item.reqType === 'level') return lv >= item.reqVal;
-    if (item.reqType === 'streak') return streak >= item.reqVal || getQualifyingDaysCount() >= item.reqVal;
-    if (item.reqType === 'xp') return state.totalXp >= item.reqVal;
-    if (item.reqType === 'workouts') return state.workouts.history.length >= item.reqVal;
-    if (item.reqType === 'journals') return state.journal.length >= item.reqVal;
-    if (item.reqType === 'bosses') return state.bosses.defeatedIds.length >= item.reqVal;
-    return false;
+    if (res && res.defeated) {
+      playSfx('perfect');
+      showToast(isZh()
+        ? `擊敗 ${boss.nameZh}！獎勵：${res.rewards.join(' · ')}`
+        : `Defeated ${boss.nameEn}! Rewards: ${res.rewards.join(' · ')}`);
+    } else if (res && res.phaseChanged) {
+      playSfx('levelup');
+      showToast(isZh()
+        ? `造成 ${res.dealt} 傷害！Boss 進入 Phase ${res.newPhase.phaseIdx}：${res.newPhase.phase.nameZh}`
+        : `Dealt ${res.dealt} DMG! Phase ${res.newPhase.phaseIdx}: ${res.newPhase.phase.nameEn}`);
+    } else if (res) {
+      playSfx('quest');
+      showToast(isZh() ? `造成 ${res.dealt} 點傷害！` : `Dealt ${res.dealt} DMG!`);
+    }
   }
 
   function toggleEquipGear(gearId) {
     const item = GEAR_ITEMS.find((g) => g.id === gearId);
     if (!item || !isGearUnlocked(item)) return;
+    const zh = isZh();
     if (state.gear.equipped[item.slot] === gearId) {
       delete state.gear.equipped[item.slot];
+      showToast(zh ? `已卸下 ${item.nameZh}` : `Unequipped ${item.nameEn}`);
     } else {
       state.gear.equipped[item.slot] = gearId;
+      playSfx('card');
+      showToast(zh ? `已裝備 ${item.nameZh} · ${item.effectZh}` : `Equipped ${item.nameEn} · ${item.effectEn}`);
     }
     saveState();
     render();
+    checkNewAchievementUnlocks();
   }
 
-  function evaluateAchievements() {
-    const totalCompleted = Object.values(state.dayLogs).reduce((acc, l) => acc + (l.completedIds ? l.completedIds.length : 0), 0);
-    const anyPerfect = Object.values(state.dayLogs).some((l) => l.perfectDayAwarded);
-    const streak = getStreak();
-    const lv = getLevelInfo().level;
+  function getAchievementStatsSnapshot(st = state) {
+    const logs = Object.values((st && st.dayLogs) || {});
+    const totalCompleted = logs.reduce((acc, l) => acc + (l.completedIds ? l.completedIds.length : 0), 0);
+    const perfectCount = logs.filter((l) => l.perfectDayAwarded).length;
+    const qualDays = getQualifyingDaysCount(st);
+    const streak = getStreak(st);
+    const lv = getLevelInfo((st && st.totalXp) || 0).level;
+    const workouts = ((st && st.workouts && st.workouts.history) || []).length;
+    const journals = ((st && st.journal) || []).length;
+    const cards = ((st && st.cards && st.cards.collectedIds) || []).length;
+    const focus = (st && st.tools && st.tools.focusSessions) || 0;
+    const bosses = ((st && st.bosses && st.bosses.defeatedIds) || []).length;
+    const books = ((st && st.tools && st.tools.booksRead) || []).length;
+    const gearUnlocked = GEAR_ITEMS.filter((g) => isGearUnlocked(g, st)).length;
+    return { totalCompleted, perfectCount, qualDays, streak, lv, workouts, journals, cards, focus, bosses, books, gearUnlocked };
+  }
+
+  function getAchievementProgress(achId, st = state) {
+    const s = getAchievementStatsSnapshot(st);
+    const map = {
+      ach_first: [s.totalCompleted, 1],
+      ach_streak3: [Math.max(s.streak, s.qualDays), 3],
+      ach_streak7: [Math.max(s.streak, s.qualDays), 7],
+      ach_perfect: [s.perfectCount, 1],
+      ach_lv5: [s.lv, 5],
+      ach_workout: [s.workouts, 1],
+      ach_journal: [s.journals, 3],
+      ach_cards: [s.cards, 5],
+      ach_focus: [s.focus, 2],
+      ach_boss: [s.bosses, 1],
+      ach_book: [s.books, 3],
+      ach_day21: [s.qualDays, 21],
+      ach_quests10: [s.totalCompleted, 10],
+      ach_quests50: [s.totalCompleted, 50],
+      ach_quests100: [s.totalCompleted, 100],
+      ach_streak14: [Math.max(s.streak, s.qualDays), 14],
+      ach_streak30: [Math.max(s.streak, s.qualDays), 30],
+      ach_lv10: [s.lv, 10],
+      ach_lv20: [s.lv, 20],
+      ach_boss3: [s.bosses, 3],
+      ach_gear3: [s.gearUnlocked, 3],
+      ach_workout5: [s.workouts, 5],
+      ach_book8: [s.books, 8],
+      ach_cards15: [s.cards, 15],
+      ach_cards30: [s.cards, 30],
+      ach_perfect3: [s.perfectCount, 3]
+    };
+    const [cur, target] = map[achId] || [0, 1];
+    return { current: Math.min(cur, target), target, pct: clamp(Math.round((cur / Math.max(1, target)) * 100), 0, 100) };
+  }
+
+  function evaluateAchievements(st = state) {
     const unlocked = new Set();
-    if (totalCompleted >= 1) unlocked.add('ach_first');
-    if (streak >= 3 || getQualifyingDaysCount() >= 3) unlocked.add('ach_streak3');
-    if (streak >= 7 || getQualifyingDaysCount() >= 7) unlocked.add('ach_streak7');
-    if (anyPerfect) unlocked.add('ach_perfect');
-    if (lv >= 5) unlocked.add('ach_lv5');
-    if (state.workouts.history.length >= 1) unlocked.add('ach_workout');
-    if (state.journal.length >= 3) unlocked.add('ach_journal');
-    if (state.cards.collectedIds.length >= 5) unlocked.add('ach_cards');
-    if (state.tools.focusSessions >= 2) unlocked.add('ach_focus');
-    if (state.bosses.defeatedIds.length >= 1) unlocked.add('ach_boss');
-    if (state.tools.booksRead.length >= 3) unlocked.add('ach_book');
-    if (getQualifyingDaysCount() >= 21) unlocked.add('ach_day21');
+    ACHIEVEMENTS.forEach((a) => {
+      const p = getAchievementProgress(a.id, st);
+      if (p.current >= p.target) unlocked.add(a.id);
+    });
     return unlocked;
+  }
+
+  function showAchievementToast(ach) {
+    if (!ach || typeof document === 'undefined') return;
+    const root = document.getElementById('toast-root');
+    if (!root) return;
+    const existing = root.querySelector('.ach-toast');
+    if (existing) existing.remove();
+    const zh = isZh();
+    const node = document.createElement('button');
+    node.type = 'button';
+    node.className = 'ach-toast';
+    node.dataset.action = 'ach-detail';
+    node.dataset.id = ach.id;
+    node.innerHTML = `
+      <span class="ach-toast-icon">${icon('trophy', 16)}</span>
+      <span style="min-width:0;text-align:left;flex:1;">
+        <span class="eyebrow eyebrow-gold" style="display:block;">${zh ? '成就解鎖' : 'ACHIEVEMENT UNLOCKED'}</span>
+        <strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(zh ? ach.titleZh : ach.titleEn)}</strong>
+      </span>
+    `;
+    root.appendChild(node);
+    setTimeout(() => { node.remove(); }, 4200);
+  }
+
+  function checkNewAchievementUnlocks() {
+    if (!state.onboarded) return [];
+    if (!Array.isArray(state.unlockedAchievementIds)) state.unlockedAchievementIds = [];
+    const currentSet = evaluateAchievements(state);
+    const known = new Set(state.unlockedAchievementIds);
+    const newly = [];
+    ACHIEVEMENTS.forEach((a) => {
+      if (currentSet.has(a.id) && !known.has(a.id)) {
+        state.unlockedAchievementIds.push(a.id);
+        newly.push(a);
+      }
+    });
+    if (newly.length) {
+      saveState();
+      playSfx('card');
+      showAchievementToast(newly[0]);
+    }
+    return newly;
+  }
+
+  function computeAdaptiveStatus() {
+    const today = todayStr();
+    const start = state.programStartDate || today;
+    const logs = state.dayLogs || {};
+    const activeDatesLast7 = [];
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(today, -i);
+      const l = logs[d];
+      if (l && ((l.completedIds && l.completedIds.length) || (l.skippedIds && l.skippedIds.length))) {
+        activeDatesLast7.push(d);
+      }
+    }
+    const spanFromStart = clamp(diffDays(start, today) + 1, 1, 7);
+    const windowDays = activeDatesLast7.length >= 2 ? 7 : spanFromStart;
+    const perDayQuests = Math.max(1, (state.quests || []).length);
+    let totalCompleted = 0;
+    let totalSkipped = 0;
+    let qualifyingDays = 0;
+    for (let i = 0; i < windowDays; i++) {
+      const d = addDays(today, -i);
+      const l = logs[d];
+      if (l) {
+        totalCompleted += Math.min(perDayQuests, (l.completedIds || []).length);
+        totalSkipped += (l.skippedIds || []).length;
+        if (isQualifyingDay(d)) qualifyingDays += 1;
+      }
+    }
+    const totalPossible = Math.max(1, windowDays * perDayQuests);
+    const completionRate = clamp(Math.round((totalCompleted / totalPossible) * 100), 0, 100);
+    const ad = state.adaptive || { level: 'normal', lastEvaluatedDate: null, lastDismissedDate: null, lastAppliedDate: null, lastSnapshot: null };
+
+    let tier = 'steady';
+    if (windowDays === 1 && totalCompleted === 0 && totalSkipped < 2) {
+      tier = 'steady';
+    } else if (completionRate < 45) {
+      tier = 'struggling';
+    } else if (completionRate >= 80) {
+      tier = 'thriving';
+    }
+
+    const dismissedRecently = ad.lastDismissedDate && diffDays(ad.lastDismissedDate, today) < 7;
+    const appliedRecently = ad.lastAppliedDate && diffDays(ad.lastAppliedDate, today) < 7;
+    const hasUndo = Boolean(ad.lastSnapshot && Array.isArray(ad.lastSnapshot.prevQuests));
+    const showOnHome = !dismissedRecently && (!appliedRecently || hasUndo);
+
+    return {
+      windowDays,
+      completionRate,
+      totalCompleted,
+      totalPossible,
+      qualifyingDays,
+      tier,
+      level: ad.level || 'normal',
+      hasUndo,
+      appliedRecently,
+      showOnHome
+    };
+  }
+
+  function applyAdaptiveAdjustment(mode) {
+    const zh = isZh();
+    if (state.settings.hardMode) {
+      showToast(zh ? '硬核模式已鎖定任務修改：請先於設定關閉 Hard Mode 先可套用。' : 'Hard Mode locks quest edits. Disable Hard Mode in Settings to apply.');
+      return;
+    }
+    if (!state.adaptive || typeof state.adaptive !== 'object') {
+      state.adaptive = { level: 'normal', lastEvaluatedDate: null, lastDismissedDate: null, lastAppliedDate: null, lastSnapshot: null };
+    }
+    state.adaptive.lastSnapshot = {
+      appliedAt: todayStr(),
+      prevLevel: state.adaptive.level || 'normal',
+      prevQuests: JSON.parse(JSON.stringify(state.quests || []))
+    };
+
+    if (mode === 'relaxed') {
+      state.quests.forEach((q) => {
+        const target = getQuestTarget(q);
+        const step = getQuestStep(q);
+        if (target > 1) {
+          const scaled = Math.max(step, Math.round((target * 0.75) / step) * step);
+          q.target = scaled < target ? scaled : Math.max(step, target - step);
+        }
+        q.xp = clamp(Math.round(q.xp * 0.85), 10, 80);
+        q.statXp = Math.max(8, Math.round(q.xp * 0.72));
+        if (q.difficulty === 'hard') q.difficulty = 'medium';
+        else if (q.difficulty === 'medium' && q.xp <= 20) q.difficulty = 'easy';
+      });
+      state.adaptive.level = 'relaxed';
+    } else if (mode === 'intense') {
+      state.quests.forEach((q) => {
+        const target = getQuestTarget(q);
+        const step = getQuestStep(q);
+        if (target > 1) {
+          const scaled = Math.max(target + step, Math.round((target * 1.25) / step) * step);
+          q.target = scaled;
+        }
+        q.xp = clamp(Math.round(q.xp * 1.15), 10, 80);
+        q.statXp = Math.max(8, Math.round(q.xp * 0.72));
+        if (q.difficulty === 'easy') q.difficulty = 'medium';
+        else if (q.difficulty === 'medium' && q.xp >= 45) q.difficulty = 'hard';
+      });
+      state.adaptive.level = 'intense';
+    }
+
+    state.adaptive.lastEvaluatedDate = todayStr();
+    state.adaptive.lastAppliedDate = todayStr();
+    saveState();
+    playSfx('quest');
+    render();
+    showToast(mode === 'relaxed'
+      ? (zh ? '已下調任務目標與節奏，先穩住每日達標！' : 'Scaled targets down to rebuild steady momentum!')
+      : (zh ? '已提升任務挑戰度與 XP 獎勵！' : 'Scaled quest targets & XP up!'));
+  }
+
+  function undoAdaptiveAdjustment() {
+    if (!state.adaptive || !state.adaptive.lastSnapshot || !Array.isArray(state.adaptive.lastSnapshot.prevQuests)) return;
+    if (state.settings.hardMode) {
+      showToast(isZh() ? '硬核模式已鎖定任務修改！' : 'Quest edits are locked in Hard Mode.');
+      return;
+    }
+    state.quests = JSON.parse(JSON.stringify(state.adaptive.lastSnapshot.prevQuests));
+    state.adaptive.level = state.adaptive.lastSnapshot.prevLevel || 'normal';
+    state.adaptive.lastSnapshot = null;
+    state.adaptive.lastAppliedDate = null;
+    saveState();
+    render();
+    showToast(isZh() ? '已還原任務調整' : 'Adaptive adjustment undone');
+  }
+
+  function declineAdaptiveCheckin() {
+    if (!state.adaptive || typeof state.adaptive !== 'object') {
+      state.adaptive = { level: 'normal', lastEvaluatedDate: null, lastDismissedDate: null, lastAppliedDate: null, lastSnapshot: null };
+    }
+    state.adaptive.lastDismissedDate = todayStr();
+    state.adaptive.lastEvaluatedDate = todayStr();
+    saveState();
+    render();
+    showToast(isZh() ? '已保留現有設定（7 日後再檢視）' : 'Kept current targets (re-checks in 7 days)');
+  }
+
+  function computeInsightAnalytics(periodDays = 14) {
+    const today = todayStr();
+    const n = clamp(Number(periodDays) || 14, 7, 28);
+    const questCount = Math.max(1, (state.quests || []).length);
+    const logs = state.dayLogs || {};
+
+    let curCompleted = 0;
+    let prevCompleted = 0;
+    let curXp = 0;
+    let prevXp = 0;
+    let qualInPeriod = 0;
+    const catDone = { wisdom: 0, confidence: 0, strength: 0, discipline: 0, focus: 0 };
+    const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+    const weekdayCounts = [0, 0, 0, 0, 0, 0, 0];
+    const dailyGrid = [];
+
+    for (let i = n - 1; i >= 0; i--) {
+      const d = addDays(today, -i);
+      const l = logs[d];
+      const doneArr = (l && Array.isArray(l.completedIds)) ? l.completedIds : [];
+      curCompleted += doneArr.length;
+      curXp += Math.max(0, (l && l.xpNet) || 0);
+      if (isQualifyingDay(d)) qualInPeriod += 1;
+
+      doneArr.forEach((qid) => {
+        const q = state.quests.find((x) => x.id === qid) || QUEST_BLUEPRINTS.find((x) => x.id === qid);
+        if (q && catDone[q.stat] !== undefined) catDone[q.stat] += 1;
+      });
+
+      const wd = parseLocalDate(d).getDay();
+      weekdayTotals[wd] += doneArr.length;
+      weekdayCounts[wd] += 1;
+
+      const status = (l && l.perfectDayAwarded) ? 'perfect'
+        : (isQualifyingDay(d) ? 'qual' : (doneArr.length > 0 ? 'partial' : 'none'));
+      dailyGrid.push({ date: d, count: doneArr.length, status });
+    }
+
+    for (let i = n * 2 - 1; i >= n; i--) {
+      const d = addDays(today, -i);
+      const l = logs[d];
+      const doneArr = (l && Array.isArray(l.completedIds)) ? l.completedIds : [];
+      prevCompleted += doneArr.length;
+      prevXp += Math.max(0, (l && l.xpNet) || 0);
+    }
+
+    const totalPossible = n * questCount;
+    const curCompRate = clamp(Math.round((curCompleted / totalPossible) * 100), 0, 100);
+    const prevCompRate = clamp(Math.round((prevCompleted / totalPossible) * 100), 0, 100);
+    const compDelta = curCompRate - prevCompRate;
+    const xpDelta = curXp - prevXp;
+
+    const statRatings = {};
+    STAT_KEYS.forEach((k) => { statRatings[k] = getStatRating(k); });
+    const sortedStats = STAT_KEYS.slice().sort((a, b) => statRatings[a] - statRatings[b]);
+    const weakestStat = sortedStats[0];
+    const strongestStat = sortedStats[sortedStats.length - 1];
+
+    const categoryRates = STAT_KEYS.map((k) => {
+      const activeForStat = state.quests.filter((q) => q.stat === k).length;
+      const denom = Math.max(1, activeForStat * n);
+      const pct = activeForStat > 0 ? clamp(Math.round((catDone[k] / denom) * 100), 0, 100) : 0;
+      return { stat: k, done: catDone[k], activeCount: activeForStat, pct };
+    });
+
+    // Compute best historical streak across dayLogs
+    const sortedQualDates = Object.keys(logs).filter((d) => isQualifyingDay(d)).sort();
+    let bestStreak = 0;
+    let run = 0;
+    let prevDate = '';
+    sortedQualDates.forEach((d) => {
+      if (prevDate && diffDays(prevDate, d) === 1) run += 1;
+      else run = 1;
+      if (run > bestStreak) bestStreak = run;
+      prevDate = d;
+    });
+    const currentStreak = getStreak();
+    if (currentStreak > bestStreak) bestStreak = currentStreak;
+
+    let bestWdIdx = 0;
+    let bestWdAvg = -1;
+    for (let w = 0; w < 7; w++) {
+      const avg = weekdayCounts[w] ? weekdayTotals[w] / weekdayCounts[w] : 0;
+      if (avg > bestWdAvg) {
+        bestWdAvg = avg;
+        bestWdIdx = w;
+      }
+    }
+
+    return {
+      periodDays: n,
+      curCompleted,
+      prevCompleted,
+      curCompRate,
+      prevCompRate,
+      compDelta,
+      curXp,
+      prevXp,
+      xpDelta,
+      statRatings,
+      weakestStat,
+      strongestStat,
+      categoryRates,
+      currentStreak,
+      bestStreak,
+      qualifyingRate: clamp(Math.round((qualInPeriod / n) * 100), 0, 100),
+      bestWeekdayIdx: bestWdIdx,
+      bestWeekdayAvg: Math.round(bestWdAvg * 10) / 10,
+      dailyGrid
+    };
+  }
+
+  function buildInsightRecommendations(analytics) {
+    const zh = isZh();
+    const wkNamesZh = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    const wkNamesEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const recs = [];
+    const weak = analytics.weakestStat;
+    const weakTips = {
+      wisdom: zh ? `Wisdom (${analytics.statRatings.wisdom}) 暫時最低：去「書摘」完成 1 篇原創摘要，即時賺取 +30 XP。` : `Wisdom (${analytics.statRatings.wisdom}) trails your other stats: read 1 Book Summary for +30 XP.`,
+      confidence: zh ? `Confidence (${analytics.statRatings.confidence}) 有突破空間：寫一篇覆盤日記或主動攻擊目前 Boss。` : `Confidence (${analytics.statRatings.confidence}) is lowest: publish a Journal entry or strike the active Boss.`,
+      strength: zh ? `Strength (${analytics.statRatings.strength}) 偏低：去「訓練」揀一個 10–20 分鐘零器材課表完成。` : `Strength (${analytics.statRatings.strength}) lags behind: log a 10–20 min workout session.`,
+      discipline: zh ? `Discipline (${analytics.statRatings.discipline}) 急需加固：開一節 15 分鐘 Focus Lock 守住節奏。` : `Discipline (${analytics.statRatings.discipline}) needs reinforcement: run a 15-min Focus Lock block.`,
+      focus: zh ? `Focus (${analytics.statRatings.focus}) 最低：開啟番茄鐘完成 25 分鐘單任務深潛。` : `Focus (${analytics.statRatings.focus}) is lowest: complete one 25-min Pomodoro block.`
+    };
+    recs.push({ tag: STAT_META[weak].en, color: STAT_META[weak].color, text: weakTips[weak] });
+
+    if (analytics.curCompleted > 0) {
+      const dayLbl = zh ? wkNamesZh[analytics.bestWeekdayIdx] : wkNamesEn[analytics.bestWeekdayIdx];
+      recs.push({
+        tag: zh ? '節奏規律' : 'PATTERN',
+        color: 'var(--brand)',
+        text: zh
+          ? `你近 ${analytics.periodDays} 日表現最好係 ${dayLbl}（日均 ${analytics.bestWeekdayAvg} 項）；把最難任務放喺呢段黃金節奏做更穩。`
+          : `Your strongest day over ${analytics.periodDays}D is ${dayLbl} (${analytics.bestWeekdayAvg} quests/day). Anchor hard quests there.`
+      });
+    }
+
+    const unequippedUnlocked = GEAR_ITEMS.filter((g) => isGearUnlocked(g) && !state.gear.equipped[g.slot]);
+    if (unequippedUnlocked.length) {
+      const g = unequippedUnlocked[0];
+      recs.push({
+        tag: zh ? '裝備加成' : 'GEAR',
+        color: 'var(--gold)',
+        text: zh
+          ? `你有未裝備嘅解鎖裝備「${g.nameZh}」（${g.effectZh}），去 Character 分頁裝備即時生效。`
+          : `Unlocked gear "${g.nameEn}" (${g.effectEn}) is unequipped—equip it on Character tab.`
+      });
+    }
+
+    if (analytics.curCompRate < 50) {
+      recs.push({
+        tag: zh ? '自適應建議' : 'CALIBRATE',
+        color: 'var(--up)',
+        text: zh
+          ? `近期完成率 ${analytics.curCompRate}%：可使用下方「自適應校準」把目標縮小 25% 先重建連勝。`
+          : `Recent completion is ${analytics.curCompRate}%: use Adaptive Check-in to scale targets down 25% and rebuild streak.`
+      });
+    } else if (analytics.compDelta >= 10) {
+      recs.push({
+        tag: zh ? '上升動能' : 'MOMENTUM',
+        color: 'var(--up)',
+        text: zh
+          ? `對比上一週期完成率升咗 +${analytics.compDelta}%！維持每日 ≥2 項即可穩定推進 70% 達標。`
+          : `Completion rose +${analytics.compDelta}% vs prior period! Keep clearing ≥2 quests/day toward 70%.`
+      });
+    }
+
+    return recs;
   }
 
   function getLeagueInfo(xp = state.totalXp) {
@@ -1803,10 +2755,14 @@
       if (timers.pomodoro.remainingSec <= 0) {
         timers.pomodoro.running = false;
         if (timers.pomodoro.mode === 'work') {
+          const fx = getActiveGearEffects();
+          const xp = Math.round(35 * (1 + fx.focusToolXpPct / 100));
+          const sxp = Math.round(24 * (1 + (fx.statXpPct.focus || 0) / 100));
           state.tools.focusSessions += 1;
-          grantXp(35, 'focus', 24);
+          grantXp(xp, 'focus', sxp);
           saveState();
-          showToast(isZh() ? '番茄鐘完成！獲得 +35 XP & Focus +24' : 'Focus session complete! +35 XP');
+          checkNewAchievementUnlocks();
+          showToast(isZh() ? `番茄鐘完成！獲得 +${xp} XP & Focus +${sxp}` : `Focus session complete! +${xp} XP`);
           timers.pomodoro.mode = 'break';
           timers.pomodoro.remainingSec = timers.pomodoro.breakMin * 60;
         } else {
@@ -2066,7 +3022,7 @@
   function showToast(msg) {
     const root = document.getElementById('toast-root');
     if (!root) return;
-    root.innerHTML = '';
+    root.querySelectorAll('.toast').forEach((n) => n.remove());
     const node = document.createElement('div');
     node.className = 'toast';
     node.textContent = msg;
@@ -2117,7 +3073,7 @@
     return `<div class="particle-layer">${dots.map(([l, tPos, d]) => `<span class="particle-dot" style="left:${l}%;top:${tPos}%;animation-delay:${d}s;"></span>`).join('')}</div>`;
   }
 
-  function openPerfectDayModal() {
+  function openPerfectDayModal(bonusAmt = PERFECT_DAY_BONUS) {
     const zh = isZh();
     openFullscreenModal(`
       <img class="modal-fs-bg" src="./assets-v2/hero-night-city.jpg" alt="">
@@ -2129,7 +3085,7 @@
       </div>
       <div class="card-stack" style="gap:10px;align-items:center;">
         <div class="eyebrow eyebrow-brand">${zh ? '全數達成' : 'ALL QUESTS CLEARED'}</div>
-        <div class="big-num" style="font-size:56px;">+${PERFECT_DAY_BONUS} XP</div>
+        <div class="big-num" style="font-size:56px;">+${bonusAmt} XP</div>
         <h2 class="screen-title">${t('perfectDayTitle')}</h2>
         <p class="sub-text" style="max-width:300px;margin:0;">${t('perfectDayDesc')}</p>
         <div class="img-chip" style="margin-top:4px;">${icon('flame', 14)} ${t('streakDays', getStreak())}</div>
@@ -2138,7 +3094,7 @@
     `);
   }
 
-  function openLevelUpModal(newLevel, alsoPerfect) {
+  function openLevelUpModal(newLevel, alsoPerfect, perfectBonusAmt = PERFECT_DAY_BONUS) {
     const zh = isZh();
     openFullscreenModal(`
       <img class="modal-fs-bg" src="${getCharacterImg()}" alt="">
@@ -2153,7 +3109,7 @@
         <div class="big-num" style="font-size:64px;color:var(--brand);">LV.${newLevel}</div>
         <h2 class="screen-title">${t('levelUpTitle')}</h2>
         <p class="sub-text" style="max-width:300px;margin:0;">${zh ? '你嘅自律同行動力正式升級！' : 'Your consistency just unlocked a new tier.'}</p>
-        ${alsoPerfect ? `<div class="badge-pill badge-success">+ PERFECT DAY +${PERFECT_DAY_BONUS} XP</div>` : ''}
+        ${alsoPerfect ? `<div class="badge-pill badge-success">+ PERFECT DAY +${perfectBonusAmt} XP</div>` : ''}
       </div>
       <button class="cta-primary" data-action="close-modal">${zh ? '收下力量' : 'Claim Power'}</button>
     `);
@@ -2164,6 +3120,7 @@
     if (!ach) return;
     const zh = isZh();
     const unlocked = evaluateAchievements().has(ach.id);
+    const prog = getAchievementProgress(ach.id);
     const rar = getAchievementRarity(ach.id);
     openModal(`
       <div class="row-between">
@@ -2175,7 +3132,64 @@
       </div>
       <h3 class="rpg-heading" style="font-size:22px;">${zh ? ach.titleZh : ach.titleEn}</h3>
       <p class="sub-text" style="margin:0;">${zh ? ach.descZh : ach.descEn}</p>
+      <div class="card-2 card-stack" style="gap:6px;">
+        <div class="row-between" style="font-size:12px;font-weight:800;">
+          <span class="eyebrow">${zh ? '達成進度' : 'PROGRESS'}</span>
+          <span style="color:${unlocked ? 'var(--gold)' : 'var(--brand-2)'};">${prog.current} / ${prog.target} (${prog.pct}%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${unlocked ? 'gold' : ''}" style="width:${prog.pct}%"></div></div>
+      </div>
       <button class="cta-primary" data-action="close-modal">${t('close')}</button>
+    `);
+  }
+
+  function openExerciseDetailModal(exId) {
+    const ex = EXERCISES.find((e) => e.id === exId);
+    if (!ex) return;
+    const zh = isZh();
+    const diffMap = {
+      beginner: zh ? '初階 Beginner' : 'Beginner',
+      intermediate: zh ? '中階 Intermediate' : 'Intermediate',
+      advanced: zh ? '進階 Advanced' : 'Advanced'
+    };
+    const muscleMap = {
+      chest: zh ? '胸部 Chest' : 'Chest',
+      back: zh ? '背部 Back' : 'Back',
+      legs: zh ? '下肢 Legs' : 'Legs',
+      shoulders: zh ? '肩部 Shoulders' : 'Shoulders',
+      arms: zh ? '手臂 Arms' : 'Arms',
+      core: zh ? '核心 Core' : 'Core',
+      cardio: zh ? '心肺 Cardio' : 'Cardio',
+      mobility: zh ? '活動度 Mobility' : 'Mobility'
+    };
+    const steps = (zh ? ex.stepsZh : ex.stepsEn) || [zh ? ex.cueZh : (ex.cueEn || ex.cueZh)];
+    openSheetModal(`
+      <div class="row-between">
+        <div class="row-start" style="gap:6px;">
+          <span class="badge-pill badge-accent">${muscleMap[ex.muscle] || ex.muscle}</span>
+          <span class="badge-pill">${diffMap[ex.difficulty] || ex.difficulty}</span>
+        </div>
+        <button class="icon-btn sm" data-action="close-modal" aria-label="${t('close')}">${icon('x', 16)}</button>
+      </div>
+      <h3 class="section-title" style="font-size:21px;margin:2px 0 0;">${escapeHtml(zh ? ex.nameZh : ex.nameEn)}</h3>
+      <div class="chip-row">
+        <span class="badge-pill">${icon('dumbbell', 12)} ${escapeHtml(zh ? (ex.equipmentZh || (ex.equipmentFree ? '徒手' : '器械')) : (ex.equipmentEn || (ex.equipmentFree ? 'Bodyweight' : 'Gear')))}</span>
+        <span class="badge-pill">${icon('layers', 12)} ${ex.sets} × ${ex.reps}${ex.weight ? ` · ${ex.weight}kg` : ''}</span>
+      </div>
+      <div class="card-2 card-stack" style="gap:6px;">
+        <div class="eyebrow eyebrow-brand">${zh ? '動作重點' : 'FORM CUE'}</div>
+        <div style="font-weight:700;font-size:13px;">${escapeHtml(zh ? ex.cueZh : (ex.cueEn || ex.cueZh))}</div>
+      </div>
+      <div class="card-stack" style="gap:6px;">
+        <div class="eyebrow">${zh ? '標準步驟' : 'EXECUTION STEPS'}</div>
+        <ol class="ex-steps">
+          ${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+        </ol>
+      </div>
+      <div class="row-between">
+        <button type="button" class="btn flex-1" data-action="close-modal">${t('close')}</button>
+        <button type="button" class="cta-primary flex-1" style="min-height:44px;" data-action="wk-add-quick-close" data-id="${ex.id}">${timers.workout.active ? (zh ? '+加入訓練' : '+Add to Session') : (zh ? '單項開練' : 'Start Exercise')}</button>
+      </div>
     `);
   }
 
@@ -2394,21 +3408,35 @@
       ach_focus: './assets-v2/quest-focus-study.jpg',
       ach_boss: './assets-v2/achievement-boss-sword.jpg',
       ach_book: './assets-v2/achievement-wisdom-book.jpg',
-      ach_day21: './assets-v2/achievement-sunrise.jpg'
+      ach_day21: './assets-v2/achievement-sunrise.jpg',
+      ach_quests10: './assets-v2/quest-running.jpg',
+      ach_quests50: './assets-v2/insight-rogue-hero.jpg',
+      ach_quests100: './assets-v2/boss.jpg',
+      ach_streak14: './assets-v2/quest-meditation.jpg',
+      ach_streak30: './assets-v2/achievement-sunrise.jpg',
+      ach_lv10: './assets-v2/rating-side-character.jpg',
+      ach_lv20: './assets-v2/hero-night-city.jpg',
+      ach_boss3: './assets-v2/achievement-boss-sword.jpg',
+      ach_gear3: './assets-v2/achievement-season-trophy.jpg',
+      ach_workout5: './assets-v2/workout-hero.jpg',
+      ach_book8: './assets-v2/achievement-wisdom-book.jpg',
+      ach_cards15: './assets-v2/season-badge.jpg',
+      ach_cards30: './assets-v2/character-female.jpg',
+      ach_perfect3: './assets-v2/achievement-sunrise.jpg'
     };
     return map[id] || './assets-v2/achievement-sunrise.jpg';
   }
 
   function getAchievementRarity(id) {
-    if (id === 'ach_day21' || id === 'ach_boss') return 'gold';
-    if (id === 'ach_lv5' || id === 'ach_streak7' || id === 'ach_perfect') return 'purple';
-    if (id === 'ach_workout' || id === 'ach_focus' || id === 'ach_cards') return 'blue';
+    if (['ach_day21', 'ach_boss', 'ach_quests100', 'ach_streak30', 'ach_lv20', 'ach_cards30', 'ach_boss3'].includes(id)) return 'gold';
+    if (['ach_lv5', 'ach_lv10', 'ach_streak7', 'ach_streak14', 'ach_perfect', 'ach_perfect3', 'ach_quests50', 'ach_book8'].includes(id)) return 'purple';
+    if (['ach_workout', 'ach_workout5', 'ach_focus', 'ach_cards', 'ach_cards15', 'ach_quests10', 'ach_gear3'].includes(id)) return 'blue';
     return 'gray';
   }
 
   function getGearImage(gearId) {
-    if (gearId === 'gear_crown' || gearId === 'gear_gauntlet') return './assets-v2/achievement-boss-sword.jpg';
-    if (gearId === 'gear_tome') return './assets-v2/achievement-wisdom-book.jpg';
+    if (gearId === 'gear_crown' || gearId === 'gear_gauntlet' || gearId === 'gear_obsidian_ring') return './assets-v2/achievement-boss-sword.jpg';
+    if (gearId === 'gear_tome' || gearId === 'gear_chrono_lens') return './assets-v2/achievement-wisdom-book.jpg';
     if (gearId === 'gear_sunrise') return './assets-v2/achievement-sunrise.jpg';
     if (gearId === 'gear_boots') return './assets-v2/quest-running.jpg';
     if (gearId === 'gear_cloak') return './assets-v2/quest-focus-study.jpg';
@@ -2418,8 +3446,8 @@
 
   function getGearRarity(gearId) {
     if (gearId === 'gear_sunrise' || gearId === 'gear_crown') return 'gold';
-    if (gearId === 'gear_gauntlet' || gearId === 'gear_tome') return 'epic';
-    if (gearId === 'gear_cloak' || gearId === 'gear_boots') return 'rare';
+    if (gearId === 'gear_gauntlet' || gearId === 'gear_tome' || gearId === 'gear_obsidian_ring') return 'epic';
+    if (gearId === 'gear_cloak' || gearId === 'gear_boots' || gearId === 'gear_chrono_lens') return 'rare';
     return 'common';
   }
 
@@ -2530,7 +3558,8 @@
       const gy = (padTop + plotH * f).toFixed(1);
       return `<line x1="${padX}" y1="${gy}" x2="${w - padX}" y2="${gy}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
     }).join('');
-    const labels = coords.filter((_, idx) => idx % 3 === 0 || idx === coords.length - 1).map((c) =>
+    const lblStep = daysCount <= 14 ? 3 : 5;
+    const labels = coords.filter((_, idx) => (idx % lblStep === 0 && (coords.length - 1 - idx) >= 2) || idx === coords.length - 1).map((c) =>
       `<text x="${c.x}" y="106" text-anchor="middle" fill="#7C776E" font-size="10" font-weight="700">${c.label}</text>`
     ).join('');
 
@@ -2570,25 +3599,28 @@
     const w = 320;
     const h = 116;
     const colW = w / bars.length;
+    const lblStep = daysCount <= 7 ? 1 : (daysCount <= 14 ? 2 : 4);
     const rects = bars.map((b, i) => {
       const barH = Math.max(3, Math.round((b.val / maxVal) * 74));
       const x = (i * colW + colW * 0.22).toFixed(1);
       const bw = (colW * 0.56).toFixed(1);
       const y = 88 - barH;
       const fill = b.date === today ? '#E8B84B' : (b.val > 0 ? 'rgba(232,184,75,0.68)' : 'rgba(255,255,255,0.08)');
-      const showLbl = daysCount <= 7 || i % 2 === 0 || i === bars.length - 1;
+      const showLbl = (i % lblStep === 0 && (bars.length - 1 - i) >= Math.max(2, Math.ceil(lblStep / 2))) || i === bars.length - 1;
       return `
         <rect x="${x}" y="${y}" width="${bw}" height="${barH}" rx="2" fill="${fill}"/>
         ${showLbl ? `<text x="${(i * colW + colW / 2).toFixed(1)}" y="106" text-anchor="middle" fill="#7C776E" font-size="9" font-weight="700">${b.label}</text>` : ''}
       `;
     }).join('');
     const avgY = (88 - clamp((avg / maxVal) * 74, 2, 74)).toFixed(1);
+    const avgLblY = Math.max(12, Number(avgY) - 4);
 
     return `
       <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Daily XP Chart">
         ${rects}
         <line x1="4" y1="${avgY}" x2="${w - 4}" y2="${avgY}" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <text x="${w - 6}" y="${Math.max(11, Number(avgY) - 4)}" text-anchor="end" fill="#EF4444" font-size="9" font-weight="800">AVG ${Math.round(avg)}</text>
+        <rect x="${w - 50}" y="${avgLblY - 9}" width="46" height="12" rx="3" fill="rgba(7,7,8,0.85)"/>
+        <text x="${w - 7}" y="${avgLblY}" text-anchor="end" fill="#FCA5A5" font-size="9" font-weight="800">AVG ${Math.round(avg)}</text>
       </svg>
     `;
   }
@@ -3429,6 +4461,68 @@
   }
 
   // ---- Screen 2: Home ----
+  function renderAdaptiveCheckinCard(compact = false) {
+    const zh = isZh();
+    const ad = computeAdaptiveStatus();
+    if (compact && !ad.showOnHome) return '';
+    const hardLocked = Boolean(state.settings && state.settings.hardMode);
+
+    let tierBadge = zh ? '節奏穩定 STEADY' : 'STEADY PACE';
+    let badgeCls = 'badge-accent';
+    let headline = zh ? `近 ${ad.windowDays} 日完成率 ${ad.completionRate}%，節奏剛剛好！` : `${ad.completionRate}% over ${ad.windowDays}D — steady rhythm!`;
+    let desc = zh ? '維持現有任務強度，穩定累積 70% 達標日數。' : 'Keep current targets steady and bank qualifying days.';
+    let actionHtml = '';
+
+    if (ad.tier === 'struggling') {
+      tierBadge = zh ? '壓力偵測 STRUGGLING' : 'STRUGGLING';
+      badgeCls = 'badge-warn';
+      headline = zh ? `近 ${ad.windowDays} 日完成率 ${ad.completionRate}%：建議輕量降壓` : `${ad.completionRate}% over ${ad.windowDays}D — ease load?`;
+      desc = hardLocked
+        ? (zh ? '硬核模式已鎖定任務數值，無法自動縮減目標（可於設定關閉 Hard Mode 後套用）。' : 'Hard Mode locks quest edits. Disable Hard Mode in Settings to scale targets.')
+        : (zh ? '一鍵把任務數量目標下調 ~25%（困難任務降一級），先穩住每日 ≥2 項連勝。' : 'One tap scales quest targets down ~25% and softens hard tiers to rebuild momentum.');
+      if (!hardLocked) {
+        actionHtml = `
+          <button type="button" class="btn btn-sm btn-primary" data-action="adaptive-apply" data-mode="relaxed">${icon('shield', 14)} ${zh ? '套用減壓節奏 (-25%)' : 'Scale Down (-25%)'}</button>
+          ${compact ? `<button type="button" class="btn btn-sm" data-action="adaptive-decline">${zh ? '維持現狀' : 'Keep Current'}</button>` : ''}
+        `;
+      } else if (compact) {
+        actionHtml = `<button type="button" class="btn btn-sm" data-action="adaptive-decline">${t('close')}</button>`;
+      }
+    } else if (ad.tier === 'thriving') {
+      tierBadge = zh ? '狀態大勇 THRIVING' : 'THRIVING';
+      badgeCls = 'badge-success';
+      headline = zh ? `近 ${ad.windowDays} 日完成率 ${ad.completionRate}%：可進階挑戰` : `${ad.completionRate}% over ${ad.windowDays}D — ready to level up?`;
+      desc = hardLocked
+        ? (zh ? '硬核模式已鎖定任務清單；你可保持目前完美節奏推進。' : 'Hard Mode locks quest targets; keep crushing your current list.')
+        : (zh ? '一鍵把數量目標提升 ~25%（並提升任務 XP 獎勵約 +15%）。' : 'One tap boosts quest targets ~25% and scales XP rewards +15%.');
+      if (!hardLocked) {
+        actionHtml = `
+          <button type="button" class="btn btn-sm btn-cream" data-action="adaptive-apply" data-mode="intense">${icon('trending-up', 14)} ${zh ? '提升挑戰度 (+25%)' : 'Scale Up (+25%)'}</button>
+          ${compact ? `<button type="button" class="btn btn-sm" data-action="adaptive-decline">${zh ? '暫不調整' : 'Not Now'}</button>` : ''}
+        `;
+      } else if (compact) {
+        actionHtml = `<button type="button" class="btn btn-sm" data-action="adaptive-decline">${t('close')}</button>`;
+      }
+    } else if (compact) {
+      actionHtml = `<button type="button" class="btn btn-sm" data-action="adaptive-decline">${zh ? '收到 (7日後再檢視)' : 'OK (Re-check 7D)'}</button>`;
+    }
+
+    return `
+      <section class="card adaptive-card tier-${ad.tier}">
+        <div class="row-between">
+          <span class="badge-pill ${badgeCls}">${icon('activity', 12)} ${tierBadge}</span>
+          <span class="eyebrow">${zh ? `模式：${ad.level.toUpperCase()}` : `TIER: ${ad.level.toUpperCase()}`}</span>
+        </div>
+        <div style="font-weight:800;font-size:14px;">${headline}</div>
+        <div class="muted-text" style="color:var(--ink-2);">${desc}</div>
+        <div class="chip-row" style="margin-top:2px;">
+          ${actionHtml}
+          ${ad.hasUndo && !hardLocked ? `<button type="button" class="btn btn-sm" data-action="adaptive-undo">${icon('refresh', 13)} ${zh ? '還原上次調整' : 'Undo Scale'}</button>` : ''}
+        </div>
+      </section>
+    `;
+  }
+
   function renderHome() {
     const zh = isZh();
     const today = todayStr();
@@ -3443,17 +4537,23 @@
       ? ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
       : ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
-    const stripDates = [];
-    for (let offset = -3; offset <= 1; offset++) {
-      stripDates.push(addDays(sel, offset));
-    }
-
     const pinned = CARDS.find((c) => c.id === state.cards.pinnedCardId) || CARDS[0];
     const totalQuests = state.quests.length;
     const doneCount = state.quests.filter((q) => log.completedIds.includes(q.id)).length;
     const skippedCount = state.quests.filter((q) => log.skippedIds.includes(q.id)).length;
     const todoCount = Math.max(0, totalQuests - doneCount - skippedCount);
     const compPct = totalQuests ? Math.round((doneCount / totalQuests) * 100) : 0;
+    const fx = getActiveGearEffects();
+
+    const activeEffectsTags = [];
+    if (fx.allXpPct) activeEffectsTags.push(`+${fx.allXpPct}% XP`);
+    STAT_KEYS.forEach((k) => {
+      if (fx.statXpPct[k]) activeEffectsTags.push(`+${fx.statXpPct[k]}% ${STAT_META[k].short}`);
+    });
+    if (fx.skipPenaltyRedPct) activeEffectsTags.push(`-${fx.skipPenaltyRedPct}% ${zh ? '跳過罰扣' : 'Skip'}`);
+    if (fx.perfectDayBonusPct) activeEffectsTags.push(`+${fx.perfectDayBonusPct}% ${zh ? '完美日' : 'Perfect'}`);
+    if (fx.bossDmgPct) activeEffectsTags.push(`+${fx.bossDmgPct}% Boss`);
+    if (fx.streakShield) activeEffectsTags.push(`${zh ? '連勝護盾' : 'Shield'} ×${fx.streakShield}`);
 
     const filter = ui.homeFilter || 'todo';
     const visibleQuests = state.quests.filter((q) => {
@@ -3511,6 +4611,20 @@
 
         ${renderSeventyTrackerCard(true)}
 
+        ${fx.equippedItems.length ? `
+          <button type="button" class="effects-strip" data-action="open-character">
+            <div class="row-between" style="width:100%;">
+              <span class="eyebrow eyebrow-brand">${icon('shield', 12)} ${zh ? `裝備生效中 (${fx.equippedItems.length})` : `ACTIVE GEAR (${fx.equippedItems.length})`}</span>
+              <span style="color:var(--ink-2);">${icon('chevron-right', 15)}</span>
+            </div>
+            <div class="chip-row" style="margin-top:6px;">
+              ${activeEffectsTags.map((tag) => `<span class="effect-chip">${escapeHtml(tag)}</span>`).join('')}
+            </div>
+          </button>
+        ` : ''}
+
+        ${renderAdaptiveCheckinCard(true)}
+
         ${isFuture ? `<div class="badge-pill badge-warn" style="justify-content:center;">${t('futureNotice')}</div>` : ''}
         ${isPast ? `<div class="row-between"><span class="badge-pill badge-accent">${t('backfillNotice')}</span><button class="btn btn-sm" data-action="select-date" data-date="${today}">${zh ? '返今日' : 'Today'}</button></div>` : ''}
 
@@ -3550,7 +4664,8 @@
             const diff = getQuestDifficulty(q);
             const diffLabel = { easy: zh ? '易' : 'EASY', medium: zh ? '中' : 'MED', hard: zh ? '難' : 'HARD' }[diff];
             const unitTxt = zh ? (q.unitZh || '次') : (q.unitEn || '');
-            const earnedVal = (done && log.earnedXp && typeof log.earnedXp[q.id] === 'number') ? log.earnedXp[q.id] : q.xp;
+            const prev = previewQuestXp(q);
+            const earnedVal = (done && log.earnedXp && typeof log.earnedXp[q.id] === 'number') ? log.earnedXp[q.id] : prev.finalXp;
             const justChecked = ui.justCompletedQuestId === q.id;
             const nudged = ui.nudgeQuestId === q.id;
             return `
@@ -3565,6 +4680,7 @@
                           ? `<span class="img-chip" style="color:#FCA5A5;border-color:rgba(239,68,68,0.5);">SKIPPED</span>`
                           : `<span class="img-chip">${streak > 0 ? icon('flame', 13) : statIcon(q.stat, 13)} ${streak > 0 ? `${streak}D` : STAT_META[q.stat].short}</span>`}
                         <span class="img-chip diff-chip-${diff}">${diffLabel}</span>
+                        ${!done && !skipped && prev.bonusPct > 0 ? `<span class="img-chip" style="color:var(--brand-2);border-color:rgba(255,106,0,0.45);">+${prev.bonusPct}% GEAR</span>` : ''}
                       </div>
                       <button class="quest-more-btn" data-action="quest-menu" data-id="${q.id}" aria-label="Quest actions">${icon('more', 16)}</button>
                     </div>
@@ -3737,23 +4853,18 @@
     const zh = isZh();
     const overall = getOverallRating();
     const cls = CLASSES.find((c) => c.id === state.profile.classId) || CLASSES[0];
-    const currentStats = {};
-    STAT_KEYS.forEach((k) => { currentStats[k] = getStatRating(k); });
+    const period = [7, 14, 28].includes(Number(ui.insightPeriod)) ? Number(ui.insightPeriod) : 14;
+    const analytics = computeInsightAnalytics(period);
+    const currentStats = analytics.statRatings;
 
     const today = todayStr();
     const check = state.checkIns[today] || { energy: 3, mood: 'steady', note: '' };
     const unlockedAch = evaluateAchievements();
-    const lineChart = renderTasksLineChartSvg(14);
-
-    const weakest = STAT_KEYS.slice().sort((a, b) => currentStats[a] - currentStats[b])[0];
-    const suggestions = {
-      wisdom: { q: { id: 'q_reading', stat: 'wisdom' }, text: zh ? 'Wisdom 暫時偏低：建議新增閱讀任務或到書摘工具精讀 1 篇摘要 (+30 XP)。' : 'Wisdom is trailing: add a daily reading quest or finish 1 Book Summary.' },
-      confidence: { q: { id: 'q_journal', stat: 'confidence' }, text: zh ? 'Confidence 有上升空間：寫一篇覆盤日記或挑戰心魔 Boss！' : 'Confidence needs fuel: write a Journal reflection or strike a Boss.' },
-      strength: { q: { id: 'q_workout', stat: 'strength' }, text: zh ? 'Strength 偏弱：去訓練分頁開始一節 20 分鐘零器材訓練。' : 'Strength is trailing: launch a 20-min Zero-Gear workout.' },
-      discipline: { q: { id: 'q_morning', stat: 'discipline' }, text: zh ? 'Discipline 急需鞏固：完成早安飲水或開啟 15 分鐘 Focus Lock。' : 'Discipline can climb: complete morning hydration or a Focus Lock block.' },
-      focus: { q: { id: 'q_focus', stat: 'focus' }, text: zh ? 'Focus 最低：開一節 25 分鐘番茄鐘，徹底遠離短片。' : 'Focus is lowest: run one 25-min Pomodoro block.' }
-    };
-    const sug = suggestions[weakest];
+    const lineChart = renderTasksLineChartSvg(period);
+    const xpBarChart = renderDailyXpBarChart(period);
+    const radarSvg = renderRadarChartSvg(state.baselineStats, currentStats, state.projectedStats);
+    const recs = buildInsightRecommendations(analytics);
+    const wkShort = zh ? ['日', '一', '二', '三', '四', '五', '六'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
     return `
       <section class="insight-hero">
@@ -3776,38 +4887,125 @@
         </div>
       </section>
 
-      <section class="card card-stack">
-        <div class="row-between">
-          <span class="eyebrow">${zh ? '綜合分析指數' : 'DEEP ANALYSIS INDEX'}</span>
-          <strong style="color:var(--brand-2);font-variant-numeric:tabular-nums;">${overall}%</strong>
-        </div>
-        <div class="progress-track"><div class="progress-fill" style="width:${overall}%"></div></div>
-      </section>
+      <div class="segmented">
+        ${[7, 14, 28].map((d) => `<button type="button" class="seg-btn ${period === d ? 'active' : ''}" data-action="insight-period" data-days="${d}">${d}D</button>`).join('')}
+      </div>
 
       <section class="card card-stack">
         <div class="row-between">
-          <div>
-            <div class="eyebrow">${zh ? '近 14 日完成任務數' : 'TOTAL TASKS (14D)'}</div>
-            <div class="big-num" style="font-size:34px;margin-top:2px;">${lineChart.total}</div>
-          </div>
-          <span class="badge-pill badge-accent">${zh ? '趨勢曲線' : 'TREND'}</span>
+          <div class="eyebrow">${zh ? `週期趨勢 (${period} 日 vs 前 ${period} 日)` : `${period}D TRENDS VS PREV ${period}D`}</div>
+          <span class="badge-pill badge-accent">${zh ? '對比分析' : 'TREND'}</span>
         </div>
-        ${lineChart.svg}
+        <div class="insight-kpi-grid">
+          <div class="card-2">
+            <div class="eyebrow">${zh ? '完成率' : 'COMPLETION'}</div>
+            <div class="row-between" style="margin-top:4px;align-items:baseline;">
+              <strong class="big-num" style="font-size:28px;">${analytics.curCompRate}%</strong>
+              <span style="font-size:12px;font-weight:800;color:${analytics.compDelta >= 0 ? 'var(--up)' : 'var(--danger)'};">${analytics.compDelta >= 0 ? `+${analytics.compDelta}%` : `${analytics.compDelta}%`}</span>
+            </div>
+            <div class="muted-text" style="font-size:11px;">${analytics.curCompleted} vs ${analytics.prevCompleted} ${zh ? '項' : 'quests'}</div>
+          </div>
+          <div class="card-2">
+            <div class="eyebrow">${zh ? '淨經驗值 XP' : 'NET XP'}</div>
+            <div class="row-between" style="margin-top:4px;align-items:baseline;">
+              <strong class="big-num" style="font-size:28px;color:var(--gold);">${analytics.curXp}</strong>
+              <span style="font-size:12px;font-weight:800;color:${analytics.xpDelta >= 0 ? 'var(--up)' : 'var(--danger)'};">${analytics.xpDelta >= 0 ? `+${analytics.xpDelta}` : analytics.xpDelta}</span>
+            </div>
+            <div class="muted-text" style="font-size:11px;">${zh ? `前 ${period} 日: ${analytics.prevXp}` : `Prev ${period}D: ${analytics.prevXp}`}</div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">${zh ? `近 ${period} 日完成任務曲線 (${lineChart.total})` : `TASKS COMPLETED (${period}D · ${lineChart.total})`}</div>
+          ${lineChart.svg}
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">${zh ? `每日淨 XP 柱狀圖 (${period}D)` : `DAILY XP TREND (${period}D)`}</div>
+          ${xpBarChart}
+        </div>
       </section>
 
       <section class="card card-stack">
-        <div class="eyebrow eyebrow-brand">${zh ? '弱項突破建議' : 'TASK SUGGESTION'} · ${STAT_META[weakest].en}</div>
-        <div class="row-start" style="align-items:flex-start;">
-          <img src="${getQuestImage(sug.q)}" alt="" style="width:68px;height:68px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex-shrink:0;">
-          <div class="flex-1">
-            <p class="sub-text" style="margin:0;color:var(--ink);">${sug.text}</p>
-            ${!state.settings.hardMode ? `<button class="btn btn-sm btn-cream" style="margin-top:8px;" data-action="open-add-quest">${icon('plus', 14)} ${t('addQuest')}</button>` : ''}
-          </div>
+        <div class="row-between">
+          <div class="eyebrow">${zh ? '五維屬性強弱解析' : 'STAT BREAKDOWN'}</div>
+          <span class="badge-pill badge-gold">${zh ? `最強 ${STAT_META[analytics.strongestStat].short} · 最弱 ${STAT_META[analytics.weakestStat].short}` : `TOP ${STAT_META[analytics.strongestStat].short} · LOW ${STAT_META[analytics.weakestStat].short}`}</span>
+        </div>
+        <div class="stat-bar-list">
+          ${STAT_KEYS.map((k) => {
+            const val = currentStats[k];
+            const base = state.baselineStats[k] || 28;
+            const delta = val - base;
+            const isWeak = k === analytics.weakestStat;
+            const isStrong = k === analytics.strongestStat;
+            return `
+              <div class="card-stack" style="gap:4px;">
+                <div class="row-between" style="font-size:12px;">
+                  <div class="row-start" style="gap:6px;">
+                    ${statIcon(k, 14)}
+                    <strong>${STAT_META[k].en}</strong>
+                    ${isStrong ? `<span class="badge-pill badge-success" style="padding:2px 6px;font-size:9px;">STRONGEST</span>` : ''}
+                    ${isWeak ? `<span class="badge-pill badge-warn" style="padding:2px 6px;font-size:9px;">WEAKEST</span>` : ''}
+                  </div>
+                  <span><strong style="font-style:italic;">${val}</strong> <span style="color:var(--up);font-size:11px;">(${delta >= 0 ? `+${delta}` : delta})</span></span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${val}%;background:${STAT_META[k].color};"></div></div>
+              </div>
+            `;
+          }).join('')}
         </div>
       </section>
 
       <section class="card card-stack">
-        <div class="eyebrow">${zh ? 'DAY 1 VS 目前對比' : 'BEFORE & AFTER'}</div>
+        <div class="eyebrow">${zh ? '各類別任務完成率' : 'QUEST CATEGORY COMPLETION'}</div>
+        <div class="stat-bar-list">
+          ${analytics.categoryRates.map((c) => `
+            <div class="card-stack" style="gap:4px;">
+              <div class="row-between" style="font-size:12px;">
+                <span class="row-start" style="gap:6px;">${statIcon(c.stat, 14)} <strong>${STAT_META[c.stat].en}</strong> <span class="muted-text">(${c.activeCount} ${zh ? '任務' : 'q'})</span></span>
+                <span style="font-weight:800;">${c.done} · ${c.pct}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${c.pct}%;background:${STAT_META[c.stat].color};"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="card card-stack">
+        <div class="row-between">
+          <div class="eyebrow">${zh ? '連勝與穩定度分析' : 'STREAK & CONSISTENCY'}</div>
+          <span class="badge-pill">${analytics.qualifyingRate}% ${zh ? '達標率' : 'CONSISTENCY'}</span>
+        </div>
+        <div class="wk-stat-boxes">
+          <div class="wk-stat-box"><div class="eyebrow">${zh ? '目前連勝' : 'STREAK'}</div><strong style="font-size:18px;color:var(--brand);">${analytics.currentStreak}D</strong></div>
+          <div class="wk-stat-box"><div class="eyebrow">${zh ? '歷史最長' : 'BEST'}</div><strong style="font-size:18px;color:var(--gold);">${analytics.bestStreak}D</strong></div>
+          <div class="wk-stat-box"><div class="eyebrow">${zh ? '黃金星期' : 'PEAK DAY'}</div><strong style="font-size:16px;">${wkShort[analytics.bestWeekdayIdx]} (${analytics.bestWeekdayAvg})</strong></div>
+        </div>
+        <div class="consistency-dots" aria-label="Daily consistency grid">
+          ${analytics.dailyGrid.map((g) => `<span class="c-dot status-${g.status}" title="${g.date}: ${g.count}"></span>`).join('')}
+        </div>
+        <div class="row-between muted-text" style="font-size:10px;">
+          <span>${zh ? `過去 ${period} 日每日熱力條` : `Last ${period}D heat strip`}</span>
+          <span>${zh ? '金=完美 · 橙=達標(≥2) · 灰=部分' : 'Gold=Perfect · Orange=≥2 · Gray=Partial'}</span>
+        </div>
+      </section>
+
+      <section class="card card-stack">
+        <div class="eyebrow eyebrow-brand">${zh ? '數據驅動行動建議' : 'DATA-DRIVEN RECOMMENDATIONS'}</div>
+        <div class="card-stack" style="gap:8px;">
+          ${recs.map((r) => `
+            <div class="rec-item">
+              <span class="badge-pill" style="color:${r.color};flex-shrink:0;">${escapeHtml(r.tag)}</span>
+              <span style="font-size:12px;line-height:1.45;color:var(--ink-2);">${escapeHtml(r.text)}</span>
+            </div>
+          `).join('')}
+        </div>
+        ${!state.settings.hardMode ? `<button class="btn btn-sm btn-cream" data-action="open-add-quest">${icon('plus', 14)} ${t('addQuest')}</button>` : ''}
+      </section>
+
+      ${renderAdaptiveCheckinCard(false)}
+
+      <section class="card card-stack">
+        <div class="eyebrow">${zh ? 'DAY 1 VS 目前 VS DAY 66 預測' : 'BEFORE & AFTER (DAY 1 / NOW / DAY 66)'}</div>
+        <div style="display:flex;justify-content:center;overflow:hidden;">${radarSvg}</div>
         <div class="stat-2x2">
           <div class="card-2">
             <div class="eyebrow">DAY 1 BASE</div>
@@ -3816,9 +5014,9 @@
             </div>
           </div>
           <div class="card-2" style="border-color:rgba(255,106,0,0.4);">
-            <div class="eyebrow eyebrow-brand">${zh ? '目前 CURRENT' : 'CURRENT'}</div>
+            <div class="eyebrow eyebrow-brand">${zh ? '目前 · D66' : 'NOW · D66'}</div>
             <div class="card-stack" style="gap:5px;margin-top:8px;">
-              ${STAT_KEYS.map((k) => `<div class="row-between" style="font-size:12px;"><span style="color:${STAT_META[k].color};font-weight:800;">${STAT_META[k].short}</span><strong style="color:var(--up);">${currentStats[k]}</strong></div>`).join('')}
+              ${STAT_KEYS.map((k) => `<div class="row-between" style="font-size:12px;"><span style="color:${STAT_META[k].color};font-weight:800;">${STAT_META[k].short}</span><span><strong style="color:var(--up);">${currentStats[k]}</strong> <span class="muted-text">/ ${state.projectedStats[k]}</span></span></div>`).join('')}
             </div>
           </div>
         </div>
@@ -3867,11 +5065,24 @@
     const zh = isZh();
     const cls = CLASSES.find((c) => c.id === state.profile.classId) || CLASSES[0];
     const lv = getLevelInfo();
-    const progDay = getProgramDay();
     const hr = new Date().getHours();
     const statusText = hr < 10
       ? (zh ? '清晨喚醒中 · Morning Run' : 'Morning Awakening · Running')
       : (hr < 18 ? (zh ? '高強度訓練中 · Training' : 'Peak Focus · Training') : (hr < 22 ? (zh ? '冥想覆盤中 · Meditating' : 'Evening Reset · Meditating') : (zh ? '休養恢復中 · Resting' : 'Night Recovery · Resting')));
+
+    const fx = getActiveGearEffects();
+    const activeBoss = getActiveBoss();
+    const summaryPills = [];
+    if (fx.allXpPct) summaryPills.push(zh ? `全任務 +${fx.allXpPct}% XP` : `+${fx.allXpPct}% All XP`);
+    STAT_KEYS.forEach((k) => {
+      if (fx.statXpPct[k]) summaryPills.push(`+${fx.statXpPct[k]}% ${STAT_META[k].en}`);
+    });
+    if (fx.skipPenaltyRedPct) summaryPills.push(zh ? `跳過罰扣 -${fx.skipPenaltyRedPct}%` : `Skip Penalty -${fx.skipPenaltyRedPct}%`);
+    if (fx.perfectDayBonusPct) summaryPills.push(zh ? `完美一日 +${fx.perfectDayBonusPct}%` : `Perfect Day +${fx.perfectDayBonusPct}%`);
+    if (fx.focusToolXpPct) summaryPills.push(zh ? `專注/書摘 +${fx.focusToolXpPct}% XP` : `Focus/Books +${fx.focusToolXpPct}% XP`);
+    if (fx.workoutXpPct) summaryPills.push(zh ? `訓練結算 +${fx.workoutXpPct}% XP` : `Workout +${fx.workoutXpPct}% XP`);
+    if (fx.bossDmgPct) summaryPills.push(zh ? `Boss 傷害 +${fx.bossDmgPct}%` : `Boss DMG +${fx.bossDmgPct}%`);
+    if (fx.streakShield) summaryPills.push(zh ? `連勝護盾 ×${fx.streakShield}` : `Streak Shield ×${fx.streakShield}`);
 
     return `
       <section class="char-hero">
@@ -3894,9 +5105,19 @@
         `).join('')}
       </div>
 
+      <section class="card gear-effects-card">
+        <div class="row-between">
+          <span class="eyebrow eyebrow-brand">${icon('shield', 13)} ${zh ? '實戰裝備效果總覽' : 'ACTIVE GEAR EFFECTS'}</span>
+          <span class="badge-pill">${fx.equippedItems.length}/${GEAR_ITEMS.length} ${zh ? '已裝備' : 'ON'}</span>
+        </div>
+        ${summaryPills.length
+          ? `<div class="chip-row">${summaryPills.map((txt) => `<span class="effect-chip">${escapeHtml(txt)}</span>`).join('')}</div>`
+          : `<div class="muted-text">${zh ? '尚未裝備任何道具：點擊下方已解鎖裝備即可即時套用實戰加成。' : 'No gear equipped yet. Tap any unlocked item below to activate real gameplay buffs.'}</div>`}
+      </section>
+
       <div class="section-header">
         <div>
-          <div class="eyebrow eyebrow-danger">BOSS TRIALS</div>
+          <div class="eyebrow eyebrow-danger">MULTI-PHASE BOSS TRIALS</div>
           <h3 class="section-title">${zh ? '心魔 Boss 試煉' : 'Shadow Bosses'}</h3>
         </div>
         <span class="badge-pill">${state.bosses.defeatedIds.length}/${BOSSES.length}</span>
@@ -3906,34 +5127,52 @@
         ${BOSSES.map((b) => {
           const dmg = state.bosses.damageDealt[b.id] || 0;
           const defeated = state.bosses.defeatedIds.includes(b.id);
-          const hpLeft = Math.max(0, b.maxHp - dmg);
-          const hpPct = Math.round((hpLeft / b.maxHp) * 100);
-          const xpGate = Math.ceil(b.maxHp * 0.25);
-          const ready = progDay >= b.unlockDay || state.totalXp >= xpGate;
+          const ready = isBossUnlocked(b);
+          const pInfo = getBossPhaseInfo(b, dmg);
+          const isTarget = Boolean(activeBoss && activeBoss.id === b.id && !defeated);
+          const dropGear = b.rewardGearId ? GEAR_ITEMS.find((g) => g.id === b.rewardGearId) : null;
+          const dropCard = b.rewardCardId ? CARDS.find((c) => c.id === b.rewardCardId) : null;
           return `
-            <div class="boss-card ${defeated ? 'defeated' : (!ready ? 'locked' : '')}">
+            <div class="boss-card ${defeated ? 'defeated' : (!ready ? 'locked' : '')} ${isTarget ? 'is-active-target' : ''}">
               <img class="boss-bg" src="./assets-v2/boss.jpg" alt="">
               <div class="boss-inner">
-                <div class="row-between">
-                  <span class="img-chip">DAY ${b.unlockDay}</span>
+                <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                  <div class="row-start" style="gap:6px;">
+                    <span class="img-chip">DAY ${b.unlockDay}</span>
+                    ${!defeated && ready ? `<span class="img-chip boss-phase-pill">P${pInfo.phaseIdx}/3 · ${escapeHtml(zh ? pInfo.phase.nameZh : pInfo.phase.nameEn)}</span>` : ''}
+                    ${isTarget ? `<span class="badge-pill badge-accent" style="padding:3px 8px;font-size:10px;">TARGET</span>` : ''}
+                  </div>
                   ${defeated
                     ? `<span class="badge-pill badge-success">${icon('check', 12)} CLEARED</span>`
                     : (!ready ? `<span class="img-chip">${icon('lock', 12)} LOCKED</span>` : `<span class="img-chip">+${b.rewardXp} XP</span>`)}
                 </div>
                 <div class="card-stack" style="gap:6px;">
-                  <div class="row-between" style="align-items:flex-end;">
-                    <div style="min-width:0;">
+                  <div class="row-between" style="align-items:flex-end;gap:8px;">
+                    <div style="min-width:0;flex:1;">
                       <div style="font-weight:900;font-size:17px;">${zh ? b.nameZh : b.nameEn}</div>
-                      <div class="muted-text" style="color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${zh ? b.loreZh : b.loreEn}</div>
+                      <div class="muted-text" style="color:var(--ink-2);">${zh ? b.loreZh : b.loreEn}</div>
+                      ${(dropGear || dropCard) ? `
+                        <div class="chip-row" style="margin-top:4px;">
+                          ${dropGear ? `<span class="img-chip" style="color:var(--gold);">${icon('shield', 11)} ${escapeHtml(zh ? dropGear.nameZh : dropGear.nameEn)}</span>` : ''}
+                          ${dropCard ? `<span class="img-chip" style="color:#A78BFA;">${icon('sparkles', 11)} ${escapeHtml(zh ? dropCard.titleZh : dropCard.titleEn)}</span>` : ''}
+                        </div>
+                      ` : ''}
                     </div>
-                    ${!defeated
-                      ? `<button class="btn btn-sm ${ready ? 'btn-primary' : ''}" style="min-height:36px;" data-action="strike-boss" data-id="${b.id}">${icon('swords', 14)} ${zh ? '攻擊' : 'Strike'}</button>`
-                      : ''}
+                    ${!defeated ? `
+                      <div class="card-stack" style="gap:5px;flex-shrink:0;align-items:flex-end;">
+                        <button class="btn btn-sm ${ready ? 'btn-primary' : ''}" style="min-height:36px;" data-action="strike-boss" data-id="${b.id}">${icon('swords', 14)} ${zh ? '攻擊' : 'Strike'}</button>
+                        ${ready && !isTarget ? `<button class="btn btn-sm" style="min-height:28px;font-size:10px;padding:3px 8px;" data-action="boss-select-active" data-id="${b.id}">${zh ? '設為目標' : 'Set Target'}</button>` : ''}
+                      </div>
+                    ` : ''}
                   </div>
-                  <div class="progress-track"><div class="progress-fill" style="width:${hpPct}%;background:${defeated ? 'var(--up)' : 'var(--danger)'};"></div></div>
+                  <div class="boss-hp-wrap">
+                    <div class="progress-track"><div class="progress-fill" style="width:${pInfo.hpPct}%;background:${defeated ? 'var(--up)' : 'var(--danger)'};"></div></div>
+                    <span class="boss-tick" style="left:30%;" title="Phase 3 (30%)"></span>
+                    <span class="boss-tick" style="left:65%;" title="Phase 2 (65%)"></span>
+                  </div>
                   <div class="row-between" style="font-size:10px;font-weight:800;letter-spacing:0.08em;color:var(--ink-2);">
-                    <span>HP ${hpLeft} / ${b.maxHp}</span>
-                    <span>${hpPct}%</span>
+                    <span>HP ${pInfo.hpLeft} / ${b.maxHp}</span>
+                    <span>${pInfo.hpPct}%</span>
                   </div>
                 </div>
               </div>
@@ -3944,8 +5183,8 @@
 
       <div class="section-header">
         <div>
-          <div class="eyebrow">ARMORY</div>
-          <h3 class="section-title">${zh ? '進度裝備庫' : 'Progress Gear'}</h3>
+          <div class="eyebrow">ARMORY · ${GEAR_ITEMS.filter((g) => isGearUnlocked(g)).length}/${GEAR_ITEMS.length}</div>
+          <h3 class="section-title">${zh ? '實戰裝備庫' : 'Combat & Progress Gear'}</h3>
         </div>
       </div>
 
@@ -3956,13 +5195,13 @@
           const rar = getGearRarity(g.id);
           return `
             <div class="gear-sq-wrap">
-              <button type="button" class="gear-sq rar-${rar} ${unlocked ? '' : 'locked'}" data-action="toggle-gear" data-id="${g.id}" ${unlocked ? '' : 'disabled'} title="${escapeHtml(zh ? g.nameZh : g.nameEn)}">
+              <button type="button" class="gear-sq rar-${rar} ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}" data-action="toggle-gear" data-id="${g.id}" ${unlocked ? '' : 'disabled'} title="${escapeHtml(zh ? g.effectZh : g.effectEn)}">
                 <img src="${getGearImage(g.id)}" alt="">
                 ${equipped ? `<span class="gear-eq-stamp">${icon('check', 12)}</span>` : ''}
                 ${!unlocked ? `<span style="position:relative;z-index:2;color:var(--ink-2);">${icon('lock', 18)}</span>` : ''}
               </button>
               <div style="font-size:10px;font-weight:800;line-height:1.15;text-align:center;color:${unlocked ? 'var(--ink)' : 'var(--ink-3)'};">${zh ? g.nameZh : g.nameEn}</div>
-              <div style="font-size:9px;text-align:center;color:var(--ink-3);">${unlocked ? g.bonus : (zh ? g.reqDescZh : g.reqDescEn)}</div>
+              <div style="font-size:9px;line-height:1.15;text-align:center;color:${equipped ? 'var(--brand-2)' : 'var(--ink-3)'};">${unlocked ? g.bonus : (zh ? g.reqDescZh : g.reqDescEn)}</div>
             </div>
           `;
         }).join('')}
@@ -4005,7 +5244,7 @@
       </div>
 
       <p class="muted-text" style="text-align:center;margin:4px 0;">
-        ${zh ? '目前 12 項核心里程碑已上線（點擊格子查看詳情），其餘 38 個進階里程碑持續擴充中。' : '12 live milestones active (tap any tile for details); 38 future milestones reserved.'}
+        ${zh ? `目前 ${ACHIEVEMENTS.length} 項核心里程碑已上線（點擊任何格子查看進度），其餘 ${50 - ACHIEVEMENTS.length} 個季節槽位預留擴充。` : `${ACHIEVEMENTS.length} live milestones active (tap any tile for progress); ${50 - ACHIEVEMENTS.length} future slots reserved.`}
       </p>
     `;
   }
@@ -4758,11 +5997,14 @@
 
   function renderWorkoutExercises() {
     const zh = isZh();
-    const q = ui.workoutSearch.trim().toLowerCase();
+    const q = (ui.workoutSearch || '').trim().toLowerCase();
+    const diffFilter = ui.workoutDiff || 'all';
     const filtered = EXERCISES.filter((ex) => {
       if (ui.workoutMuscle !== 'all' && ex.muscle !== ui.workoutMuscle) return false;
+      if (diffFilter !== 'all' && (ex.difficulty || 'beginner') !== diffFilter) return false;
       if (ui.workoutEquipFree && !ex.equipmentFree) return false;
-      if (q && !ex.nameZh.toLowerCase().includes(q) && !ex.nameEn.toLowerCase().includes(q)) return false;
+      if (q && !ex.nameZh.toLowerCase().includes(q) && !ex.nameEn.toLowerCase().includes(q)
+        && !(ex.cueZh || '').toLowerCase().includes(q) && !(ex.cueEn || '').toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -4774,29 +6016,57 @@
       ['shoulders', zh ? '肩' : 'Shoulders'],
       ['arms', zh ? '手臂' : 'Arms'],
       ['core', zh ? '核心' : 'Core'],
-      ['cardio', zh ? '心肺' : 'Cardio']
+      ['cardio', zh ? '心肺' : 'Cardio'],
+      ['mobility', zh ? '活動度' : 'Mobility']
     ];
+    const diffs = [
+      ['all', zh ? '全難度' : 'All Levels'],
+      ['beginner', zh ? '初階' : 'Beginner'],
+      ['intermediate', zh ? '中階' : 'Intermediate'],
+      ['advanced', zh ? '進階' : 'Advanced']
+    ];
+    const diffLabel = {
+      beginner: zh ? '初階' : 'Beginner',
+      intermediate: zh ? '中階' : 'Intermediate',
+      advanced: zh ? '進階' : 'Advanced'
+    };
 
     return `
       <div class="card card-stack">
+        <div class="row-between">
+          <span class="eyebrow">${zh ? '動作資料庫' : 'EXERCISE LIBRARY'}</span>
+          <span class="badge-pill badge-accent">${filtered.length} / ${EXERCISES.length}</span>
+        </div>
         <div class="field">
           <label class="field-label" for="wk-search">${t('search')}</label>
           <input id="wk-search" class="input" data-ui-input="workoutSearch" value="${escapeHtml(ui.workoutSearch)}">
         </div>
         <div class="chip-row">
           ${muscles.map(([id, label]) => `<button class="chip ${ui.workoutMuscle === id ? 'active' : ''}" data-action="wk-filter-muscle" data-muscle="${id}">${label}</button>`).join('')}
+        </div>
+        <div class="chip-row">
+          ${diffs.map(([id, label]) => `<button class="chip ${diffFilter === id ? 'active' : ''}" data-action="wk-filter-diff" data-diff="${id}">${label}</button>`).join('')}
           <button class="chip ${ui.workoutEquipFree ? 'active' : ''}" data-action="wk-toggle-equipfree">${zh ? '只睇零器材' : 'Equipment-Free'}</button>
         </div>
       </div>
       <div class="card-stack">
         ${filtered.map((ex) => `
-          <div class="card row-between">
-            <div class="flex-1">
-              <div style="font-weight:800;">${zh ? ex.nameZh : ex.nameEn}</div>
-              <div class="muted-text">${ex.sets}x${ex.reps} · ${ex.equipmentFree ? (zh ? '徒手零器材' : 'No Gear') : (zh ? '啞鈴/器械' : 'Gear')}</div>
-              <div class="muted-text" style="font-size:12px;">${ex.cueZh}</div>
+          <div class="card card-stack" style="gap:8px;">
+            <div class="row-between" style="align-items:flex-start;gap:8px;">
+              <div class="flex-1" style="min-width:0;">
+                <div style="font-weight:800;font-size:15px;">${escapeHtml(zh ? ex.nameZh : ex.nameEn)}</div>
+                <div class="chip-row" style="margin-top:4px;">
+                  <span class="badge-pill">${ex.sets}×${ex.reps}</span>
+                  <span class="badge-pill">${escapeHtml(zh ? (ex.equipmentZh || (ex.equipmentFree ? '徒手' : '器械')) : (ex.equipmentEn || (ex.equipmentFree ? 'Bodyweight' : 'Gear')))}</span>
+                  <span class="badge-pill diff-pill-${ex.difficulty || 'beginner'}">${diffLabel[ex.difficulty || 'beginner']}</span>
+                </div>
+              </div>
+              <div class="row-start" style="gap:6px;flex-shrink:0;">
+                <button class="btn btn-sm" data-action="wk-ex-detail" data-id="${ex.id}">${zh ? '詳情' : 'Guide'}</button>
+                <button class="btn btn-sm btn-primary" data-action="wk-add-quick" data-id="${ex.id}">${timers.workout.active ? (zh ? '+加入' : '+Add') : (zh ? '開練' : 'Train')}</button>
+              </div>
             </div>
-            <button class="btn btn-sm" data-action="wk-add-quick" data-id="${ex.id}">${timers.workout.active ? (zh ? '+加入訓練' : '+Add') : (zh ? '單項開練' : 'Train')}</button>
+            <div class="muted-text" style="font-size:12px;">${escapeHtml(zh ? ex.cueZh : (ex.cueEn || ex.cueZh))}</div>
           </div>
         `).join('') || `<div class="card muted-text">${t('noData')}</div>`}
       </div>
@@ -5204,19 +6474,55 @@
   function renderBooksTool() {
     const zh = isZh();
     const allBooks = [...BOOKS, ...(state.tools.customBooks || [])];
-    const activeBook = allBooks.find((b) => b.id === ui.selectedBookId) || allBooks[0];
+    const cats = [
+      ['all', zh ? '全部' : 'All'],
+      ['habits', zh ? '習慣' : 'Habits'],
+      ['focus', zh ? '專注' : 'Focus'],
+      ['mindset', zh ? '心態' : 'Mindset'],
+      ['health', zh ? '體能睡眠' : 'Health'],
+      ['learning', zh ? '學習' : 'Learning'],
+      ['communication', zh ? '溝通' : 'Comm.']
+    ];
+    const cat = ui.bookCategory || 'all';
+    const bq = (ui.bookSearch || '').trim().toLowerCase();
+    const filteredBooks = allBooks.filter((b) => {
+      if (cat !== 'all' && (b.category || 'habits') !== cat) return false;
+      if (bq && !(b.titleZh || '').toLowerCase().includes(bq) && !(b.titleEn || '').toLowerCase().includes(bq) && !(b.themeZh || '').toLowerCase().includes(bq)) return false;
+      return true;
+    });
+    const listForSelect = filteredBooks.length ? filteredBooks : allBooks;
+    const activeBook = listForSelect.find((b) => b.id === ui.selectedBookId) || listForSelect[0];
     const note = state.tools.bookNotes[activeBook.id] || '';
     const isRead = state.tools.booksRead.includes(activeBook.id);
+    const readPct = allBooks.length ? Math.round((state.tools.booksRead.length / allBooks.length) * 100) : 0;
+    const fx = getActiveGearEffects();
+    const bookXp = Math.round(30 * (1 + fx.focusToolXpPct / 100));
+    const takeaways = (zh ? activeBook.takeawaysZh : activeBook.takeawaysEn) || [];
+
+    const today = todayStr();
+    const todayLog = getDayLog(today);
+    const readingQuest = (state.quests || []).find((q) => q.tag === 'reading' || /read|book|閱讀|書/i.test(`${q.id} ${q.titleEn} ${q.titleZh}`));
+    const rqDone = readingQuest ? todayLog.completedIds.includes(readingQuest.id) : false;
 
     return `
       ${renderToolHeader(zh ? '精選書摘與筆記' : 'Book Summaries')}
-      <div class="row-between">
-        <span class="badge-pill badge-accent">${zh ? `已讀 ${state.tools.booksRead.length}/${allBooks.length}` : `${state.tools.booksRead.length}/${allBooks.length} READ`}</span>
-        <button class="btn btn-sm" data-action="open-add-book">${icon('plus', 14)} ${zh ? '新增書摘' : 'Add Book'}</button>
+      <div class="card card-stack" style="gap:8px;">
+        <div class="row-between">
+          <span class="badge-pill badge-accent">${zh ? `已讀 ${state.tools.booksRead.length}/${allBooks.length}` : `${state.tools.booksRead.length}/${allBooks.length} READ`}</span>
+          <button class="btn btn-sm" data-action="open-add-book">${icon('plus', 14)} ${zh ? '新增書摘' : 'Add Book'}</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${readPct}%"></div></div>
+        <div class="field">
+          <label class="field-label" for="bk-search">${t('search')}</label>
+          <input id="bk-search" class="input" data-ui-input="bookSearch" value="${escapeHtml(ui.bookSearch || '')}">
+        </div>
+        <div class="chip-row">
+          ${cats.map(([id, label]) => `<button class="chip ${cat === id ? 'active' : ''}" data-action="book-filter-cat" data-cat="${id}">${label}</button>`).join('')}
+        </div>
       </div>
 
       <div class="h-scroll-chips">
-        ${allBooks.map((b) => {
+        ${filteredBooks.map((b) => {
           const read = state.tools.booksRead.includes(b.id);
           return `
             <button class="chip ${b.id === activeBook.id ? 'active' : ''}" data-action="book-select" data-id="${b.id}">
@@ -5224,29 +6530,52 @@
               <span>${escapeHtml(zh ? b.titleZh.split(' (')[0] : b.titleEn)}</span>
             </button>
           `;
-        }).join('')}
+        }).join('') || `<span class="muted-text">${t('noData')}</span>`}
       </div>
 
       <article class="card card-stack" style="padding:0;overflow:hidden;">
         <div style="position:relative;height:126px;">
           <img src="./assets-v2/quest-reading.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.6;">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,var(--card) 5%,rgba(7,7,8,0.35));"></div>
-          <div style="position:absolute;left:14px;right:14px;bottom:10px;" class="row-between">
-            <span class="img-chip">${escapeHtml(zh ? activeBook.themeZh : (activeBook.themeEn || activeBook.themeZh))}</span>
+          <div style="position:absolute;left:14px;right:14px;bottom:10px;gap:6px;" class="row-between">
+            <div class="row-start" style="gap:6px;">
+              <span class="img-chip">${escapeHtml(zh ? activeBook.themeZh : (activeBook.themeEn || activeBook.themeZh))}</span>
+              <span class="img-chip">${icon('clock', 11)} ${activeBook.readMin || 4}m</span>
+            </div>
             <button class="btn btn-sm ${isRead ? 'btn-cream' : 'btn-primary'}" style="min-height:36px;" data-action="book-toggle-read" data-id="${activeBook.id}">
-              ${isRead ? `${icon('check', 14)} ${zh ? '已讀' : 'Read'}` : (zh ? '標記已讀 (+30 XP)' : 'Mark Read (+30 XP)')}
+              ${isRead ? `${icon('check', 14)} ${zh ? '已讀' : 'Read'}` : (zh ? `標記已讀 (+${bookXp} XP)` : `Mark Read (+${bookXp} XP)`)}
             </button>
           </div>
         </div>
         <div class="card-stack" style="padding:14px;">
           <h3 style="margin:0;font-size:20px;font-weight:900;">${escapeHtml(zh ? activeBook.titleZh : activeBook.titleEn)}</h3>
           <p style="margin:0;line-height:1.6;color:var(--ink-2);">${escapeHtml(zh ? activeBook.summaryZh : activeBook.summaryEn)}</p>
+          ${takeaways.length ? `
+            <div class="card-2 card-stack" style="gap:6px;">
+              <div class="eyebrow">${zh ? '核心重點 KEY TAKEAWAYS' : 'KEY TAKEAWAYS'}</div>
+              <ul class="book-takeaways">
+                ${takeaways.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
           <div class="card-2">
             <div class="eyebrow eyebrow-brand">${zh ? '今日實踐行動' : 'ACTION PROMPT'}</div>
             <div style="font-weight:700;margin-top:4px;">${escapeHtml(zh ? activeBook.actionZh : activeBook.actionEn)}</div>
           </div>
         </div>
       </article>
+
+      ${readingQuest ? `
+        <div class="card book-quest-bar row-between">
+          <div style="min-width:0;flex:1;">
+            <div class="eyebrow eyebrow-brand">${zh ? '每日閱讀任務連動' : 'LINKED READING QUEST'}</div>
+            <div style="font-weight:800;font-size:13px;margin-top:2px;">${escapeHtml(zh ? readingQuest.titleZh : readingQuest.titleEn)}</div>
+          </div>
+          ${rqDone
+            ? `<span class="badge-pill badge-success">${icon('check', 12)} ${zh ? '今日已達標' : 'Cleared'}</span>`
+            : `<button type="button" class="btn btn-sm btn-primary" data-action="book-complete-reading-quest" data-id="${readingQuest.id}">${zh ? '一鍵完成任務' : 'Complete Quest'}</button>`}
+        </div>
+      ` : ''}
 
       <form id="book-note-form" class="card card-stack" data-book-id="${activeBook.id}">
         <label class="field-label" for="book-note-ta">${zh ? '個人讀書筆記' : 'Personal Notes'}</label>
@@ -5379,8 +6708,10 @@
     } else if (!cooldownOk || rewardedToday >= 6) {
       reason = 'cooldown';
     } else {
-      xpEarned = Math.max(20, 40 - leaveCount * 5);
-      const statGain = Math.round(xpEarned * 0.65);
+      const fx = getActiveGearEffects();
+      const baseXp = Math.max(20, 40 - leaveCount * 5);
+      xpEarned = Math.round(baseXp * (1 + fx.focusToolXpPct / 100));
+      const statGain = Math.round(xpEarned * 0.65 * (1 + (fx.statXpPct.discipline || 0) / 100));
       grantXp(xpEarned, 'discipline', statGain);
       state.tools.focusSessions += 1;
       state.tools.focusLockLastXpAt = now;
@@ -5401,6 +6732,7 @@
     state.tools.focusLockLogs = [...logs.slice(-14), report];
     saveState();
     render();
+    checkNewAchievementUnlocks();
     openFocusLockReportModal(report);
   }
 
@@ -5630,7 +6962,14 @@
     const collected = new Set(state.cards.collectedIds || []);
     const pinned = CARDS.find((c) => c.id === state.cards.pinnedCardId) || CARDS[0];
     const dailyUsed = state.cards.lastDrawDate === today;
-    const filtered = CARDS.filter((c) => ui.cardFilter === 'all' || c.stat === ui.cardFilter);
+    const rarFilter = ui.cardRarityFilter || 'all';
+    const filtered = CARDS.filter((c) => {
+      if (ui.cardFilter !== 'all' && c.stat !== ui.cardFilter) return false;
+      if (rarFilter !== 'all' && c.rarity !== rarFilter) return false;
+      return true;
+    });
+    const rarities = ['common', 'rare', 'epic', 'legendary'];
+    const rarColors = { common: 'var(--ink-2)', rare: '#5EA8FF', epic: '#A78BFA', legendary: 'var(--gold)' };
 
     return `
       ${renderToolHeader(t('cardsTitle'))}
@@ -5655,6 +6994,32 @@
 
       <button class="cta-primary" data-action="draw-card">${icon('sparkles', 17)} ${dailyUsed ? (zh ? '再抽一張 (5 XP)' : 'Bonus Draw (5 XP)') : (zh ? '抽取今日卡牌 (+15 XP)' : 'Draw Daily Card (+15 XP)')}</button>
 
+      <div class="card card-stack" style="gap:8px;">
+        <div class="row-between">
+          <span class="eyebrow">${zh ? '圖鑑收集進度（稀有度 / 屬性）' : 'COLLECTION BY RARITY & STAT'}</span>
+          <span class="badge-pill badge-gold">${collected.size}/${CARDS.length}</span>
+        </div>
+        <div class="rarity-grid-4">
+          ${rarities.map((r) => {
+            const totalR = CARDS.filter((c) => c.rarity === r).length;
+            const ownR = CARDS.filter((c) => c.rarity === r && collected.has(c.id)).length;
+            return `
+              <button type="button" class="wk-stat-box" style="text-align:center;cursor:pointer;border-color:${rarFilter === r ? 'var(--cream)' : 'var(--line)'};" data-action="card-rarity-filter" data-rarity="${rarFilter === r ? 'all' : r}">
+                <div class="eyebrow" style="color:${rarColors[r]};font-size:9px;">${r.toUpperCase()}</div>
+                <strong style="font-size:15px;">${ownR}/${totalR}</strong>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="chip-row">
+          ${STAT_KEYS.map((k) => {
+            const totS = CARDS.filter((c) => c.stat === k).length;
+            const ownS = CARDS.filter((c) => c.stat === k && collected.has(c.id)).length;
+            return `<span class="badge-pill" style="font-size:10px;padding:3px 7px;">${statIcon(k, 11)} ${STAT_META[k].short} ${ownS}/${totS}</span>`;
+          }).join('')}
+        </div>
+      </div>
+
       <div class="h-scroll-chips">
         <button class="chip ${ui.cardFilter === 'all' ? 'active' : ''}" data-action="card-filter" data-stat="all">${zh ? '全部' : 'All'}</button>
         ${STAT_KEYS.map((k) => `<button class="chip ${ui.cardFilter === k ? 'active' : ''}" data-action="card-filter" data-stat="${k}">${STAT_META[k].en}</button>`).join('')}
@@ -5665,15 +7030,15 @@
           const own = collected.has(c.id);
           const isPin = c.id === pinned.id;
           return `
-            <div class="card card-stack" style="padding:10px;opacity:${own ? 1 : 0.45};border-color:${isPin ? 'var(--cream)' : 'var(--line)'};justify-content:space-between;">
+            <div class="card card-stack rar-card-${c.rarity}" style="padding:10px;opacity:${own ? 1 : 0.45};border-color:${isPin ? 'var(--cream)' : ''};justify-content:space-between;">
               <div class="row-between">
                 <span class="eyebrow" style="color:${STAT_META[c.stat].color};font-size:10px;">${STAT_META[c.stat].short}</span>
-                <span class="muted-text" style="font-size:9px;text-transform:uppercase;">${c.rarity}</span>
+                <span class="muted-text" style="font-size:9px;text-transform:uppercase;color:${rarColors[c.rarity]};">${c.rarity}</span>
               </div>
               <div style="font-weight:800;font-size:12px;line-height:1.25;">${own ? escapeHtml(zh ? c.titleZh : c.titleEn) : '?'}</div>
               ${own
                 ? `<button class="btn btn-sm ${isPin ? 'btn-cream' : ''}" style="min-height:32px;padding:4px 8px;font-size:11px;" data-action="pin-card" data-id="${c.id}">${isPin ? (zh ? '已置頂' : 'Pinned') : (zh ? '置頂' : 'Pin')}</button>`
-                : `<span class="muted-text" style="font-size:10px;">${icon('lock', 11)}</span>`}
+                : `<span class="muted-text" style="font-size:10px;">${icon('lock', 11)} ${c.source === 'season' ? 'Season' : (c.source === 'boss' ? 'Boss' : '')}</span>`}
             </div>
           `;
         }).join('')}
@@ -6506,8 +7871,33 @@
       case 'strike-boss':
         strikeBoss(btn.dataset.id);
         break;
+      case 'boss-select-active': {
+        const b = BOSSES.find((x) => x.id === btn.dataset.id);
+        if (b && !state.bosses.defeatedIds.includes(b.id) && isBossUnlocked(b)) {
+          state.bosses.activeBossId = b.id;
+          saveState();
+          render();
+          showToast(isZh() ? `已鎖定目標：${b.nameZh}` : `Targeted: ${b.nameEn}`);
+        }
+        break;
+      }
       case 'toggle-gear':
         toggleEquipGear(btn.dataset.id);
+        break;
+
+      // Insight & Adaptive Check-in
+      case 'insight-period':
+        ui.insightPeriod = Number(btn.dataset.days) || 14;
+        render();
+        break;
+      case 'adaptive-apply':
+        applyAdaptiveAdjustment(btn.dataset.mode === 'intense' ? 'intense' : 'relaxed');
+        break;
+      case 'adaptive-decline':
+        declineAdaptiveCheckin();
+        break;
+      case 'adaptive-undo':
+        undoAdaptiveAdjustment();
         break;
 
       // Season
@@ -6517,7 +7907,9 @@
         state.season.claimedRewards.push(sr.id);
         if (!state.season.cosmetics) state.season.cosmetics = { frameId: null, wallpaperId: null, titleId: null };
         if (sr.type === 'cardpack') {
-          const pool = CARDS.filter((c) => !state.cards.collectedIds.includes(c.id));
+          const seasonPool = CARDS.filter((c) => c.source === 'season' && !state.cards.collectedIds.includes(c.id));
+          const otherPool = CARDS.filter((c) => !state.cards.collectedIds.includes(c.id));
+          const pool = seasonPool.length >= 2 ? seasonPool : [...seasonPool, ...otherPool.filter((c) => !seasonPool.includes(c))];
           const picks = (pool.length ? pool : CARDS).slice(0, 2);
           picks.forEach((c) => {
             if (!state.cards.collectedIds.includes(c.id)) state.cards.collectedIds.push(c.id);
@@ -6531,6 +7923,7 @@
         playSfx('perfect');
         saveState();
         render();
+        checkNewAchievementUnlocks();
         showToast(isZh() ? `領取 ${sr.titleZh} (+${sr.rewardXp} XP)` : `Claimed ${sr.titleEn} (+${sr.rewardXp} XP)`);
         break;
       }
@@ -6710,7 +8103,9 @@
         render();
         break;
       }
-      case 'wk-add-quick': {
+      case 'wk-add-quick':
+      case 'wk-add-quick-close': {
+        if (action === 'wk-add-quick-close') closeModal();
         const ex = EXERCISES.find((e) => e.id === btn.dataset.id);
         if (!ex) break;
         if (!timers.workout.active) {
@@ -6735,6 +8130,9 @@
         showToast(isZh() ? `已加入 ${ex.nameZh}` : `Added ${ex.nameEn}`);
         break;
       }
+      case 'wk-ex-detail':
+        openExerciseDetailModal(btn.dataset.id);
+        break;
       case 'wk-add-set': {
         const ex = timers.workout.exercises[Number(btn.dataset.eidx)];
         if (ex) {
@@ -6778,7 +8176,10 @@
             }
           });
         });
-        const xpEarned = Math.max(30, 25 + doneSets * 5);
+        const fx = getActiveGearEffects();
+        const baseXp = Math.max(30, 25 + doneSets * 5);
+        const xpEarned = Math.round(baseXp * (1 + fx.workoutXpPct / 100));
+        const strGain = Math.round(28 * (1 + (fx.statXpPct.strength || 0) / 100));
         state.workouts.history.push({
           id: uid('wk'),
           date: todayStr(),
@@ -6790,15 +8191,20 @@
         });
         timers.workout.active = false;
         timers.workout.restRunning = false;
-        grantXp(xpEarned, 'strength', 28);
+        grantXp(xpEarned, 'strength', strGain);
         saveState();
         ui.subView = 'history';
         render();
-        showToast(isZh() ? `訓練完成！+${xpEarned} XP & Strength +28` : `Workout logged! +${xpEarned} XP`);
+        checkNewAchievementUnlocks();
+        showToast(isZh() ? `訓練完成！+${xpEarned} XP & Strength +${strGain}` : `Workout logged! +${xpEarned} XP`);
         break;
       }
       case 'wk-filter-muscle':
         ui.workoutMuscle = btn.dataset.muscle;
+        render();
+        break;
+      case 'wk-filter-diff':
+        ui.workoutDiff = btn.dataset.diff || 'all';
         render();
         break;
       case 'wk-toggle-equipfree':
@@ -6885,33 +8291,57 @@
         timers.pomodoro.remainingSec = timers.pomodoro.workMin * 60;
         render();
         break;
-      case 'pomo-complete-now':
+      case 'pomo-complete-now': {
+        const fx = getActiveGearEffects();
+        const xp = Math.round(35 * (1 + fx.focusToolXpPct / 100));
+        const sxp = Math.round(24 * (1 + (fx.statXpPct.focus || 0) / 100));
         timers.pomodoro.running = false;
         timers.pomodoro.remainingSec = timers.pomodoro.workMin * 60;
         state.tools.focusSessions += 1;
-        grantXp(35, 'focus', 24);
+        grantXp(xp, 'focus', sxp);
         saveState();
         render();
-        showToast(isZh() ? '番茄鐘達標！+35 XP' : 'Pomodoro logged! +35 XP');
+        checkNewAchievementUnlocks();
+        showToast(isZh() ? `番茄鐘達標！+${xp} XP` : `Pomodoro logged! +${xp} XP`);
         break;
+      }
 
       // Tools: Books
       case 'book-select':
         ui.selectedBookId = btn.dataset.id;
         render();
         break;
+      case 'book-filter-cat':
+        ui.bookCategory = btn.dataset.cat || 'all';
+        render();
+        break;
+      case 'book-complete-reading-quest': {
+        const q = state.quests.find((x) => x.id === btn.dataset.id);
+        if (!q) break;
+        const today = todayStr();
+        const log = getDayLog(today);
+        if (!log.completedIds.includes(q.id)) {
+          log.progress[q.id] = getQuestTarget(q);
+          toggleQuestComplete(today, q.id);
+        }
+        break;
+      }
       case 'book-toggle-read': {
         const bid = btn.dataset.id;
         const idx = state.tools.booksRead.indexOf(bid);
         if (idx >= 0) {
           state.tools.booksRead.splice(idx, 1);
         } else {
+          const fx = getActiveGearEffects();
+          const xp = Math.round(30 * (1 + fx.focusToolXpPct / 100));
+          const sxp = Math.round(22 * (1 + (fx.statXpPct.wisdom || 0) / 100));
           state.tools.booksRead.push(bid);
-          grantXp(30, 'wisdom', 22);
-          showToast(isZh() ? '完成閱讀！+30 XP & Wisdom +22' : 'Book marked read! +30 XP');
+          grantXp(xp, 'wisdom', sxp);
+          showToast(isZh() ? `完成閱讀！+${xp} XP & Wisdom +${sxp}` : `Book marked read! +${xp} XP`);
         }
         saveState();
         render();
+        checkNewAchievementUnlocks();
         break;
       }
       case 'open-add-book':
@@ -7097,6 +8527,10 @@
         ui.cardFilter = btn.dataset.stat;
         render();
         break;
+      case 'card-rarity-filter':
+        ui.cardRarityFilter = btn.dataset.rarity || 'all';
+        render();
+        break;
       case 'pin-card':
         state.cards.pinnedCardId = btn.dataset.id;
         saveState();
@@ -7124,6 +8558,7 @@
         playSfx('card');
         saveState();
         render();
+        checkNewAchievementUnlocks();
         setTimeout(() => { ui.cardFlipping = false; }, 450);
         showToast(isZh() ? `抽中：${picked.titleZh}` : `Drew: ${picked.titleEn}`);
         break;
@@ -7314,6 +8749,7 @@
       if (firstToday) grantXp(10, 'wisdom', 8);
       saveState();
       render();
+      checkNewAchievementUnlocks();
       showToast(firstToday ? (isZh() ? 'Check-in 已儲存！+10 XP' : 'Check-in saved! +10 XP') : (isZh() ? 'Check-in 已更新' : 'Check-in updated'));
       return;
     }
@@ -7540,6 +8976,8 @@
       if (!title || !summary) return;
       const nb = {
         id: uid('bk'),
+        category: 'habits',
+        readMin: 3,
         titleZh: title,
         titleEn: title,
         themeZh: theme,
@@ -7604,6 +9042,7 @@
       grantXp(25, 'confidence', 18);
       saveState();
       render();
+      checkNewAchievementUnlocks();
       showToast(isZh() ? '日記已發佈！+25 XP' : 'Journal published! +25 XP');
       return;
     }
@@ -7668,7 +9107,7 @@
         if (ciEl) ciEl.textContent = tEl.value;
       } else if (tEl.dataset.uiInput) {
         ui[tEl.dataset.uiInput] = tEl.value;
-        if (tEl.dataset.uiInput === 'workoutSearch' || tEl.dataset.uiInput === 'foodSearch' || tEl.dataset.uiInput === 'journalSearch') {
+        if (tEl.dataset.uiInput === 'workoutSearch' || tEl.dataset.uiInput === 'foodSearch' || tEl.dataset.uiInput === 'journalSearch' || tEl.dataset.uiInput === 'bookSearch') {
           const pos = tEl.selectionStart;
           const id = tEl.id;
           render();
