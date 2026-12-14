@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-reset-v10';
+const CACHE_NAME = 'life-reset-v11';
 const APP_SHELL = [
   './',
   './index.html',
@@ -24,7 +24,10 @@ const APP_SHELL = [
   './assets-v2/rating-side-character.jpg',
   './assets-v2/insight-rogue-hero.jpg',
   './assets-v2/profile-avatar-male.jpg',
-  './assets-v2/profile-avatar-female.jpg'
+  './assets-v2/profile-avatar-female.jpg',
+  './assets-v2/boss-void.jpg',
+  './assets-v2/character-evolution.jpg',
+  './assets-v2/sleep-night.jpg'
 ];
 
 self.addEventListener('install', (event) => {
