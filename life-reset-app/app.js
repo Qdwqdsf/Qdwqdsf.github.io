@@ -1845,7 +1845,7 @@
     const nextMs = STREAK_MILESTONES.find((m) => getStreak() < m);
     return `
       <section class="card journey-card">
-        <img src="./assets-v2/character-evolution.jpg" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:10px;">
+        <img src="./assets-v2/character-evolution.jpg" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:10px;" decoding="async" loading="lazy">
         <div class="row-between">
           <div>
             <div class="eyebrow eyebrow-brand">${zh ? '66 日旅程地圖' : '66-DAY JOURNEY MAP'}</div>
@@ -1879,7 +1879,7 @@
     const zh = isZh();
     playSfx('perfect');
     openFullscreenModal(`
-      <img class="modal-fs-bg" src="./assets-v2/achievement-sunrise.jpg" alt="">
+      <img class="modal-fs-bg" src="./assets-v2/achievement-sunrise.jpg" alt="" decoding="async">
       <div class="modal-fs-grad"></div>
       ${renderParticlesHtml()}
       <div class="row-between">
@@ -2017,7 +2017,7 @@
     const hourChips = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 10].map((h) =>
       `<button class="btn btn-sm ${cur.hours === h ? 'btn-active' : ''}" data-action="sleep-set-hours" data-hours="${h}">${h}h</button>`).join('');
     const qualityChips = [1, 2, 3, 4, 5].map((q) =>
-      `<button class="btn btn-sm ${cur.quality === q ? 'btn-active' : ''}" data-action="sleep-set-quality" data-quality="${q}">${'★'.repeat(q)}</button>`).join('');
+      `<button class="btn btn-sm ${cur.quality === q ? 'btn-active' : ''}" data-action="sleep-set-quality" data-quality="${q}" aria-label="${q} ${zh ? '星' : 'stars'}"><span class="row-start" style="gap:2px;">${Array(q).fill(icon('star', 11)).join('')}</span></button>`).join('');
     const bars = days.map((x) => {
       const pct = Math.min(100, Math.round((x.h / 10) * 100));
       const hit = x.h >= goalH;
@@ -2032,7 +2032,7 @@
     return `
       ${renderToolHeader(zh ? '睡眠追蹤' : 'Sleep Tracker')}
       <section class="card" style="padding:0;overflow:hidden;">
-        <img src="./assets-v2/sleep-night.jpg" alt="" style="width:100%;height:150px;object-fit:cover;display:block;">
+        <img src="./assets-v2/sleep-night.jpg" alt="" style="width:100%;height:150px;object-fit:cover;display:block;" decoding="async">
         <div class="card-stack" style="padding:14px;align-items:center;text-align:center;">
           <div class="eyebrow eyebrow-brand">SLEEP RECOVERY</div>
           <div class="big-num" style="font-size:52px;">${cur.hours || '—'}<span style="font-size:22px;color:var(--ink-2);"> / ${goalH} ${zh ? '小時' : 'hrs'}</span></div>
@@ -3947,7 +3947,7 @@
   function openPerfectDayModal(bonusAmt = PERFECT_DAY_BONUS) {
     const zh = isZh();
     openFullscreenModal(`
-      <img class="modal-fs-bg" src="./assets-v2/hero-night-city.jpg" alt="">
+      <img class="modal-fs-bg" src="./assets-v2/hero-night-city.jpg" alt="" decoding="async">
       <div class="modal-fs-grad"></div>
       ${renderParticlesHtml()}
       <div class="row-between">
@@ -3968,7 +3968,7 @@
   function openLevelUpModal(newLevel, alsoPerfect, perfectBonusAmt = PERFECT_DAY_BONUS) {
     const zh = isZh();
     openFullscreenModal(`
-      <img class="modal-fs-bg" src="${getCharacterImg()}" alt="">
+      <img class="modal-fs-bg" src="${getCharacterImg()}" alt="" decoding="async">
       <div class="modal-fs-grad"></div>
       ${renderParticlesHtml()}
       <div class="row-between">
@@ -4004,7 +4004,7 @@
         <button class="icon-btn sm" data-action="close-modal" aria-label="${t('close')}">${icon('x', 16)}</button>
       </div>
       <div style="position:relative;height:170px;border-radius:12px;overflow:hidden;border:1px solid var(--line);">
-        <img src="${getAchievementImage(ach.id)}" alt="" style="width:100%;height:100%;object-fit:cover;${unlocked ? '' : 'filter:grayscale(1) brightness(0.4);'}">
+        <img src="${getAchievementImage(ach.id)}" alt="" style="width:100%;height:100%;object-fit:cover;${unlocked ? '' : 'filter:grayscale(1) brightness(0.4);'}" decoding="async" loading="lazy">
       </div>
       <h3 class="rpg-heading" style="font-size:22px;">${zh ? ach.titleZh : ach.titleEn}</h3>
       <p class="sub-text" style="margin:0;">${zh ? ach.descZh : ach.descEn}</p>
@@ -4564,7 +4564,7 @@
     return `
       <header class="top-bar">
         <button class="top-avatar-btn" data-action="open-profile" aria-label="Profile">
-          <img class="top-avatar-img ${frameCls}" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}">
+          <img class="top-avatar-img ${frameCls}" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}" decoding="async">
           <div style="min-width:0;">
             <div class="top-player-name">${escapeHtml(state.profile.name)}</div>
             <div class="top-sub-day">LV.${lv.level} · D${dayNum}/66${state.settings.hardMode ? ' · HARD' : ''}</div>
@@ -4679,7 +4679,7 @@
       return `
         <main class="main-content ob-full-wrap">
           <div class="ob-hero-full">
-            <img class="ob-hero-img" src="./assets-v2/hero-night-city.jpg" alt="Life Reset night city sunrise">
+            <img class="ob-hero-img" src="./assets-v2/hero-night-city.jpg" alt="Life Reset night city sunrise" decoding="async" fetchpriority="high">
             <div class="ob-hero-grad"></div>
             <div class="ob-hero-top" style="display:flex;flex-direction:column;gap:8px;">
               <div class="row-between">
@@ -4741,7 +4741,7 @@
         <div class="avatar-pick-grid avatar-pick-grid-6">
           ${AVATAR_OPTIONS.map((o) => `
           <button type="button" class="avatar-pick-card ${d.avatar === o.id ? 'selected' : ''}" data-action="ob-avatar" data-avatar="${o.id}">
-            <img src="${o.charImg}" alt="${zh ? o.zh : o.en}">
+            <img src="${o.charImg}" alt="${zh ? o.zh : o.en}" decoding="async">
             <div class="avatar-pick-meta">
               <strong style="font-size:12px;">${zh ? o.zh : o.en}</strong>
               ${d.avatar === o.id ? `<span class="img-chip" style="background:var(--cream);color:#070708;">${icon('check', 12)}</span>` : ''}
@@ -4796,7 +4796,7 @@
     } else if (step === 3) {
       body = `
         <div class="ob-strip-img">
-          <img src="./assets-v2/hero-night-city.jpg" alt="">
+          <img src="./assets-v2/hero-night-city.jpg" alt="" decoding="async">
           <div class="ob-strip-text">
             <div class="eyebrow eyebrow-brand">${zh ? '核心目標' : 'CORE PRIORITIES'}</div>
             <div style="font-weight:800;font-size:15px;">${zh ? '揀選 1 至 3 個突破方向' : 'Select 1 to 3 focus areas'}</div>
@@ -4923,7 +4923,7 @@
         : (zh ? '配合每日補水與固定觸發點，大腦好快會適應新節奏。' : 'Pairing hydration cues with fixed triggers locks in your new loop.');
       body = `
         <div class="ob-insight-hero">
-          <img src="./assets-v2/quest-meditation.jpg" alt="">
+          <img src="./assets-v2/quest-meditation.jpg" alt="" decoding="async">
           <div class="ob-insight-hero-txt">
             <div class="eyebrow eyebrow-brand">${zh ? '科學洞察 #1' : 'SCIENCE INSIGHT #1'}</div>
             <h2 class="screen-title" style="font-size:22px;margin-top:2px;">${zh ? '點解需要 66 日？習慣自動化曲線' : 'Why 66 Days? The Habit Curve'}</h2>
@@ -5142,7 +5142,7 @@
       const readMins = Math.max(400, Math.max(15, a.readingMinutes || 10) * 66);
       body = `
         <div class="ob-insight-hero">
-          <img src="./assets-v2/insight-rogue-hero.jpg" alt="">
+          <img src="./assets-v2/insight-rogue-hero.jpg" alt="" decoding="async">
           <div class="ob-insight-hero-txt">
             <div class="eyebrow eyebrow-brand">${zh ? '科學洞察 #2' : 'SCIENCE INSIGHT #2'}</div>
             <h2 class="screen-title" style="font-size:22px;margin-top:2px;">${zh ? '有系統 vs 靠意志力：66 日複利預測' : 'System vs Willpower: 66-Day Forecast'}</h2>
@@ -5199,7 +5199,7 @@
 
       body = `
         <div class="ob-blueprint-hero">
-          <img src="${getCharacterImg(d.avatar)}" alt="">
+          <img src="${getCharacterImg(d.avatar)}" alt="" decoding="async">
           <div class="ob-blueprint-overlay">
             <div class="eyebrow eyebrow-brand">YOUR RATING</div>
             <div class="row-between" style="align-items:flex-end;margin-top:4px;">
@@ -5280,7 +5280,7 @@
             const unitTxt = tgt > 1 ? ` · ${tgt}${zh ? (q.unitZh || '次') : (q.unitEn || '')}` : '';
             return `
               <div class="quest-img-card" style="min-height:88px;">
-                <img class="quest-img-bg" src="${getQuestImage(q)}" alt="" onerror="this.src='./assets-v2/hero-night-city.jpg';this.onerror=null;">
+                <img class="quest-img-bg" src="${getQuestImage(q)}" alt="" onerror="this.src='./assets-v2/hero-night-city.jpg';this.onerror=null;" decoding="async">
                 <div class="quest-grad"></div>
                 <div class="quest-card-inner">
                   <div class="quest-top-row">
@@ -5321,7 +5321,7 @@
     const plan = ui.paywallPlan === 'monthly' ? 'monthly' : 'annual';
     const features = [
       { zh: '每日任務系統、XP 升級與五維能力雷達圖', en: 'Daily quests, XP progression & 5-stat radar' },
-      { zh: '9 大專注與健康工具（卡路里、番茄鐘、書摘、冥想、Focus Lock、飲水、睡眠等）', en: '9 focus & health tools (Calories, Pomodoro, Books, Meditation, Focus Lock, Water, Sleep & more)' },
+      { zh: '11 大工具箱模組（訓練、卡路里、番茄鐘、書摘、冥想、Focus Lock、飲水、睡眠等）', en: '11 Tools Hub modules (Workout, Calories, Pomodoro, Books, Meditation, Focus Lock, Water, Sleep & more)' },
       { zh: 'Hard Mode 鐵血模式與 8 位多階段 Boss 試煉', en: 'Hard Mode discipline rules & 8 multi-phase Boss trials' },
       { zh: `${CARDS.length} 張勵志收藏卡牌、${GEAR_ITEMS.length} 件裝備與 ${ACHIEVEMENTS.length} 項實時成就`, en: `${CARDS.length} collectible cards, ${GEAR_ITEMS.length} gear items & ${ACHIEVEMENTS.length} live achievements` },
       { zh: '本地賽季 14 項獎勵、好友對決與跨裝置同步碼', en: 'Season League (14 rewards), friend duels & sync codes' },
@@ -5331,7 +5331,7 @@
     return `
       <main class="main-content no-nav paywall-wrap">
         <div class="paywall-hero">
-          <img src="./assets-v2/hero-night-city.jpg" alt="Life Reset Pro">
+          <img src="./assets-v2/hero-night-city.jpg" alt="Life Reset Pro" decoding="async" fetchpriority="high">
           <div class="paywall-hero-grad"></div>
           <div class="paywall-hero-top" style="flex-direction:column;align-items:stretch;gap:8px;">
             <div class="row-between">
@@ -5534,7 +5534,7 @@
 
         <!-- Huge DAY Display & Date Nav -->
         <section class="day-hero ${getEquippedWallpaperSrc() ? 'has-wallpaper' : ''}">
-          ${getEquippedWallpaperSrc() ? `<img class="day-hero-wp" src="${getEquippedWallpaperSrc()}" alt=""><div class="day-hero-wp-grad"></div>` : ''}
+          ${getEquippedWallpaperSrc() ? `<img class="day-hero-wp" src="${getEquippedWallpaperSrc()}" alt="" decoding="async" fetchpriority="high"><div class="day-hero-wp-grad"></div>` : ''}
           <div class="day-hero-inner">
           <div class="day-num-row">
             <div style="min-width:0;">
@@ -5569,7 +5569,7 @@
 
         <!-- Slim Motivational Strip -->
         <button class="quote-strip" data-action="open-tool" data-tool="cards">
-          <img src="./assets-v2/hero-night-city.jpg" alt="">
+          <img src="./assets-v2/hero-night-city.jpg" alt="" decoding="async">
           <div class="quote-strip-inner">
             <div style="min-width:0;flex:1;">
               <div class="eyebrow" style="color:${STAT_META[pinned.stat].color};">${STAT_META[pinned.stat].en} · ${zh ? '每日卡牌' : 'DAILY CARD'}</div>
@@ -5610,7 +5610,7 @@
             return `
               <div class="quest-card-wrap ${done ? 'is-done' : ''} ${skipped ? 'is-skipped' : ''}">
                 <div class="quest-img-card ${target > 1 ? 'has-counter' : ''} ${justChecked ? 'just-done-flash' : ''}">
-                  <img class="quest-img-bg" src="${getQuestImage(q)}" alt="" onerror="this.src='./assets-v2/hero-night-city.jpg';this.onerror=null;">
+                  <img class="quest-img-bg" src="${getQuestImage(q)}" alt="" onerror="this.src='./assets-v2/hero-night-city.jpg';this.onerror=null;" decoding="async">
                   <div class="quest-grad"></div>
                   <div class="quest-card-inner">
                     <div class="quest-top-row">
@@ -5682,7 +5682,7 @@
 
         <!-- Workout Shortcut Strip -->
         <button class="workout-strip" data-action="open-workout">
-          <img src="./assets-v2/workout-hero.jpg" alt="">
+          <img src="./assets-v2/workout-hero.jpg" alt="" decoding="async">
           <div class="quote-strip-inner">
             <div class="row-start">
               <span class="tool-icon-box">${icon('dumbbell', 18)}</span>
@@ -5772,7 +5772,7 @@
       </div>
 
       <section class="rating-hero-card">
-        <img class="rating-side-bg" src="./assets-v2/rating-side-character.jpg" alt="">
+        <img class="rating-side-bg" src="./assets-v2/rating-side-character.jpg" alt="" decoding="async" fetchpriority="high">
         <div class="rating-hero-body">
           <div class="lv-cut-block">
             <span class="eyebrow" style="color:#070708;">LV</span>
@@ -5836,7 +5836,7 @@
 
     return `
       <section class="insight-hero">
-        <img src="./assets-v2/insight-rogue-hero.jpg" alt="">
+        <img src="./assets-v2/insight-rogue-hero.jpg" alt="" decoding="async">
         <div class="insight-hero-top row-between">
           <div>
             <div class="eyebrow eyebrow-brand">${zh ? '職業覺醒洞察' : 'CLASS INSIGHT'}</div>
@@ -6054,7 +6054,7 @@
 
     return `
       <section class="char-hero">
-        <img src="${getCharacterImg()}" alt="${escapeHtml(state.profile.name)}">
+        <img src="${getCharacterImg()}" alt="${escapeHtml(state.profile.name)}" decoding="async">
         <div class="char-hero-bottom">
           <div class="row-start" style="gap:6px;margin-bottom:4px;">
             <span class="img-chip" style="background:var(--brand);color:#070708;border:none;">LV.${lv.level}</span>
@@ -6102,7 +6102,7 @@
           const dropCard = b.rewardCardId ? CARDS.find((c) => c.id === b.rewardCardId) : null;
           return `
             <div class="boss-card ${defeated ? 'defeated' : (!ready ? 'locked' : '')} ${isTarget ? 'is-active-target' : ''}">
-              <img class="boss-bg" src="${getBossArt(b)[0]}" style="filter:hue-rotate(${getBossArt(b)[1]}deg) saturate(1.15);" alt="">
+              <img class="boss-bg" src="${getBossArt(b)[0]}" style="filter:hue-rotate(${getBossArt(b)[1]}deg) saturate(1.15);" alt="" decoding="async" loading="lazy">
               <div class="boss-inner">
                 <div class="row-between" style="gap:6px;flex-wrap:wrap;">
                   <div class="row-start" style="gap:6px;">
@@ -6164,7 +6164,7 @@
           return `
             <div class="gear-sq-wrap">
               <button type="button" class="gear-sq rar-${rar} ${unlocked ? '' : 'locked'} ${equipped ? 'equipped' : ''}" data-action="toggle-gear" data-id="${g.id}" ${unlocked ? '' : 'disabled'} title="${escapeHtml(zh ? g.effectZh : g.effectEn)}">
-                <img src="${getGearImage(g.id)}" alt="">
+                <img src="${getGearImage(g.id)}" alt="" decoding="async" loading="lazy">
                 ${equipped ? `<span class="gear-eq-stamp">${icon('check', 12)}</span>` : ''}
                 ${!unlocked ? `<span style="position:relative;z-index:2;color:var(--ink-2);">${icon('lock', 18)}</span>` : ''}
               </button>
@@ -6187,7 +6187,7 @@
       return `
         <button type="button" class="ach-cell ${ok ? `unlocked rar-${rar}` : 'locked'}" data-action="ach-detail" data-id="${ach.id}" aria-label="${escapeHtml(zh ? ach.titleZh : ach.titleEn)}">
           ${ok
-            ? `<img src="${getAchievementImage(ach.id)}" alt="">`
+            ? `<img src="${getAchievementImage(ach.id)}" alt="" decoding="async" loading="lazy">`
             : `${prog.current > 0 ? `<span class="ach-lock-icon">${icon('lock', 15)}</span><span class="ach-mini-bar"><span style="width:${prog.pct}%"></span></span>` : `<span class="ach-q-mark">?</span>`}`}
         </button>
       `;
@@ -6532,7 +6532,7 @@
 
         ${isFriendsTab ? renderFriendsChallengesView() : `
         <section class="season-hero">
-          <img class="season-hero-bg" src="./assets-v2/season-gold.jpg" alt="Season division crest" onerror="this.style.display='none'">
+          <img class="season-hero-bg" src="./assets-v2/season-gold.jpg" alt="Season division crest" onerror="this.style.display='none'" decoding="async" fetchpriority="high">
           <div class="season-hero-scrim"></div>
           <div class="season-hero-inner">
             <div class="row-between">
@@ -6606,7 +6606,7 @@
             ${nextUnclaimed ? `
               <div class="row-between" style="gap:10px;">
                 <div class="row-start" style="min-width:0;flex:1;gap:10px;">
-                  <img class="next-reward-thumb" src="${nextUnclaimed.art}" alt="" onerror="this.src='./assets-v2/season-badge.jpg';this.onerror=null;">
+                  <img class="next-reward-thumb" src="${nextUnclaimed.art}" alt="" onerror="this.src='./assets-v2/season-badge.jpg';this.onerror=null;" decoding="async" loading="lazy">
                   <div style="min-width:0;">
                     <div class="eyebrow eyebrow-gold">${zh ? '下一個獎勵目標' : 'NEXT REWARD TARGET'} · ${typeLabel(nextUnclaimed.type)}</div>
                     <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${zh ? nextUnclaimed.titleZh : nextUnclaimed.titleEn}</div>
@@ -6640,7 +6640,7 @@
               return `
                 <div class="season-reward-card ${eligible ? 'eligible' : 'locked'} ${isEquipped ? 'equipped' : ''}">
                   <div class="season-reward-art">
-                    <img src="${sr.art}" alt="" onerror="this.src='./assets-v2/season-badge.jpg';this.onerror=null;">
+                    <img src="${sr.art}" alt="" onerror="this.src='./assets-v2/season-badge.jpg';this.onerror=null;" decoding="async" loading="lazy">
                     <span class="img-chip" style="position:absolute;top:6px;left:6px;font-size:9px;padding:2px 6px;">${typeLabel(sr.type)}</span>
                     ${!eligible ? `<span class="img-chip" style="position:absolute;top:6px;right:6px;">${icon('lock', 12)}</span>` : ''}
                   </div>
@@ -6672,7 +6672,7 @@
               <div class="lb-row ${row.isYou ? 'lb-row-you' : ''}">
                 <div class="row-start" style="min-width:0;flex:1;">
                   <strong class="lb-rank-num" style="color:var(--up);">${idx + 1}</strong>
-                  <img class="lb-avatar ${row.isYou ? frameCls : ''}" src="${getAvatarImg(avGender)}" alt="">
+                  <img class="lb-avatar ${row.isYou ? frameCls : ''}" src="${getAvatarImg(avGender)}" alt="" decoding="async" loading="lazy">
                   <div style="min-width:0;">
                     <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(row.name)}</div>
                     <div class="row-start muted-text" style="gap:5px;font-size:11px;flex-wrap:wrap;">
@@ -6748,7 +6748,7 @@
       </div>
 
       <section class="card card-stack" style="text-align:center;padding:20px 16px;">
-        <img class="profile-avatar-lg ${getEquippedFrameClass()}" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}">
+        <img class="profile-avatar-lg ${getEquippedFrameClass()}" src="${getAvatarImg()}" alt="${escapeHtml(state.profile.name)}" decoding="async">
         <h2 class="screen-title" style="font-size:24px;margin-top:4px;">${escapeHtml(state.profile.name)}</h2>
         ${getEquippedTitleText() ? `<div style="display:flex;justify-content:center;"><span class="badge-pill badge-gold">${icon('crown', 12)} ${escapeHtml(getEquippedTitleText())}</span></div>` : ''}
         <div class="chip-row" style="justify-content:center;">
@@ -6758,8 +6758,8 @@
           ${equippedFrame ? `<span class="badge-pill">${icon('shield', 11)} ${escapeHtml(zh ? equippedFrame.titleZh : equippedFrame.titleEn)}</span>` : ''}
         </div>
         <div class="muted-text">${zh ? `目標起床 ${state.profile.wakeTime || '07:00'} · 強度 ${{steady:'穩健',balanced:'標準',intense:'硬派'}[state.profile.intensity] || state.profile.intensity}` : `Wake ${state.profile.wakeTime || '07:00'} · ${state.profile.intensity}`}</div>
-        <div class="segmented" style="margin-top:6px;">
-          ${AVATAR_OPTIONS.map((o) => `<button type="button" class="avatar-thumb ${gender === o.id ? 'active' : ''}" data-action="toggle-avatar" data-avatar="${o.id}" aria-label="${zh ? o.zh : o.en}"><img src="${o.img}" alt=""><span>${zh ? o.zh : o.en}</span></button>`).join('')}
+        <div class="avatar-picker-grid-3" style="margin-top:6px;">
+          ${AVATAR_OPTIONS.map((o) => `<button type="button" class="avatar-thumb ${gender === o.id ? 'active' : ''}" data-action="toggle-avatar" data-avatar="${o.id}" aria-label="${zh ? o.zh : o.en}"><img src="${o.img}" alt="" loading="lazy" decoding="async"><span>${zh ? o.zh : o.en}</span></button>`).join('')}
         </div>
       </section>
 
@@ -6809,8 +6809,8 @@
         <div class="row-between" style="flex-wrap:wrap;gap:8px;">
           <div class="row-start" style="min-width:0;">
             <div class="avatar-stack">
-              <img src="${getAvatarImg('male')}" alt="">
-              <img src="${getAvatarImg('female')}" alt="">
+              <img src="${getAvatarImg('male')}" alt="" decoding="async" loading="lazy">
+              <img src="${getAvatarImg('female')}" alt="" decoding="async" loading="lazy">
             </div>
             <div style="min-width:0;">
               <div class="eyebrow eyebrow-brand">${zh ? '好友連勝圈與共享紀錄' : 'FRIEND CIRCLE & SHARED STREAK'}</div>
@@ -6839,7 +6839,7 @@
               <div class="friend-row-card">
                 <div class="row-between" style="gap:8px;">
                   <div class="row-start" style="min-width:0;flex:1;">
-                    <img class="lb-avatar" src="${getAvatarImg(idx % 2 === 0 ? 'female' : 'male')}" alt="">
+                    <img class="lb-avatar" src="${getAvatarImg(idx % 2 === 0 ? 'female' : 'male')}" alt="" decoding="async" loading="lazy">
                     <div style="min-width:0;">
                       <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(f.name)}</div>
                       <div class="muted-text" style="font-size:11px;">${escapeHtml(zh ? fCls.nameZh : fCls.nameEn)} · LV.${Number(f.level) || 1} · ${Number(f.xp) || 0} XP</div>
@@ -6929,7 +6929,7 @@
       <main class="main-content">
         ${timers.workout.active ? renderActiveWorkoutPanel() : `
           <section class="wk-hero">
-            <img class="wk-hero-bg" src="./assets-v2/workout-hero.jpg" alt="">
+            <img class="wk-hero-bg" src="./assets-v2/workout-hero.jpg" alt="" decoding="async" fetchpriority="high">
             <div class="wk-hero-inner">
               <div class="row-start" style="flex-wrap:wrap;gap:6px;">
                 <span class="img-chip">${icon('clock', 12)} 20 MIN</span>
@@ -7001,7 +7001,7 @@
           </div>
 
           <button class="workout-strip" data-action="set-subview" data-sub="builder">
-            <img src="./assets-v2/workout.jpg" alt="">
+            <img src="./assets-v2/workout.jpg" alt="" decoding="async" loading="lazy">
             <div class="quote-strip-inner">
               <div class="row-start">
                 <span class="tool-icon-box">${icon('layers', 17)}</span>
@@ -7279,7 +7279,7 @@
         <div class="tools-img-grid">
           ${tiles.map((tl) => `
             <button class="tool-img-tile" data-action="open-tool" data-tool="${tl.id}">
-              <img src="${tl.img}" alt="">
+              <img src="${tl.img}" alt="" decoding="async" loading="lazy">
               <div class="tool-img-inner">
                 <div class="tool-icon-box">${icon(tl.icon, 16)}</div>
                 <div>
@@ -7516,7 +7516,7 @@
           <input id="cal-photo" class="sr-only-input" type="file" accept="image/*" capture="environment" data-photo-target="calorie">
         </label>
         ${ui.caloriePhotoPreview ? `
-          <img class="photo-preview" src="${ui.caloriePhotoPreview}" alt="Meal preview">
+          <img class="photo-preview" src="${ui.caloriePhotoPreview}" alt="Meal preview" decoding="async" loading="lazy">
           <button type="button" class="btn btn-sm" data-action="cal-ai-analyze" ${ui.calorieAiLoading ? 'disabled' : ''}>
             ${icon('sparkles', 14)} ${ui.calorieAiLoading ? (zh ? 'AI 分析中…' : 'Analyzing…') : (zh ? '用 Gemini Vision 重新辨識' : 'Analyze with Gemini Vision')}
           </button>
@@ -7549,7 +7549,7 @@
               </div>
               <button class="icon-btn sm" data-action="cal-delete" data-id="${e.id}" aria-label="${t('delete')}">${icon('trash', 15)}</button>
             </div>
-            ${e.photoDataUrl ? `<img class="photo-preview" src="${e.photoDataUrl}" alt="Meal photo">` : ''}
+            ${e.photoDataUrl ? `<img class="photo-preview" src="${e.photoDataUrl}" alt="Meal photo" decoding="async" loading="lazy">` : ''}
           </div>
         `).join('') || `<span class="muted-text">${t('noData')}</span>`}
       </div>
@@ -7568,7 +7568,7 @@
 
     return `
       ${renderToolHeader(zh ? '專注番茄鐘' : 'Focus Pomodoro')}
-      <div class="tool-hero-strip"><img src="./assets-v2/quest-focus-study.jpg" alt=""><div class="ths-label">${zh ? '入定 · 一次只做一件事' : 'One task. Full focus.'}</div></div>
+      <div class="tool-hero-strip"><img src="./assets-v2/quest-focus-study.jpg" alt="" decoding="async"><div class="ths-label">${zh ? '入定 · 一次只做一件事' : 'One task. Full focus.'}</div></div>
       <div class="card card-hero card-stack" style="text-align:center;padding:22px 16px;">
         <div><span class="badge-pill badge-accent">${p.mode === 'work' ? (zh ? '深度工作 WORK' : 'FOCUS WORK') : (zh ? '短暫休息 BREAK' : 'BREAK')}</span></div>
         <div class="timer-ring-wrap">
@@ -7660,7 +7660,7 @@
 
       <article class="card card-stack" style="padding:0;overflow:hidden;">
         <div style="position:relative;height:126px;">
-          <img src="./assets-v2/quest-reading.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.6;">
+          <img src="./assets-v2/quest-reading.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.6;" decoding="async">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,var(--card) 5%,rgba(7,7,8,0.35));"></div>
           <div style="position:absolute;left:14px;right:14px;bottom:10px;gap:6px;" class="row-between">
             <div class="row-start" style="gap:6px;">
@@ -7742,7 +7742,7 @@
       </div>
 
       <div class="med-hero-card" data-ambient-active="${medAmbient.active ? '1' : '0'}" data-ambient-layer="${escapeHtml(m.ambientId)}">
-        <img class="med-hero-bg" src="./assets-v2/meditation.jpg" alt="">
+        <img class="med-hero-bg" src="./assets-v2/meditation.jpg" alt="" decoding="async" fetchpriority="high">
         <div class="med-hero-inner">
           <div class="med-cue-banner">
             <div class="row-between" style="font-size:10px;font-weight:800;color:var(--gold);">
@@ -7937,7 +7937,7 @@
     const logs = (state.tools.focusLockLogs || []).slice(-5).reverse();
     return `
       ${renderToolHeader(zh ? '專注鎖定 Focus Lock' : 'Focus Lock')}
-      <div class="tool-hero-strip"><img src="./assets-v2/insight-rogue-hero.jpg" alt="" style="object-position:center 30%;"><div class="ths-label">${zh ? '鎖定干擾，守住承諾' : 'Lock out distraction'}</div></div>
+      <div class="tool-hero-strip"><img src="./assets-v2/insight-rogue-hero.jpg" alt="" style="object-position:center 30%;" decoding="async"><div class="ths-label">${zh ? '鎖定干擾，守住承諾' : 'Lock out distraction'}</div></div>
       <div class="card card-stack">
         <span class="badge-pill badge-warn">${icon('shield', 13)} ${zh ? 'Fullscreen + WakeLock + 離開偵測' : 'Fullscreen + WakeLock + Leave Log'}</span>
         <p class="muted-text" style="margin:0;color:var(--ink-2);">${zh ? '啟動後會請求全螢幕與螢幕常亮，並以 visibilitychange 記錄切出畫面次數；完成 ≥5 分鐘始會發放 XP（含冷卻防刷保護）。瀏覽器仍無法系統級封鎖其他 App。' : 'Requests Fullscreen + WakeLock and logs tab/app switches via visibilitychange. Sessions ≥5 min earn XP (with anti-farm cooldown). Browsers cannot block OS apps.'}</p>
@@ -7974,7 +7974,7 @@
     if (!fl.active) return '';
     return `
       <div class="focus-lock-overlay" role="dialog" aria-modal="true" aria-label="Focus Lock">
-        <img class="focus-lock-bg" src="${getCharacterImg()}" alt="">
+        <img class="focus-lock-bg" src="${getCharacterImg()}" alt="" decoding="async">
         <div class="focus-lock-grad"></div>
         <div class="card-stack" style="gap:10px;align-items:center;">
           <div class="chip-row" style="justify-content:center;">
@@ -8019,7 +8019,7 @@
 
     return `
       ${renderToolHeader(zh ? '運動次數計數器' : 'Workout Counter')}
-      <div class="tool-hero-strip"><img src="./assets-v2/quest-pushup.jpg" alt=""><div class="ths-label">${zh ? '每一吓都計數' : 'Every rep counts'}</div></div>
+      <div class="tool-hero-strip"><img src="./assets-v2/quest-pushup.jpg" alt="" decoding="async"><div class="ths-label">${zh ? '每一下都計數' : 'Every rep counts'}</div></div>
       <div class="card card-hero card-stack" style="text-align:center;">
         <div class="field" style="text-align:left;">
           <label class="field-label" for="cnt-ex">${zh ? '動作項目' : 'Exercise'}</label>
@@ -8160,7 +8160,7 @@
           <span>${zh ? '點擊附上相片（最多 4 張，本地壓縮儲存）' : 'Tap to attach photos (up to 4, compressed)'}</span>
           <input id="jr-photo" class="sr-only-input" type="file" accept="image/*" multiple data-photo-target="journal">
         </label>
-        ${(() => { const ph = (ui.journalPhotos && ui.journalPhotos.length) ? ui.journalPhotos : (editing ? (editing.photos && editing.photos.length ? editing.photos : (editing.photoDataUrl ? [editing.photoDataUrl] : [])) : []); return ph.length ? `<div class="journal-photo-grid">${ph.map((src, i) => `<div class="journal-photo-cell"><img src="${src}" alt="Journal photo ${i + 1}"><button type="button" class="journal-photo-remove" data-action="jr-remove-photo" data-idx="${i}" aria-label="Remove photo">${icon('x', 12)}</button></div>`).join('')}</div>` : ''; })()}
+        ${(() => { const ph = (ui.journalPhotos && ui.journalPhotos.length) ? ui.journalPhotos : (editing ? (editing.photos && editing.photos.length ? editing.photos : (editing.photoDataUrl ? [editing.photoDataUrl] : [])) : []); return ph.length ? `<div class="journal-photo-grid">${ph.map((src, i) => `<div class="journal-photo-cell"><img src="${src}" alt="Journal photo ${i + 1}" decoding="async" loading="lazy"><button type="button" class="journal-photo-remove" data-action="jr-remove-photo" data-idx="${i}" aria-label="Remove photo">${icon('x', 12)}</button></div>`).join('')}</div>` : ''; })()}
         <button type="submit" class="cta-primary">${editing ? t('save') : (zh ? '發佈日記 (+30 XP)' : 'Publish Entry (+30 XP)')}</button>
       </form>
 
@@ -8185,10 +8185,10 @@
           return `
             <article class="card journal-card">
               ${(j.photos && j.photos.length > 1)
-                ? `<div class="journal-photo-grid cover">${j.photos.slice(0, 4).map((src) => `<div class="journal-photo-cell"><img src="${src}" alt="Journal attachment"></div>`).join('')}</div>`
+                ? `<div class="journal-photo-grid cover">${j.photos.slice(0, 4).map((src) => `<div class="journal-photo-cell"><img src="${src}" alt="Journal attachment" decoding="async" loading="lazy"></div>`).join('')}</div>`
                 : (j.photoDataUrl
-                  ? `<img class="journal-cover" src="${j.photoDataUrl}" alt="Journal attachment">`
-                  : `<img class="journal-cover strip" src="${mObj.art}" alt="">`)}
+                  ? `<img class="journal-cover" src="${j.photoDataUrl}" alt="Journal attachment" decoding="async" loading="lazy">`
+                  : `<img class="journal-cover strip" src="${mObj.art}" alt="" decoding="async" loading="lazy">`)}
               <div class="journal-body">
                 <div class="row-between">
                   <div class="row-start">
@@ -8232,7 +8232,7 @@
       ${renderToolHeader(t('cardsTitle'))}
       <div class="tarot-stage">
         <div class="tarot-card rar-${pinned.rarity} ${ui.cardFlipping ? 'flipping' : ''}" data-action="flip-tarot-preview">
-          <img class="tarot-card-bg" src="${(pinned.rarity === 'epic' || pinned.rarity === 'legendary') ? getCardArt(pinned) : (getEquippedWallpaperSrc() || getCardArt(pinned))}" alt="">
+          <img class="tarot-card-bg" src="${(pinned.rarity === 'epic' || pinned.rarity === 'legendary') ? getCardArt(pinned) : (getEquippedWallpaperSrc() || getCardArt(pinned))}" alt="" decoding="async" fetchpriority="high">
           <div class="row-between">
             <span class="img-chip" style="color:${STAT_META[pinned.stat].color};">${statIcon(pinned.stat, 13)} ${STAT_META[pinned.stat].en} · ${pinned.rarity.toUpperCase()}</span>
             <span class="img-chip">${collected.size}/${CARDS.length}</span>
@@ -8292,7 +8292,7 @@
                 <span class="eyebrow" style="color:${STAT_META[c.stat].color};font-size:10px;">${STAT_META[c.stat].short}</span>
                 <span class="muted-text" style="font-size:9px;text-transform:uppercase;color:${rarColors[c.rarity]};">${c.rarity}</span>
               </div>
-              <img class="card-art-thumb rar-thumb-${c.rarity}" src="${getCardArt(c)}" alt="" style="${own ? '' : 'filter:grayscale(1) brightness(0.45);'}">
+              <img class="card-art-thumb rar-thumb-${c.rarity}" src="${getCardArt(c)}" alt="" style="${own ? '' : 'filter:grayscale(1) brightness(0.45);'}" decoding="async" loading="lazy">
               <div style="font-weight:800;font-size:12px;line-height:1.25;">${own ? escapeHtml(zh ? c.titleZh : c.titleEn) : '?'}</div>
               ${own
                 ? `<button class="btn btn-sm ${isPin ? 'btn-cream' : ''}" style="min-height:32px;padding:4px 8px;font-size:11px;" data-action="pin-card" data-id="${c.id}">${isPin ? (zh ? '已置頂' : 'Pinned') : (zh ? '置頂' : 'Pin')}</button>`
@@ -8519,10 +8519,13 @@
 
       <div class="eyebrow">${zh ? '角色與健康基線' : 'PROFILE & BASELINE'}</div>
       <form id="settings-profile-form" class="settings-group">
-        <div class="settings-row">
-          <div class="row-start"><img class="top-avatar-img" src="${getAvatarImg()}" alt=""><span style="font-weight:700;">${zh ? '角色外觀' : 'Avatar'}</span></div>
-          <div class="segmented" style="width:150px;">
-            ${AVATAR_OPTIONS.map((o) => `<button type="button" class="avatar-thumb sm ${gender === o.id ? 'active' : ''}" data-action="toggle-avatar" data-avatar="${o.id}" aria-label="${zh ? o.zh : o.en}"><img src="${o.img}" alt=""></button>`).join('')}
+        <div class="settings-row settings-avatar-row">
+          <div class="row-between">
+            <div class="row-start"><img class="top-avatar-img" src="${getAvatarImg()}" alt="" decoding="async"><span style="font-weight:700;">${zh ? '角色外觀' : 'Avatar'}</span></div>
+            <span class="muted-text" style="font-size:12px;">${escapeHtml(zh ? (AVATAR_OPTIONS.find((o) => o.id === gender) || AVATAR_OPTIONS[0]).zh : (AVATAR_OPTIONS.find((o) => o.id === gender) || AVATAR_OPTIONS[0]).en)}</span>
+          </div>
+          <div class="avatar-picker-row-6">
+            ${AVATAR_OPTIONS.map((o) => `<button type="button" class="avatar-thumb sm ${gender === o.id ? 'active' : ''}" data-action="toggle-avatar" data-avatar="${o.id}" aria-label="${zh ? o.zh : o.en}"><img src="${o.img}" alt="" loading="lazy" decoding="async"></button>`).join('')}
           </div>
         </div>
         <div class="settings-row">
@@ -8541,7 +8544,7 @@
         </div>
         <div class="settings-row">
           <label class="field-label" for="set-steps" style="width:92px;">${zh ? '步數基線' : 'Steps'}</label>
-          <input id="set-steps" class="input flex-1" type="number" name="steps" value="${state.profile.healthBaseline.steps}" style="min-height:38px;">
+          <input id="set-steps" class="input flex-1" type="number" name="steps" value="${hb.steps}" style="min-height:38px;">
         </div>
         <div class="settings-row">
           <label class="field-label" for="set-sleep" style="width:92px;">${zh ? '睡眠 (h)' : 'Sleep (h)'}</label>
@@ -8686,7 +8689,7 @@
             <div class="row-start">${icon('refresh', 17)}<strong style="font-size:14px;">${zh ? '壓縮 Base64 同步碼' : 'Compressed Base64 Sync Code'}</strong></div>
             <button type="button" class="btn btn-sm btn-cream" data-action="gen-sync-code">${zh ? '產生同步碼' : 'Generate'}</button>
           </div>
-          <div class="muted-text">${zh ? '安全與體積說明：同步碼已排除本機 Gemini API Key 同餐食／日記相片，完整保留任務、XP、訓練、卡牌、筆記同賽季進度。' : 'Excludes Gemini API key and meal/journal photos to stay compact; syncs quests, XP, workouts, cards, notes & season data.'}</div>
+          <div class="muted-text">${zh ? '安全與體積說明：同步碼已排除本機 Gemini API Key、餐食／日記相片與語音筆記，完整保留任務、XP、訓練、卡牌、筆記同賽季進度。' : 'Excludes Gemini API key, meal/journal photos & voice notes to stay compact; syncs quests, XP, workouts, cards, notes & season data.'}</div>
           ${ui.exportedSyncCode ? `
             <div class="mono-box" style="max-height:92px;overflow-y:auto;">${escapeHtml(ui.exportedSyncCode)}</div>
             <div class="row-between">
@@ -8726,9 +8729,9 @@
       </div>
 
       <div class="card card-stack">
-        <div class="eyebrow">${zh ? 'INSTALL & LIMITATIONS' : 'INSTALL & LIMITATIONS'}</div>
+        <div class="eyebrow">${zh ? '安裝與技術限制' : 'INSTALL & LIMITATIONS'}</div>
         <p class="sub-text" style="margin:0;"><strong>${zh ? '安裝到 iPhone 主畫面：' : 'Add to Home Screen:'}</strong> ${zh ? '用 Safari 打開此頁 → 點底部「分享」 → 選擇「加入主畫面」即可全螢幕離線使用。' : 'Open in Safari → Share → Add to Home Screen for standalone offline use.'}</p>
-        <p class="muted-text" style="margin:0;"><strong>${zh ? '技術限制說明：' : 'Native Limitations:'}</strong> ${zh ? '純靜態 PWA 無法提供 iOS 桌面 Widget、直接讀取 Apple Health、系統級封鎖其他 App 或全球雲端伺服器；本應用以手動健康基線、全螢幕 Focus Lock、本地賽季及邀請碼交換替代。' : 'Static PWAs cannot provide iOS widgets, direct Apple Health reads, OS-wide app blocking, or a global backend. Replaced with manual baselines, Focus Lock, and local invite codes.'}</p>
+        <p class="muted-text" style="margin:0;"><strong>${zh ? '技術限制說明：' : 'Native Limitations:'}</strong> ${zh ? '純靜態 PWA 無法提供 iOS 桌面 Widget、直接讀取 Apple Health、系統級封鎖其他 App 或全球雲端伺服器；本應用以手動基線／Apple Health XML 匯入、全螢幕 Focus Lock、本地賽季、邀請碼與跨裝置同步碼替代。' : 'Static PWAs cannot provide iOS widgets, direct Apple Health reads, OS-wide app blocking, or a global backend. Replaced with manual baselines / Apple Health XML import, Focus Lock, local seasons, invite codes, and sync codes.'}</p>
       </div>
     `;
   }
