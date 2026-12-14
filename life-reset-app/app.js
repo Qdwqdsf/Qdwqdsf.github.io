@@ -8,7 +8,9 @@
    * 1. CONSTANTS & I18N
    * ========================================================================= */
   const STORAGE_KEY = 'lifeResetV1';
+  const GEMINI_KEY_STORAGE = 'lifeResetGeminiKey';
   const PROGRAM_DAYS = 66;
+  const TARGET_70_DAYS = Math.ceil(PROGRAM_DAYS * 0.7); // 47 days >= 70%
   const NORMAL_SKIP_PENALTY = 15;
   const HARD_SKIP_PENALTY = 30;
   const PERFECT_DAY_BONUS = 50;
@@ -575,13 +577,25 @@
           focusLevel: 3,
           confidenceLevel: 3,
           disciplineLevel: 3,
-          lifestyle: 'student'
+          lifestyle: 'student',
+          sleepQuality: 'fair',
+          exerciseStyle: 'light',
+          biggestBlocker: 'phone'
         },
         healthBaseline: {
           steps: 5500,
           sleepHours: 7,
-          workoutsPerWeek: 2
+          workoutsPerWeek: 2,
+          source: 'manual',
+          importedAt: null,
+          dataDateRange: ''
         }
+      },
+      paywallUnlocked: false,
+      subscription: {
+        plan: 'annual',
+        unlockedAt: null,
+        mode: 'personal-free'
       },
       programStartDate: today,
       selectedDate: today,
@@ -616,7 +630,9 @@
         customBooks: [],
         focusSessions: 0,
         meditationSessions: 0,
-        counterLogs: [] // { id, date, exercise, reps }
+        counterLogs: [], // { id, date, exercise, reps }
+        focusLockLogs: [],
+        focusLockLastXpAt: 0
       },
       journal: [], // { id, date, title, mood, text, photoDataUrl, createdAt }
       cards: {
@@ -629,7 +645,9 @@
         hardMode: false,
         reminderEnabled: false,
         reminderTime: '21:00',
-        lastReminderSentDate: null
+        lastReminderSentDate: null,
+        soundEnabled: true,
+        hapticsEnabled: true
       },
       hardMode: {
         skipDaysUsed: 0,
@@ -669,13 +687,24 @@
     cardFlipping: false,
     selectedBookId: null,
     friendCodeInput: '',
-    exportedInviteCode: ''
+    exportedInviteCode: '',
+    showPaywall: false,
+    paywallPlan: 'annual',
+    calorieDraft: { name: '', kcal: '', p: '15', c: '30', f: '10', source: 'manual' },
+    calorieAiLoading: false,
+    calorieAiStatus: '',
+    calorieAiError: false,
+    healthImportStatus: '',
+    healthImportError: false,
+    exportedSyncCode: '',
+    syncCodeInput: '',
+    pendingSyncState: null
   };
 
   const timers = {
     pomodoro: { running: false, mode: 'work', workMin: 25, breakMin: 5, remainingSec: 1500 },
     meditation: { running: false, patternId: 'box', durationMin: 3, remainingSec: 180, voice: false, phaseIdx: 0, phaseSecLeft: 4 },
-    focusLock: { active: false, pledge: '', durationMin: 15, remainingSec: 900, exitConfirm: false },
+    focusLock: { active: false, pledge: '', durationMin: 15, remainingSec: 900, elapsedSec: 0, startedAt: 0, leaveCount: 0, leaveEvents: [], warnBanner: false, exitConfirm: false },
     counter: { exerciseId: 'ex_pushup', count: 0, target: 25 },
     workout: {
       active: false,
@@ -701,12 +730,53 @@
     return out;
   }
 
+  function getGeminiApiKey() {
+    try {
+      return String(localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setGeminiApiKey(key) {
+    try {
+      const cleaned = String(key || '').trim();
+      if (cleaned) localStorage.setItem(GEMINI_KEY_STORAGE, cleaned);
+      else localStorage.removeItem(GEMINI_KEY_STORAGE);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function sanitizeStateForExport(st, opts = {}) {
+    const stripPhotos = Boolean(opts && opts.stripPhotos);
+    const clone = JSON.parse(JSON.stringify(st || {}));
+    if (clone.settings && 'geminiApiKey' in clone.settings) {
+      delete clone.settings.geminiApiKey;
+    }
+    if (stripPhotos) {
+      if (clone.tools && Array.isArray(clone.tools.calorieEntries)) {
+        clone.tools.calorieEntries = clone.tools.calorieEntries.map((e) => Object.assign({}, e, { photoDataUrl: '' }));
+      }
+      if (Array.isArray(clone.journal)) {
+        clone.journal = clone.journal.map((j) => Object.assign({}, j, { photoDataUrl: '' }));
+      }
+    }
+    return clone;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createEmptyState();
       const parsed = JSON.parse(raw);
-      return deepMerge(createEmptyState(), parsed);
+      const merged = deepMerge(createEmptyState(), parsed);
+      // Backward compatibility: existing onboarded v2 users are already unlocked
+      if (merged.onboarded && parsed.paywallUnlocked === undefined) {
+        merged.paywallUnlocked = true;
+      }
+      return merged;
     } catch (e) {
       return createEmptyState();
     }
@@ -884,6 +954,68 @@
     return Object.keys(state.dayLogs).filter((d) => isQualifyingDay(d)).length;
   }
 
+  function getProgram70Progress() {
+    const start = state.programStartDate || todayStr();
+    const end = addDays(start, PROGRAM_DAYS - 1);
+    const qualifyingDays = Object.keys(state.dayLogs || {}).filter((d) => d >= start && d <= end && isQualifyingDay(d)).length;
+    const pct = clamp(Math.round((qualifyingDays / PROGRAM_DAYS) * 100), 0, 100);
+    const exactPct = clamp(Math.round((qualifyingDays / PROGRAM_DAYS) * 1000) / 10, 0, 100);
+    const daysLeftFor70 = Math.max(0, TARGET_70_DAYS - qualifyingDays);
+    const reached70 = qualifyingDays >= TARGET_70_DAYS;
+    const progDay = getProgramDay();
+    const remainingProgramDays = Math.max(0, PROGRAM_DAYS - progDay);
+    return {
+      qualifyingDays,
+      targetDays: TARGET_70_DAYS,
+      pct,
+      exactPct,
+      daysLeftFor70,
+      reached70,
+      remainingProgramDays
+    };
+  }
+
+  function renderSeventyTrackerCard(compact = false) {
+    const zh = isZh();
+    const p = getProgram70Progress();
+    const statusText = p.reached70
+      ? (zh ? '已達成 70% 門檻！繼續保持至 Day 66。' : '70% threshold reached! Keep going to Day 66.')
+      : (zh ? `距 70% 門檻仲差 ${p.daysLeftFor70} 日（${p.qualifyingDays}/${p.targetDays} 日達標）` : `${p.daysLeftFor70} day(s) left to 70% (${p.qualifyingDays}/${p.targetDays} days)`);
+
+    return `
+      <section class="seventy-card">
+        <div class="row-between">
+          <div class="row-start">
+            <span style="color:var(--gold);display:inline-flex;">${icon('trophy', 16)}</span>
+            <div>
+              <div class="eyebrow eyebrow-gold">${zh ? '70% 達標追蹤 · 66 日挑戰' : '70% CHALLENGE TRACKER'}</div>
+              <div style="font-weight:800;font-size:13px;margin-top:2px;">${statusText}</div>
+            </div>
+          </div>
+          <span class="badge-pill ${p.reached70 ? 'badge-success' : 'badge-gold'}">${p.exactPct}%</span>
+        </div>
+        <div style="padding-top:12px;">
+          <div class="seventy-bar-wrap">
+            <div class="seventy-bar-fill" style="width:${p.pct}%;"></div>
+            <div class="seventy-marker"><span class="seventy-marker-label">70%</span></div>
+          </div>
+        </div>
+        <div class="row-between muted-text" style="font-size:11px;">
+          <span>${zh ? `已達標 ${p.qualifyingDays} / 66 日（每日 ≥2 項）` : `${p.qualifyingDays} / 66 qualifying days (≥2 quests/day)`}</span>
+          <span>${p.reached70 ? (zh ? '已達標' : 'QUALIFIED') : (zh ? `目標 ${p.targetDays} 日` : `Goal ${p.targetDays}D`)}</span>
+        </div>
+        ${!compact ? `
+          <div class="chip-row" style="margin-top:2px;">
+            <span class="badge-pill">${zh ? `已達標 ${p.qualifyingDays} 日` : `${p.qualifyingDays}D Done`}</span>
+            <span class="badge-pill badge-gold">${zh ? `距 70% 差 ${p.daysLeftFor70} 日` : `${p.daysLeftFor70}D to 70%`}</span>
+            <span class="badge-pill">${zh ? `餘下 ${p.remainingProgramDays} 日` : `${p.remainingProgramDays}D Left`}</span>
+            <button type="button" class="btn btn-sm" style="margin-left:auto;min-height:30px;padding:4px 10px;" data-action="open-paywall">${zh ? '查看規則' : 'Rules'}</button>
+          </div>
+        ` : ''}
+      </section>
+    `;
+  }
+
   function grantXp(xpDelta, statKey, statDelta) {
     const prevLv = getLevelInfo(state.totalXp).level;
     state.totalXp = Math.max(0, state.totalXp + xpDelta);
@@ -953,10 +1085,13 @@
     render();
 
     if (newLv > prevLv) {
+      playSfx('levelup');
       openLevelUpModal(newLv, perfectTriggered);
     } else if (perfectTriggered) {
+      playSfx('perfect');
       openPerfectDayModal();
     } else {
+      playSfx('quest');
       spawnFloatingXp(quest.xp);
       showToast(`+${quest.xp} XP · ${STAT_META[quest.stat].en} +${quest.statXp}`);
     }
@@ -988,6 +1123,7 @@
     state.totalXp = Math.max(0, state.totalXp - penalty);
     log.xpNet = (log.xpNet || 0) - penalty;
     saveState();
+    playSfx('skip');
     render();
     showToast(isZh() ? `已跳過任務 (-${penalty} XP)` : `Quest skipped (-${penalty} XP)`);
   }
@@ -1120,14 +1256,24 @@
    * 6. ONBOARDING PROGRAM GENERATOR & DEMO SEEDER
    * ========================================================================= */
   function computeOnboardingAssessment(draft) {
-    const ans = draft.answers;
+    const ans = draft.answers || {};
     const cls = CLASSES.find((c) => c.id === draft.classId) || CLASSES[0];
+    const sq = ans.sleepQuality || 'fair';
+    const exStyle = ans.exerciseStyle || 'light';
+    const blocker = ans.biggestBlocker || 'phone';
+
+    const sqMod = sq === 'good' ? { d: 4, f: 2 } : (sq === 'poor' ? { d: -3, f: -2 } : { d: 0, f: 0 });
+    const exMod = (exStyle === 'gym' || exStyle === 'cardio') ? 4 : (exStyle === 'none' ? -2 : 1);
+    const blkMod = blocker === 'phone' ? { f: -2, d: 0 }
+      : (blocker === 'procrastination' ? { f: 0, d: -2 }
+      : (blocker === 'fatigue' ? { f: -1, d: -2 } : { f: 0, d: 0 }));
+
     const base = {
-      wisdom: clamp(22 + Math.round(ans.readingMinutes * 0.45) + cls.bonus.wisdom, 18, 55),
-      confidence: clamp(20 + ans.confidenceLevel * 4 + cls.bonus.confidence, 18, 55),
-      strength: clamp(20 + ans.exercisePerWeek * 4 + cls.bonus.strength, 18, 55),
-      discipline: clamp(18 + ans.disciplineLevel * 4 + (ans.sleepHours >= 7 ? 5 : 0) - Math.max(0, ans.screenHours - 4) * 2 + cls.bonus.discipline, 16, 55),
-      focus: clamp(18 + ans.focusLevel * 4 - Math.max(0, ans.screenHours - 3) * 2 + cls.bonus.focus, 16, 55)
+      wisdom: clamp(22 + Math.round((ans.readingMinutes || 10) * 0.45) + cls.bonus.wisdom, 18, 55),
+      confidence: clamp(20 + (ans.confidenceLevel || 3) * 4 + cls.bonus.confidence, 18, 55),
+      strength: clamp(20 + (ans.exercisePerWeek || 2) * 4 + exMod + cls.bonus.strength, 18, 55),
+      discipline: clamp(18 + (ans.disciplineLevel || 3) * 4 + ((ans.sleepHours || 7) >= 7 ? 5 : 0) - Math.max(0, (ans.screenHours || 4) - 4) * 2 + sqMod.d + blkMod.d + cls.bonus.discipline, 16, 55),
+      focus: clamp(18 + (ans.focusLevel || 3) * 4 - Math.max(0, (ans.screenHours || 4) - 3) * 2 + sqMod.f + blkMod.f + cls.bonus.focus, 16, 55)
     };
     const gain = draft.intensity === 'intense' ? 42 : (draft.intensity === 'balanced' ? 36 : 28);
     const projected = {};
@@ -1139,13 +1285,22 @@
       projected[k] = clamp(base[k] + gain + goalBoost, 50, 98);
     });
 
-    // Build tailored quest list (always includes morning + journal + workout/focus/reading/detox based on goals & intensity)
+    // Build tailored quest list incorporating goals, baseline, sleep/exercise style & blocker
     const count = draft.intensity === 'steady' ? 4 : (draft.intensity === 'balanced' ? 5 : 6);
-    const orderedIds = ['q_morning', 'q_journal'];
-    if (draft.goals.includes('fitness') || ans.exercisePerWeek < 3) orderedIds.push('q_workout');
-    if (draft.goals.includes('focus') || ans.screenHours >= 4) orderedIds.push('q_focus');
-    if (draft.goals.includes('reading') || ans.readingMinutes < 15) orderedIds.push('q_reading');
-    if (draft.goals.includes('discipline') || ans.screenHours >= 4) orderedIds.push('q_detox');
+    const orderedIds = ['q_morning'];
+    if (blocker === 'phone') orderedIds.push('q_detox', 'q_focus');
+    else if (blocker === 'procrastination') orderedIds.push('q_posture', 'q_focus');
+    else if (blocker === 'fatigue') orderedIds.push('q_walk', 'q_detox');
+    else orderedIds.push('q_journal', 'q_reading');
+
+    if (sq === 'poor') orderedIds.push('q_detox');
+    if (exStyle === 'none') orderedIds.push('q_walk');
+    else if (exStyle === 'gym' || exStyle === 'cardio' || draft.goals.includes('fitness') || (ans.exercisePerWeek || 0) < 3) orderedIds.push('q_workout');
+
+    orderedIds.push('q_journal');
+    if (draft.goals.includes('focus') || (ans.screenHours || 0) >= 4) orderedIds.push('q_focus');
+    if (draft.goals.includes('reading') || (ans.readingMinutes || 0) < 15) orderedIds.push('q_reading');
+    if (draft.goals.includes('discipline') || (ans.screenHours || 0) >= 4) orderedIds.push('q_detox');
     if (draft.goals.includes('confidence')) orderedIds.push('q_posture');
     orderedIds.push('q_walk', 'q_workout', 'q_focus', 'q_reading', 'q_detox');
 
@@ -1176,6 +1331,13 @@
     const today = todayStr();
 
     state.onboarded = true;
+    state.paywallUnlocked = true;
+    state.subscription = {
+      plan: ui.paywallPlan || 'annual',
+      unlockedAt: today,
+      mode: 'personal-free'
+    };
+    ui.showPaywall = false;
     state.profile = {
       name: (d.name || '').trim() || 'Challenger',
       classId: d.classId,
@@ -1203,6 +1365,7 @@
     }
 
     saveState();
+    playSfx('perfect');
     ui.tab = 'home';
     ui.subView = 'main';
     render();
@@ -1214,6 +1377,8 @@
     const start = addDays(today, -11);
     const s = createEmptyState();
     s.onboarded = true;
+    s.paywallUnlocked = true;
+    s.subscription = { plan: 'annual', unlockedAt: start, mode: 'personal-free' };
     s.profile = {
       name: 'Leung',
       classId: 'monk',
@@ -1281,6 +1446,7 @@
 
     state = s;
     saveState();
+    playSfx('perfect');
     ui.tab = 'home';
     ui.subView = 'main';
     render();
@@ -1295,6 +1461,86 @@
   function ensureTicker() {
     if (tickInterval) return;
     tickInterval = setInterval(onSecondTick, 1000);
+  }
+
+  let audioCtx = null;
+
+  function unlockAudioContext() {
+    try {
+      const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function triggerHaptic(pattern) {
+    try {
+      if (state.settings && state.settings.hapticsEnabled === false) return;
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(pattern);
+      }
+    } catch (e) { /* ignore vibrate errors */ }
+  }
+
+  function playTone(ctx, freq, startOffset, dur, type = 'triangle', gainPeak = 0.08) {
+    try {
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    } catch (e) { /* ignore tone error */ }
+  }
+
+  function playSfx(kind) {
+    const hapticMap = {
+      quest: [18],
+      levelup: [30, 40, 60],
+      perfect: [25, 30, 25, 30, 50],
+      card: [15, 25, 20],
+      skip: [35]
+    };
+    triggerHaptic(hapticMap[kind] || [16]);
+
+    if (state.settings && state.settings.soundEnabled === false) return;
+    const ctx = unlockAudioContext();
+    if (!ctx) return;
+
+    if (kind === 'quest') {
+      playTone(ctx, 523.25, 0, 0.11, 'triangle', 0.08);
+      playTone(ctx, 659.25, 0.07, 0.16, 'triangle', 0.09);
+    } else if (kind === 'levelup') {
+      playTone(ctx, 523.25, 0, 0.12, 'triangle', 0.08);
+      playTone(ctx, 659.25, 0.08, 0.12, 'triangle', 0.09);
+      playTone(ctx, 783.99, 0.16, 0.14, 'triangle', 0.09);
+      playTone(ctx, 1046.5, 0.25, 0.28, 'sine', 0.1);
+    } else if (kind === 'perfect') {
+      playTone(ctx, 523.25, 0, 0.1, 'sine', 0.08);
+      playTone(ctx, 659.25, 0.06, 0.1, 'sine', 0.08);
+      playTone(ctx, 783.99, 0.12, 0.12, 'sine', 0.09);
+      playTone(ctx, 987.77, 0.18, 0.14, 'sine', 0.09);
+      playTone(ctx, 1174.66, 0.25, 0.26, 'triangle', 0.1);
+    } else if (kind === 'card') {
+      playTone(ctx, 440, 0, 0.09, 'sine', 0.07);
+      playTone(ctx, 659.25, 0.06, 0.11, 'sine', 0.08);
+      playTone(ctx, 880, 0.12, 0.18, 'triangle', 0.08);
+    } else if (kind === 'skip') {
+      playTone(ctx, 329.63, 0, 0.11, 'sine', 0.06);
+      playTone(ctx, 246.94, 0.08, 0.16, 'sine', 0.05);
+    }
   }
 
   function speakCue(text) {
@@ -1363,15 +1609,10 @@
 
     // 3. Focus Lock
     if (timers.focusLock.active) {
+      timers.focusLock.elapsedSec += 1;
       timers.focusLock.remainingSec -= 1;
       if (timers.focusLock.remainingSec <= 0) {
-        timers.focusLock.active = false;
-        timers.focusLock.exitConfirm = false;
-        state.tools.focusSessions += 1;
-        grantXp(40, 'discipline', 26);
-        saveState();
-        showToast(isZh() ? '專注鎖定成功達標！+40 XP' : 'Focus Lock cleared! +40 XP');
-        render();
+        finishFocusLockSession(true);
       } else {
         updateLiveText('lock-time', formatSeconds(timers.focusLock.remainingSec));
       }
@@ -1434,6 +1675,7 @@
   function showToast(msg) {
     const root = document.getElementById('toast-root');
     if (!root) return;
+    root.innerHTML = '';
     const node = document.createElement('div');
     node.className = 'toast';
     node.textContent = msg;
@@ -1649,7 +1891,17 @@
       search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
       volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
       smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
-      'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+      'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+      activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+      'volume-x': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
+      'credit-card': '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+      brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/>',
+      'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+      crown: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Zm3 16h14"/>',
+      'heart-pulse': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-2 2 4.5 2-3h5.78"/>'
     };
     const d = paths[name] || paths.star;
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="${extraClass}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1952,14 +2204,24 @@
           readingMinutes: 10,
           focusLevel: 3,
           confidenceLevel: 3,
-          disciplineLevel: 3
+          disciplineLevel: 3,
+          sleepQuality: 'fair',
+          exerciseStyle: 'light',
+          biggestBlocker: 'phone'
         }
       };
     }
     const d = ui.onboardDraft;
     if (!d.avatar) d.avatar = 'male';
+    if (!d.answers.sleepQuality) d.answers.sleepQuality = 'fair';
+    if (!d.answers.exerciseStyle) d.answers.exerciseStyle = 'light';
+    if (!d.answers.biggestBlocker) d.answers.biggestBlocker = 'phone';
     const step = ui.onboardStep;
     const zh = isZh();
+
+    if (step === 9) {
+      return renderPaywallScreen(false);
+    }
 
     if (step === 0) {
       return `
@@ -1994,7 +2256,7 @@
       `;
     }
 
-    const pct = Math.round(((step + 1) / 6) * 100);
+    const pct = Math.round((step / 8) * 100);
     let body = '';
 
     if (step === 1) {
@@ -2112,6 +2374,120 @@
       `;
     } else if (step === 4) {
       const a = d.answers;
+      const sleepOpts = [
+        { id: 'poor', zh: '經常夜瞓 / 醒後疲倦', en: 'Irregular / wake up tired' },
+        { id: 'fair', zh: '大致穩定，偶爾熬夜', en: 'Mostly steady, occasional late nights' },
+        { id: 'good', zh: '作息規律、精神充足', en: 'Consistent & restorative' }
+      ];
+      const exOpts = [
+        { id: 'none', zh: '暫無固定運動（由每日散步起步）', en: 'No routine yet (start with daily walks)' },
+        { id: 'light', zh: '伸展 / 居家輕量徒手', en: 'Light stretching / home bodyweight' },
+        { id: 'cardio', zh: '跑步 / 單車 / 球類心肺', en: 'Running / cycling / sports cardio' },
+        { id: 'gym', zh: '系統重訓 / 高強度鍛鍊', en: 'Strength training / high intensity' }
+      ];
+      const blockerOpts = [
+        { id: 'phone', zh: '夜晚或空檔無意識碌手機', en: 'Mindless phone scrolling & feeds' },
+        { id: 'procrastination', zh: '成日拖到最後一刻先郁手', en: 'Procrastination before starting' },
+        { id: 'fatigue', zh: '放學/放工後精力見底', en: 'Low energy after school or work' },
+        { id: 'noplan', zh: '冇清晰優先次序容易三分鐘熱度', en: 'No clear daily plan or structure' }
+      ];
+      body = `
+        <div>
+          <div class="eyebrow eyebrow-brand">${zh ? '習慣診斷' : 'HABIT DIAGNOSTIC'}</div>
+          <h2 class="ob-question">${zh ? '進一步了解你嘅阻力同習慣類型' : 'Pinpoint your habits & friction'}</h2>
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '1. 目前睡眠質素' : '1. Sleep Quality'}</span>
+          <div class="choice-grid">
+            ${sleepOpts.map((o) => `
+              <button type="button" class="choice-card ${a.sleepQuality === o.id ? 'selected' : ''}" data-action="ob-ans-pick" data-key="sleepQuality" data-val="${o.id}">
+                <span style="font-weight:700;font-size:13px;">${zh ? o.zh : o.en}</span>
+                <span>${a.sleepQuality === o.id ? icon('check', 16) : ''}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '2. 偏好運動模式' : '2. Preferred Training Style'}</span>
+          <div class="choice-grid">
+            ${exOpts.map((o) => `
+              <button type="button" class="choice-card ${a.exerciseStyle === o.id ? 'selected' : ''}" data-action="ob-ans-pick" data-key="exerciseStyle" data-val="${o.id}">
+                <span style="font-weight:700;font-size:13px;">${zh ? o.zh : o.en}</span>
+                <span>${a.exerciseStyle === o.id ? icon('check', 16) : ''}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">${zh ? '3. 最大阻礙係咩？' : '3. Biggest Daily Blocker'}</span>
+          <div class="choice-grid">
+            ${blockerOpts.map((o) => `
+              <button type="button" class="choice-card ${a.biggestBlocker === o.id ? 'selected' : ''}" data-action="ob-ans-pick" data-key="biggestBlocker" data-val="${o.id}">
+                <span style="font-weight:700;font-size:13px;">${zh ? o.zh : o.en}</span>
+                <span>${a.biggestBlocker === o.id ? icon('check', 16) : ''}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (step === 5) {
+      const blk = d.answers.biggestBlocker || 'phone';
+      const blkMsgZh = {
+        phone: '針對「無意識碌手機」，系統會優先安排睡前減幕與 25 分鐘 Focus Lock，用環境隔絕代替硬撐。',
+        procrastination: '針對「拖延起步」，系統會把首項任務縮細至 5 分鐘可完成動作，降低啟動摩擦。',
+        fatigue: '針對「精力不足」，系統會從早起補水與輕量步行建立能量曲線，再逐步加壓。',
+        noplan: '針對「缺乏結構」，系統把每日固定為 4-6 項清晰任務，完成 ≥2 項即可守住連勝。'
+      }[blk];
+      const blkMsgEn = {
+        phone: 'To counter mindless scrolling, your plan prioritizes evening screen limits and 25m Focus Lock blocks.',
+        procrastination: 'To beat procrastination, your morning quests shrink startup friction to small immediate wins.',
+        fatigue: 'To fix low energy, your baseline pairs hydration and walking cues before heavier workouts.',
+        noplan: 'To remove guesswork, your day locks into 4-6 concrete quests where clearing ≥2 keeps your streak.'
+      }[blk];
+
+      body = `
+        <div class="ob-insight-hero">
+          <img src="./assets-v2/quest-meditation.jpg" alt="">
+          <div class="ob-insight-hero-txt">
+            <div class="eyebrow eyebrow-brand">${zh ? '科學洞察 #1' : 'SCIENCE INSIGHT #1'}</div>
+            <h2 class="screen-title" style="font-size:22px;margin-top:2px;">${zh ? '點解需要 66 日？習慣自動化曲線' : 'Why 66 Days? The Habit Curve'}</h2>
+          </div>
+        </div>
+
+        <div class="ob-curve-card">
+          <div class="row-between">
+            <span class="eyebrow">${zh ? '行為自動化指數' : 'AUTOMATICITY CURVE'}</span>
+            <span class="badge-pill badge-accent">DAY 1 → 66</span>
+          </div>
+          <svg viewBox="0 0 320 120" width="100%" height="120" aria-label="66 day habit automaticity curve">
+            <line x1="20" y1="100" x2="305" y2="100" stroke="#2A2A2F" stroke-width="1"/>
+            <line x1="95" y1="14" x2="95" y2="100" stroke="#2A2A2F" stroke-dasharray="3 3"/>
+            <line x1="195" y1="14" x2="195" y2="100" stroke="#2A2A2F" stroke-dasharray="3 3"/>
+            <line x1="295" y1="14" x2="295" y2="100" stroke="rgba(255,106,0,0.45)" stroke-dasharray="3 3"/>
+            <path d="M22,94 C72,88 100,68 155,46 C210,25 255,20 296,18" fill="none" stroke="#FF6A00" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="94" r="4" fill="#F3EDE2"/>
+            <circle cx="95" cy="70" r="4" fill="#FF6A00"/>
+            <circle cx="195" cy="34" r="4" fill="#E8B84B"/>
+            <circle cx="295" cy="18" r="5" fill="#3DDC74"/>
+            <text x="20" y="114" fill="#8C8B94" font-size="9">D1</text>
+            <text x="86" y="114" fill="#8C8B94" font-size="9">D21</text>
+            <text x="186" y="114" fill="#8C8B94" font-size="9">D42</text>
+            <text x="284" y="114" fill="#3DDC74" font-size="9" font-weight="bold">D66</text>
+          </svg>
+          <p class="sub-text" style="margin:0;font-size:13px;">
+            ${zh
+              ? '心理學研究顯示，新習慣平均約需 66 日先會由「靠意志力硬撐」轉化為自然反應。頭 21 日阻力最大，但只要每日守住最少 2 項任務，大腦迴路就會喺第 6-9 週逐步穩定。'
+              : 'Habit psychology shows new behaviors take around 66 days on average to shift from effortful willpower to automatic routine. Clearing just ≥2 quests daily protects momentum through the Day 21 dip.'}
+          </p>
+        </div>
+
+        <div class="card card-stack" style="border-color:rgba(255,106,0,0.4);">
+          <div class="row-start" style="color:var(--brand);">${icon('brain', 16)}<strong style="font-size:13px;">${zh ? '為你度身訂造嘅突破策略' : 'Your Counter-Friction Strategy'}</strong></div>
+          <p class="muted-text" style="margin:0;color:var(--ink-2);line-height:1.45;">${zh ? blkMsgZh : blkMsgEn}</p>
+        </div>
+      `;
+    } else if (step === 6) {
+      const a = d.answers;
       body = `
         <div>
           <div class="eyebrow eyebrow-brand">${zh ? '自評與強度' : 'SELF RATING & INTENSITY'}</div>
@@ -2163,6 +2539,54 @@
           </div>
           <span class="badge-pill ${d.hardMode ? 'badge-danger' : ''}">${d.hardMode ? 'ON' : 'OFF'}</span>
         </button>
+      `;
+    } else if (step === 7) {
+      const a = d.answers;
+      const { base, projected } = computeOnboardingAssessment(d);
+      const day1Avg = Math.round(STAT_KEYS.reduce((s, k) => s + base[k], 0) / 5);
+      const day66Avg = Math.round(STAT_KEYS.reduce((s, k) => s + projected[k], 0) / 5);
+      const savedHours = Math.max(33, Math.round(Math.max(1, (a.screenHours || 4) - 2) * 0.5 * 66));
+      const readPages = Math.max(400, Math.max(15, a.readingMinutes || 10) * 66);
+      body = `
+        <div class="ob-insight-hero">
+          <img src="./assets-v2/insight-rogue-hero.jpg" alt="">
+          <div class="ob-insight-hero-txt">
+            <div class="eyebrow eyebrow-brand">${zh ? '科學洞察 #2' : 'SCIENCE INSIGHT #2'}</div>
+            <h2 class="screen-title" style="font-size:22px;margin-top:2px;">${zh ? '你嘅 66 日複利預測' : 'Your 66-Day Compounding Forecast'}</h2>
+          </div>
+        </div>
+
+        <div class="stat-2x2">
+          <div class="ob-stat-callout">
+            <div class="eyebrow eyebrow-brand">${zh ? '綜合能力躍升' : 'RATING LIFT'}</div>
+            <div class="big-num" style="font-size:30px;">+${day66Avg - day1Avg}</div>
+            <div class="muted-text">${day1Avg} → ${day66Avg}</div>
+          </div>
+          <div class="ob-stat-callout">
+            <div class="eyebrow eyebrow-up">${zh ? '奪回專注時數' : 'RECLAIMED FOCUS'}</div>
+            <div class="big-num" style="font-size:30px;color:var(--up);">${savedHours}h</div>
+            <div class="muted-text">${zh ? '減少無意識滑手機' : 'From trimmed screen drift'}</div>
+          </div>
+          <div class="ob-stat-callout">
+            <div class="eyebrow eyebrow-gold">${zh ? '70% 達標門檻' : '70% MILESTONE'}</div>
+            <div class="big-num" style="font-size:30px;color:var(--gold);">47D</div>
+            <div class="muted-text">${zh ? '每日 ≥2 項任務即達標' : '≥2 quests/day qualifies'}</div>
+          </div>
+          <div class="ob-stat-callout">
+            <div class="eyebrow">${zh ? '累積知識量' : 'READING VOLUME'}</div>
+            <div class="big-num" style="font-size:30px;">${readPages}m</div>
+            <div class="muted-text">${zh ? '66 日持續輸入累積' : 'Total focused learning'}</div>
+          </div>
+        </div>
+
+        <div class="card card-stack">
+          <div class="row-start" style="color:var(--brand);">${icon('trending-up', 16)}<strong style="font-size:13px;">${zh ? '80/20 微小複利原則' : 'The Compounding Consistency Rule'}</strong></div>
+          <p class="muted-text" style="margin:0;color:var(--ink-2);line-height:1.45;">
+            ${zh
+              ? '唔需要每日 100% 完美。只要維持 70%（47/66 日）以上執行率，五維能力、睡眠穩定度同體能表現都會顯著拉開差距。下一頁將生成你嘅專屬能力藍圖。'
+              : 'You do not need 100% perfection. Sustaining ≥70% consistency (47 of 66 days) creates measurable gains across stats, sleep rhythm, and workouts.'}
+          </p>
+        </div>
       `;
     } else {
       const { base, projected, quests } = computeOnboardingAssessment(d);
@@ -2255,15 +2679,104 @@
             ${step > 0
               ? `<button class="icon-btn sm" data-action="ob-prev" aria-label="${t('back')}">${icon('chevron-left', 18)}</button>`
               : `<span style="width:36px;"></span>`}
-            <span class="eyebrow">STEP ${step + 1} / 6</span>
+            <span class="eyebrow">STEP ${step} / 8</span>
             <button class="icon-btn sm" data-action="toggle-lang" aria-label="Language" style="font-size:11px;">${zh ? 'EN' : '繁'}</button>
           </div>
           <div class="ob-bar-track"><div class="ob-bar-fill" style="width:${pct}%"></div></div>
           <div class="card-stack" style="gap:12px;">${body}</div>
           <div class="ob-sticky-cta">
-            ${step < 5
+            ${step < 8
               ? `<button class="cta-primary" data-action="ob-next">${zh ? '繼續下一步' : 'Continue'}</button>`
-              : `<button class="cta-primary" data-action="ob-finish">${zh ? '立即啟動 DAY 1 / 66' : 'Start Day 1 / 66'}</button>`}
+              : `<button class="cta-primary" data-action="ob-to-paywall">${zh ? '查看解鎖方案並啟動 DAY 1' : 'Unlock Plan & Start Day 1'}</button>`}
+          </div>
+        </div>
+      </main>
+    `;
+  }
+
+  function renderPaywallScreen(revisitMode = false) {
+    const zh = isZh();
+    const plan = ui.paywallPlan === 'monthly' ? 'monthly' : 'annual';
+    const features = [
+      { zh: '每日任務系統、XP 升級與五維能力雷達圖', en: 'Daily quests, XP progression & 5-stat radar' },
+      { zh: '7 大專注與健康工具（AI 卡路里、Focus Lock、番茄鐘、書摘、冥想）', en: '7 focus & health tools (AI Calorie, Focus Lock, Pomodoro, Books)' },
+      { zh: 'Hard Mode 鐵血模式與 6 位階段 Boss 試煉', en: 'Hard Mode discipline rules & 6 Boss trials' },
+      { zh: '25 張勵志收藏卡牌與裝備圖鑑系統', en: '25 collectible cards & unlockable gear' },
+      { zh: '本地賽季聯賽、好友邀請碼與跨裝置同步碼', en: 'Season League, friend codes & device sync codes' },
+      { zh: 'Apple Health 匯入基線與 70% 達標追蹤卡', en: 'Apple Health baseline import & 70% challenge tracker' }
+    ];
+
+    return `
+      <main class="main-content no-nav paywall-wrap">
+        <div class="paywall-hero">
+          <img src="./assets-v2/hero-night-city.jpg" alt="Life Reset Pro">
+          <div class="paywall-hero-grad"></div>
+          <div class="paywall-hero-top">
+            <button class="icon-btn sm" data-action="close-paywall" aria-label="${t('back')}">${icon('chevron-left', 18)}</button>
+            <span class="img-chip">${icon('crown', 13)} LIFE RESET PRO</span>
+            <button class="icon-btn sm" data-action="toggle-lang" aria-label="Language" style="font-size:11px;">${zh ? 'EN' : '繁'}</button>
+          </div>
+          <div class="paywall-hero-bottom">
+            <div class="eyebrow eyebrow-brand">${zh ? '66 日個人成長通行證' : '66-DAY FULL ACCESS'}</div>
+            <h1 class="screen-title" style="font-size:28px;margin-top:4px;">
+              ${zh ? '解鎖完整 Life Reset 系統' : 'Unlock Full Life Reset System'}
+            </h1>
+            <p class="sub-text" style="margin:4px 0 0;font-size:13px;">
+              ${zh ? '個人版免費解鎖全部功能，完成 Day 1 設定即刻啟程。' : 'Personal edition unlocks every feature free. Start Day 1 right away.'}
+            </p>
+          </div>
+        </div>
+
+        <div class="paywall-body">
+          <div class="paywall-feature-list">
+            <div class="eyebrow eyebrow-brand">${zh ? '包含全部核心功能' : 'EVERYTHING INCLUDED'}</div>
+            ${features.map((f) => `
+              <div class="paywall-feature-item">
+                <span class="paywall-check-dot">${icon('check', 13)}</span>
+                <span>${zh ? f.zh : f.en}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card-stack" style="gap:8px;">
+            <div class="eyebrow">${zh ? '方案參考（個人版無需付費）' : 'PLANS (PERSONAL EDITION FREE)'}</div>
+            <div class="paywall-plan-grid">
+              <button type="button" class="paywall-plan-card ${plan === 'annual' ? 'selected' : ''}" data-action="paywall-plan" data-plan="annual">
+                <span class="paywall-badge-trial">${zh ? '7 日免費試用' : '7-DAY TRIAL'}</span>
+                <div class="eyebrow" style="margin-top:4px;">${zh ? '年費方案' : 'ANNUAL'}</div>
+                <div class="big-num" style="font-size:24px;">HK$288<span class="muted-text" style="font-size:11px;font-style:normal;"> / ${zh ? '年' : 'yr'}</span></div>
+                <div class="muted-text">${zh ? '約 HK$24 / 月 · 最熱門' : '~HK$24/mo · Best Value'}</div>
+              </button>
+              <button type="button" class="paywall-plan-card ${plan === 'monthly' ? 'selected' : ''}" data-action="paywall-plan" data-plan="monthly">
+                <div class="eyebrow" style="margin-top:4px;">${zh ? '月費方案' : 'MONTHLY'}</div>
+                <div class="big-num" style="font-size:24px;">HK$88<span class="muted-text" style="font-size:11px;font-style:normal;"> / ${zh ? '月' : 'mo'}</span></div>
+                <div class="muted-text">${zh ? '彈性按月紀錄進度' : 'Flexible monthly pass'}</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="paywall-refund-card">
+            <div class="row-between">
+              <div class="row-start" style="color:var(--gold);">
+                ${icon('trophy', 17)}
+                <strong style="font-size:14px;">${zh ? '完成 70% 退款挑戰計劃說明' : '70% Completion Refund Challenge'}</strong>
+              </div>
+              <span class="badge-pill badge-gold">47 / 66 ${zh ? '日' : 'DAYS'}</span>
+            </div>
+            <p class="muted-text" style="margin:0;color:var(--ink-2);line-height:1.45;">
+              ${zh
+                ? '喺 66 日計劃內只要累積至少 47 日（≥70%）每日完成 ≥2 項任務，即代表達成「自律回本挑戰」資格。本個人版已免費為你解鎖全部功能，唔會進行任何真實扣款。'
+                : 'Complete ≥2 quests on at least 47 of 66 days (≥70%) to qualify for the discipline commitment challenge. This personal edition unlocks all features free with zero real charge.'}
+            </p>
+          </div>
+
+          ${revisitMode ? `
+            <button class="cta-primary" data-action="close-paywall">${icon('check', 17)} ${zh ? '個人版已免費解鎖 · 返回' : 'Personal Edition Unlocked · Back'}</button>
+          ` : `
+            <button class="cta-primary" data-action="paywall-unlock">${icon('sparkles', 17)} ${zh ? '免費解鎖全部功能（個人版）· 開始 Day 1' : 'Unlock All Features Free (Personal) · Start Day 1'}</button>
+          `}
+          <div class="muted-text" style="text-align:center;">
+            ${zh ? '個人本地版：唔會收取任何費用，亦唔會綁定信用卡或自動續費。' : 'Personal local edition: zero charges, no payment info, 100% offline-first.'}
           </div>
         </div>
       </main>
@@ -2348,6 +2861,8 @@
           <div class="progress-track"><div class="progress-fill" style="width:${compPct}%"></div></div>
 
         </section>
+
+        ${renderSeventyTrackerCard(true)}
 
         ${isFuture ? `<div class="badge-pill badge-warn" style="justify-content:center;">${t('futureNotice')}</div>` : ''}
         ${isPast ? `<div class="row-between"><span class="badge-pill badge-accent">${t('backfillNotice')}</span><button class="btn btn-sm" data-action="select-date" data-date="${today}">${zh ? '返今日' : 'Today'}</button></div>` : ''}
@@ -3032,6 +3547,8 @@
         </div>
       </div>
 
+      ${renderSeventyTrackerCard(false)}
+
       <section class="card card-stack">
         <div class="eyebrow">${zh ? '最近動態' : 'RECENT ACTIVITY'}</div>
         ${recentActivity.slice(0, 6).map((act) => `
@@ -3397,9 +3914,141 @@
   }
 
   // Tool: Calorie Tracker
+  async function analyzeMealPhotoWithGemini(dataUrl) {
+    const zh = isZh();
+    if (!dataUrl) return;
+    const apiKey = getGeminiApiKey();
+    if (!apiKey) {
+      ui.calorieAiLoading = false;
+      ui.calorieAiError = false;
+      ui.calorieAiStatus = zh
+        ? '未設定 Gemini API Key，已改用本地食物庫／手動填寫模式（可於設定填入 API Key 啟用相片辨識）。'
+        : 'No Gemini API key set. Using Local Food DB / manual log fallback (add a key in Settings to enable photo AI).';
+      render();
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      ui.calorieAiLoading = false;
+      ui.calorieAiError = true;
+      ui.calorieAiStatus = zh
+        ? '目前離線狀態，無法連線 Gemini AI；已切換至本地食物庫／手動估算。'
+        : 'Currently offline. Fell back to Local Food DB / manual estimation.';
+      render();
+      return;
+    }
+
+    const match = /^data:([^;]+);base64,(.+)$/.exec(dataUrl);
+    if (!match) {
+      ui.calorieAiLoading = false;
+      ui.calorieAiError = true;
+      ui.calorieAiStatus = zh ? '相片格式無法讀取，請手動輸入或從本地食物庫選擇。' : 'Could not read image data; please log manually or pick from Local DB.';
+      render();
+      return;
+    }
+
+    const mimeType = match[1];
+    const base64Data = match[2];
+    ui.calorieAiLoading = true;
+    ui.calorieAiError = false;
+    ui.calorieAiStatus = zh ? 'Gemini Flash Vision 正在分析餐食營養…' : 'Analyzing meal photo with Gemini Flash Vision…';
+    render();
+
+    const prompt = zh
+      ? '請分析呢張食物相片入面嘅主要餐食，估算總熱量同三大營養素，並只回傳純 JSON 物件（唔好加任何額外文字），格式必須係 {"name":"繁體中文食物名稱","kcal":數字,"protein":數字,"carbs":數字,"fat":數字}。'
+      : 'Analyze the meal in this photo and estimate total nutrition. Reply with a single JSON object only: {"name":"short meal name","kcal":number,"protein":number,"carbs":number,"fat":number}.';
+
+    const callModel = async (modelId) => {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 16000) : null;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller ? controller.signal : undefined,
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mimeType, data: base64Data } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.2
+            }
+          })
+        });
+        return res;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    };
+
+    try {
+      let res = await callModel('gemini-2.5-flash');
+      if (res.status === 404) {
+        res = await callModel('gemini-2.0-flash');
+      }
+      if (!res.ok) {
+        let friendly = zh ? `Gemini API 錯誤 (${res.status})，已切換至本地食物庫／手動模式。` : `Gemini API error (${res.status}). Fell back to Local DB / manual entry.`;
+        if (res.status === 400 || res.status === 401 || res.status === 403) {
+          friendly = zh ? 'API Key 無效或未授權，請喺設定檢查 Key；目前可繼續用本地食物庫或手動填寫。' : 'Invalid or unauthorized API key. Check Settings; Local DB & manual entry remain available.';
+        } else if (res.status === 429) {
+          friendly = zh ? 'Gemini API 配額已達上限，請稍後再試或改用本地食物庫估算。' : 'Gemini API quota reached. Try later or use Local Food DB.';
+        }
+        ui.calorieAiLoading = false;
+        ui.calorieAiError = true;
+        ui.calorieAiStatus = friendly;
+        render();
+        return;
+      }
+
+      const data = await res.json();
+      const rawText = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || [])
+        .map((p) => p.text || '')
+        .join('\n')
+        .trim();
+      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+      const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+      const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : cleaned);
+
+      const estName = String(parsed.name || '').trim();
+      const estKcal = Number(parsed.kcal);
+      if (!estName || !Number.isFinite(estKcal) || estKcal <= 0) {
+        throw new Error('Incomplete nutrition estimate');
+      }
+
+      ui.calorieDraft = {
+        name: estName.slice(0, 60),
+        kcal: String(clamp(Math.round(estKcal), 1, 5000)),
+        p: String(clamp(Math.round(Number(parsed.protein) || 0), 0, 500)),
+        c: String(clamp(Math.round(Number(parsed.carbs) || 0), 0, 800)),
+        f: String(clamp(Math.round(Number(parsed.fat) || 0), 0, 400)),
+        source: 'gemini-ai'
+      };
+      ui.calorieAiLoading = false;
+      ui.calorieAiError = false;
+      ui.calorieAiStatus = zh
+        ? 'AI 辨識完成！數值已預填於下方表單，請確認或微調後再按「確認加入今日紀錄」。'
+        : 'AI estimate ready! Review the pre-filled values below, then tap confirm to log.';
+      render();
+      showToast(zh ? `AI 估算：${ui.calorieDraft.name} (${ui.calorieDraft.kcal} kcal)` : `AI estimated: ${ui.calorieDraft.name}`);
+    } catch (err) {
+      const isAbort = err && err.name === 'AbortError';
+      ui.calorieAiLoading = false;
+      ui.calorieAiError = true;
+      ui.calorieAiStatus = isAbort
+        ? (zh ? 'AI 分析連線逾時，已自動保留本地手動／食物庫模式。' : 'AI request timed out. Switched to Local DB / manual entry.')
+        : (zh ? '未能從相片解析營養數據，請改用本地食物庫或手動填寫。' : 'Could not parse meal nutrition from photo. Please use Local DB or manual entry.');
+      render();
+    }
+  }
+
   function renderCalorieTool() {
     const zh = isZh();
     const today = todayStr();
+    const hasAiKey = Boolean(getGeminiApiKey());
+    const draft = ui.calorieDraft || { name: '', kcal: '', p: '15', c: '30', f: '10', source: 'manual' };
     const entries = (state.tools.calorieEntries || []).filter((e) => e.date === today);
     const sums = entries.reduce((a, e) => ({
       kcal: a.kcal + e.kcal, p: a.p + e.p, c: a.c + e.c, f: a.f + e.f
@@ -3435,7 +4084,10 @@
       </div>
 
       <div class="card card-stack">
-        <span class="badge-pill">${zh ? '本地食物庫估算（非雲端 AI）' : 'Local Food DB (Offline Estimate)'}</span>
+        <div class="row-between">
+          <span class="badge-pill ${hasAiKey ? 'badge-success' : ''}">${icon(hasAiKey ? 'sparkles' : 'utensils', 12)} ${hasAiKey ? (zh ? 'Gemini Vision AI 已啟用' : 'Gemini Vision AI Active') : (zh ? '本地食物庫估算（Fallback）' : 'Local Food DB (Offline Fallback)')}</span>
+          <button class="btn btn-sm" data-action="open-settings">${icon('key', 13)} ${hasAiKey ? (zh ? '管理 Key' : 'API Key') : (zh ? '設定 API Key' : 'Add Key')}</button>
+        </div>
         <div class="field">
           <label class="field-label" for="food-search-in">${zh ? '搜尋本地食物庫' : 'Search Local Food DB'}</label>
           <input id="food-search-in" class="input" data-ui-input="foodSearch" value="${escapeHtml(ui.foodSearch)}">
@@ -3452,24 +4104,33 @@
       </div>
 
       <form id="calorie-manual-form" class="card card-stack">
-        <h3 class="section-title">${zh ? '手動紀錄＋餐食相片' : 'Manual Log + Meal Photo'}</h3>
-        <div class="field">
-          <label class="field-label" for="cal-name">${zh ? '食物名稱' : 'Food Name'}</label>
-          <input id="cal-name" class="input" name="name" required>
-        </div>
         <div class="row-between">
-          <div class="field flex-1"><label class="field-label" for="cal-kcal">kcal</label><input id="cal-kcal" class="input" type="number" name="kcal" min="1" max="5000" required></div>
-          <div class="field flex-1"><label class="field-label" for="cal-p">P (g)</label><input id="cal-p" class="input" type="number" name="p" value="15"></div>
-          <div class="field flex-1"><label class="field-label" for="cal-c">C (g)</label><input id="cal-c" class="input" type="number" name="c" value="30"></div>
-          <div class="field flex-1"><label class="field-label" for="cal-f">F (g)</label><input id="cal-f" class="input" type="number" name="f" value="10"></div>
+          <h3 class="section-title">${zh ? '相片 AI 辨識／手動紀錄' : 'Photo AI / Manual Meal Log'}</h3>
+          ${draft.source === 'gemini-ai' ? `<span class="badge-pill badge-accent">${icon('sparkles', 11)} AI PRE-FILL</span>` : ''}
         </div>
         <label class="upload-drop" for="cal-photo">
           ${icon('camera', 20)}
-          <span>${zh ? '點擊拍攝或選擇餐食相片（本地壓縮）' : 'Tap to attach meal photo (local)'}</span>
+          <span>${hasAiKey ? (zh ? '拍照或選擇餐食相片 → Gemini AI 自動估算' : 'Snap or pick meal photo → Gemini AI estimate') : (zh ? '選擇餐食相片（未設 Key 會切回本地手動模式）' : 'Attach meal photo (local manual fallback without key)')}</span>
           <input id="cal-photo" class="sr-only-input" type="file" accept="image/*" capture="environment" data-photo-target="calorie">
         </label>
-        ${ui.caloriePhotoPreview ? `<img class="photo-preview" src="${ui.caloriePhotoPreview}" alt="Meal preview">` : ''}
-        <button type="submit" class="cta-primary">${zh ? '新增今日紀錄' : 'Log Meal'}</button>
+        ${ui.caloriePhotoPreview ? `
+          <img class="photo-preview" src="${ui.caloriePhotoPreview}" alt="Meal preview">
+          <button type="button" class="btn btn-sm" data-action="cal-ai-analyze" ${ui.calorieAiLoading ? 'disabled' : ''}>
+            ${icon('sparkles', 14)} ${ui.calorieAiLoading ? (zh ? 'AI 分析中…' : 'Analyzing…') : (zh ? '用 Gemini Vision 重新辨識' : 'Analyze with Gemini Vision')}
+          </button>
+        ` : ''}
+        ${ui.calorieAiStatus ? `<div class="ai-status-box ${ui.calorieAiError ? 'warn' : 'ok'}">${escapeHtml(ui.calorieAiStatus)}</div>` : ''}
+        <div class="field">
+          <label class="field-label" for="cal-name">${zh ? '食物名稱' : 'Food Name'}</label>
+          <input id="cal-name" class="input" name="name" data-cal-draft="name" value="${escapeHtml(draft.name)}" required>
+        </div>
+        <div class="row-between">
+          <div class="field flex-1"><label class="field-label" for="cal-kcal">kcal</label><input id="cal-kcal" class="input" type="number" name="kcal" data-cal-draft="kcal" value="${escapeHtml(draft.kcal)}" min="1" max="5000" required></div>
+          <div class="field flex-1"><label class="field-label" for="cal-p">P (g)</label><input id="cal-p" class="input" type="number" name="p" data-cal-draft="p" value="${escapeHtml(draft.p)}"></div>
+          <div class="field flex-1"><label class="field-label" for="cal-c">C (g)</label><input id="cal-c" class="input" type="number" name="c" data-cal-draft="c" value="${escapeHtml(draft.c)}"></div>
+          <div class="field flex-1"><label class="field-label" for="cal-f">F (g)</label><input id="cal-f" class="input" type="number" name="f" data-cal-draft="f" value="${escapeHtml(draft.f)}"></div>
+        </div>
+        <button type="submit" class="cta-primary">${draft.source === 'gemini-ai' ? (zh ? '確認並加入今日紀錄' : 'Confirm AI Result & Log') : (zh ? '新增今日紀錄' : 'Log Meal')}</button>
       </form>
 
       <div class="card card-stack">
@@ -3478,7 +4139,10 @@
           <div class="card-stack" style="padding:8px 0;border-bottom:1px solid var(--line);">
             <div class="row-between">
               <div>
-                <div style="font-weight:700;">${escapeHtml(e.name)}</div>
+                <div class="row-start" style="gap:6px;">
+                  <span style="font-weight:700;">${escapeHtml(e.name)}</span>
+                  ${e.source === 'gemini-ai' ? `<span class="badge-pill badge-accent" style="padding:1px 6px;font-size:9px;">AI</span>` : ''}
+                </div>
                 <div class="muted-text">${e.kcal} kcal · P${e.p} C${e.c} F${e.f}</div>
               </div>
               <button class="icon-btn sm" data-action="cal-delete" data-id="${e.id}" aria-label="${t('delete')}">${icon('trash', 15)}</button>
@@ -3624,16 +4288,126 @@
     `;
   }
 
+  function enterFullscreenSafe() {
+    try {
+      const el = document.documentElement;
+      if (el && el.requestFullscreen && !document.fullscreenElement) {
+        el.requestFullscreen().catch(() => {});
+      }
+    } catch (e) { /* fullscreen optional */ }
+  }
+
+  function exitFullscreenSafe() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function openFocusLockReportModal(report) {
+    const zh = isZh();
+    const minStr = `${Math.floor(report.elapsedSec / 60)}m ${report.elapsedSec % 60}s`;
+    let statusTitle = zh ? '專注鎖定結束報告' : 'Focus Lock Report';
+    let reasonNote = '';
+    if (!report.completed) {
+      reasonNote = zh ? '提早解鎖未達完整時長，本次唔會發放 XP。' : 'Exited early — no XP awarded for this session.';
+    } else if (report.reason === 'under5m') {
+      reasonNote = zh ? '未滿 5 分鐘防刷門檻，唔會計算 XP。' : 'Under 5-min minimum (anti-farm guard) — 0 XP.';
+    } else if (report.reason === 'cooldown') {
+      reasonNote = zh ? '5 分鐘內冷卻／每日上限防刷保護，本次不重複發放 XP。' : 'Cooldown / daily XP cap active (anti-farm guard) — 0 XP.';
+    } else {
+      reasonNote = report.leaveCount > 0
+        ? (zh ? `已完成專注！因離開畫面 ${report.leaveCount} 次，獎勵調整為 +${report.xpEarned} XP。` : `Cleared! XP adjusted for ${report.leaveCount} screen leave(s): +${report.xpEarned} XP.`)
+        : (zh ? `零分心完美守住誓約！獲得 +${report.xpEarned} XP。` : `Zero distractions! Awarded +${report.xpEarned} XP.`);
+    }
+
+    openModal(`
+      <div class="row-between">
+        <span class="badge-pill ${report.xpEarned > 0 ? 'badge-success' : 'badge-warn'}">${report.xpEarned > 0 ? `+${report.xpEarned} XP` : '0 XP'}</span>
+        <button class="icon-btn sm" data-action="close-modal" aria-label="${t('close')}">${icon('x', 16)}</button>
+      </div>
+      <h3 class="rpg-heading" style="font-size:22px;">${statusTitle}</h3>
+      <div class="muted-text">${escapeHtml(report.pledge || (zh ? '無指定誓約' : 'Focus Session'))}</div>
+      <div class="stat-2x2">
+        <div class="card" style="padding:10px;">
+          <div class="eyebrow">${zh ? '專注時長' : 'DURATION'}</div>
+          <div class="big-num" style="font-size:24px;margin-top:4px;">${minStr}</div>
+        </div>
+        <div class="card" style="padding:10px;">
+          <div class="eyebrow ${report.leaveCount > 0 ? 'eyebrow-danger' : 'eyebrow-up'}">${zh ? '離開次數' : 'LEAVES'}</div>
+          <div class="big-num" style="font-size:24px;margin-top:4px;">${report.leaveCount}</div>
+        </div>
+      </div>
+      <div class="ai-status-box ${report.xpEarned > 0 ? 'ok' : 'warn'}">${escapeHtml(reasonNote)}</div>
+      <button class="cta-primary" data-action="close-modal">${t('confirm')}</button>
+    `);
+  }
+
+  function finishFocusLockSession(completed) {
+    const fl = timers.focusLock;
+    const now = Date.now();
+    const wallElapsed = fl.startedAt ? Math.floor((now - fl.startedAt) / 1000) : fl.elapsedSec;
+    const elapsedSec = clamp(Math.max(fl.elapsedSec, wallElapsed), 0, fl.durationMin * 60);
+    const leaveCount = fl.leaveCount || 0;
+    const pledge = fl.pledge || '';
+
+    fl.active = false;
+    fl.exitConfirm = false;
+    fl.warnBanner = false;
+    exitFullscreenSafe();
+    syncWakeLock();
+
+    const today = todayStr();
+    const logs = state.tools.focusLockLogs || [];
+    const rewardedToday = logs.filter((l) => l.date === today && l.xpEarned > 0).length;
+    const cooldownOk = now - (state.tools.focusLockLastXpAt || 0) >= 300000;
+
+    let xpEarned = 0;
+    let reason = 'ok';
+    if (!completed) {
+      reason = 'earlyExit';
+    } else if (elapsedSec < 300) {
+      reason = 'under5m';
+    } else if (!cooldownOk || rewardedToday >= 6) {
+      reason = 'cooldown';
+    } else {
+      xpEarned = Math.max(20, 40 - leaveCount * 5);
+      const statGain = Math.round(xpEarned * 0.65);
+      grantXp(xpEarned, 'discipline', statGain);
+      state.tools.focusSessions += 1;
+      state.tools.focusLockLastXpAt = now;
+      playSfx('quest');
+    }
+
+    const report = {
+      id: uid('fl'),
+      date: today,
+      pledge,
+      durationMin: fl.durationMin,
+      elapsedSec,
+      leaveCount,
+      xpEarned,
+      completed: Boolean(completed),
+      reason
+    };
+    state.tools.focusLockLogs = [...logs.slice(-14), report];
+    saveState();
+    render();
+    openFocusLockReportModal(report);
+  }
+
   // Tool: Focus Lock
   function renderFocusLockTool() {
     const zh = isZh();
     const fl = timers.focusLock;
+    const logs = (state.tools.focusLockLogs || []).slice(-5).reverse();
     return `
       ${renderToolHeader(zh ? '專注鎖定 Focus Lock' : 'Focus Lock')}
       <div class="tool-hero-strip"><img src="./assets-v2/insight-rogue-hero.jpg" alt="" style="object-position:center 30%;"><div class="ths-label">${zh ? '鎖定干擾，守住承諾' : 'Lock out distraction'}</div></div>
       <div class="card card-stack">
-        <span class="badge-pill badge-warn">${icon('shield', 13)} ${zh ? 'PWA 技術限制說明' : 'PWA Scope Notice'}</span>
-        <p class="muted-text" style="margin:0;color:var(--ink-2);">${zh ? '瀏覽器無法系統級封鎖其他 App；本功能提供全螢幕專注鎖定模式與承諾計時，建議配合 iOS 勿擾模式使用。' : 'Web PWAs cannot block OS apps directly. This mode provides a full-screen pledge lock paired with your device Do Not Disturb.'}</p>
+        <span class="badge-pill badge-warn">${icon('shield', 13)} ${zh ? 'Fullscreen + WakeLock + 離開偵測' : 'Fullscreen + WakeLock + Leave Log'}</span>
+        <p class="muted-text" style="margin:0;color:var(--ink-2);">${zh ? '啟動後會請求全螢幕與螢幕常亮，並以 visibilitychange 記錄切出畫面次數；完成 ≥5 分鐘始會發放 XP（含冷卻防刷保護）。瀏覽器仍無法系統級封鎖其他 App。' : 'Requests Fullscreen + WakeLock and logs tab/app switches via visibilitychange. Sessions ≥5 min earn XP (with anti-farm cooldown). Browsers cannot block OS apps.'}</p>
       </div>
       <div class="card card-hero card-stack">
         <div class="field">
@@ -3641,9 +4415,22 @@
           <input id="lock-pledge" class="input" data-lock-pledge value="${escapeHtml(fl.pledge)}">
         </div>
         <div class="chip-row">
-          ${[10, 15, 25, 45].map((min) => `<button class="chip ${fl.durationMin === min ? 'active' : ''}" data-action="lock-dur" data-min="${min}">${min} ${zh ? '分鐘' : 'min'}</button>`).join('')}
+          ${[5, 10, 15, 25, 45].map((min) => `<button class="chip ${fl.durationMin === min ? 'active' : ''}" data-action="lock-dur" data-min="${min}">${min} ${zh ? '分鐘' : 'min'}</button>`).join('')}
         </div>
+        <div class="muted-text">${zh ? '達成條件：完成 ≥5 分鐘，每次切出畫面扣 5 XP 獎勵' : 'Rule: finish ≥5 min; each screen leave deducts 5 XP from reward'}</div>
         <button class="cta-primary" data-action="lock-start">${icon('lock', 16)} ${zh ? `進入全螢幕專注鎖定 (${fl.durationMin}m)` : `Enter Focus Lock (${fl.durationMin}m)`}</button>
+      </div>
+      <div class="card card-stack">
+        <div class="eyebrow">${zh ? '最近專注報告' : 'RECENT FOCUS REPORTS'}</div>
+        ${logs.map((l) => `
+          <div class="row-between" style="padding:6px 0;border-bottom:1px solid var(--line);">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(l.pledge || (zh ? '專注誓約' : 'Focus Pledge'))}</div>
+              <div class="muted-text">${l.date} · ${Math.floor(l.elapsedSec / 60)}m${l.elapsedSec % 60}s · ${zh ? `離開 ${l.leaveCount} 次` : `${l.leaveCount} leaves`}</div>
+            </div>
+            <span class="badge-pill ${l.xpEarned > 0 ? 'badge-success' : ''}">+${l.xpEarned} XP</span>
+          </div>
+        `).join('') || `<span class="muted-text">${t('noData')}</span>`}
       </div>
     `;
   }
@@ -3656,13 +4443,22 @@
       <div class="focus-lock-overlay" role="dialog" aria-modal="true" aria-label="Focus Lock">
         <img class="focus-lock-bg" src="${getCharacterImg()}" alt="">
         <div class="focus-lock-grad"></div>
-        <div>
-          <span class="img-chip">${icon('shield', 13)} FOCUS LOCK ACTIVE</span>
-          <h2 class="rpg-heading" style="margin-top:14px;">${escapeHtml(fl.pledge || (zh ? '遠離手機誘惑，專心眼前目標' : 'Stay locked in on your goal'))}</h2>
+        <div class="card-stack" style="gap:10px;align-items:center;">
+          <div class="chip-row" style="justify-content:center;">
+            <span class="img-chip">${icon('shield', 13)} FOCUS LOCK ACTIVE</span>
+            <span class="img-chip">${icon('alert-triangle', 13)} ${zh ? '離開' : 'Leaves'}: <strong data-live="lock-leaves">${fl.leaveCount}</strong></span>
+          </div>
+          ${fl.leaveCount > 0 ? `
+            <div class="focus-warn-banner">
+              ${icon('alert-triangle', 16)}
+              <span>${zh ? `偵測到離開專注畫面 ${fl.leaveCount} 次！請保持停留直至倒數結束。` : `Detected ${fl.leaveCount} screen leave(s)! Stay on this screen until timer ends.`}</span>
+            </div>
+          ` : ''}
+          <h2 class="rpg-heading" style="margin-top:6px;">${escapeHtml(fl.pledge || (zh ? '遠離手機誘惑，專心眼前目標' : 'Stay locked in on your goal'))}</h2>
         </div>
         <div>
           <div class="timer-big" style="font-size:64px;" data-live="lock-time">${formatSeconds(fl.remainingSec)}</div>
-          <div class="muted-text" style="margin-top:6px;">${zh ? '完成後自動獲得 +40 XP & Discipline +26' : 'Auto-awards +40 XP & Discipline +26 on finish'}</div>
+          <div class="muted-text" style="margin-top:6px;">${fl.durationMin >= 5 ? (zh ? '完成 ≥5 分鐘自動結算 +20~40 XP' : 'Auto-awards +20~40 XP on finish (≥5 min)') : (zh ? '少於 5 分鐘不計 XP' : 'Sessions <5 min earn 0 XP')}</div>
         </div>
         <div style="width:100%;max-width:340px;" class="card-stack">
           ${!fl.exitConfirm
@@ -3878,12 +4674,215 @@
     `;
   }
 
+  async function parseAppleHealthXmlFile(file) {
+    const zh = isZh();
+    const MAX_BYTES = 4 * 1024 * 1024;
+    if (!file) return;
+    try {
+      const truncated = file.size > MAX_BYTES;
+      const slice = truncated ? file.slice(file.size - MAX_BYTES, file.size) : file;
+      const text = await slice.text();
+
+      const getAttr = (tag, name) => {
+        const m = new RegExp(`\\b${name}="([^"]*)"`, 'i').exec(tag);
+        return m ? m[1] : '';
+      };
+      const parseHealthTs = (raw) => {
+        if (!raw) return NaN;
+        const iso = String(raw).trim()
+          .replace(/^(\d{4}-\d{2}-\d{2})\s+/, '$1T')
+          .replace(/\s+([+-]\d{2})(\d{2})$/, '$1:$2');
+        return Date.parse(iso);
+      };
+
+      const stepsByDay = {};
+      const asleepByDay = {};
+      const inBedByDay = {};
+      const workoutsByDay = {};
+      const allDates = [];
+
+      const recordRe = /<Record\b[^>]*>/g;
+      let m;
+      while ((m = recordRe.exec(text)) !== null) {
+        const tag = m[0];
+        const type = getAttr(tag, 'type');
+        const startRaw = getAttr(tag, 'startDate');
+        const dateKey = startRaw.slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) continue;
+
+        if (type === 'HKQuantityTypeIdentifierStepCount') {
+          const val = parseFloat(getAttr(tag, 'value'));
+          if (Number.isFinite(val) && val > 0 && val < 200000) {
+            stepsByDay[dateKey] = (stepsByDay[dateKey] || 0) + val;
+            allDates.push(dateKey);
+          }
+        } else if (type === 'HKCategoryTypeIdentifierSleepAnalysis') {
+          const endRaw = getAttr(tag, 'endDate');
+          const valStr = getAttr(tag, 'value');
+          if (/Awake/i.test(valStr)) continue;
+          const t0 = parseHealthTs(startRaw);
+          const t1 = parseHealthTs(endRaw);
+          if (!Number.isFinite(t0) || !Number.isFinite(t1)) continue;
+          const hrs = (t1 - t0) / 3600000;
+          if (hrs <= 0 || hrs > 16) continue;
+          const nightKey = /^\d{4}-\d{2}-\d{2}$/.test(endRaw.slice(0, 10)) ? endRaw.slice(0, 10) : dateKey;
+          if (/Asleep/i.test(valStr)) {
+            asleepByDay[nightKey] = (asleepByDay[nightKey] || 0) + hrs;
+          } else {
+            inBedByDay[nightKey] = (inBedByDay[nightKey] || 0) + hrs;
+          }
+          allDates.push(nightKey);
+        }
+      }
+
+      const workoutRe = /<Workout\b[^>]*>/g;
+      while ((m = workoutRe.exec(text)) !== null) {
+        const tag = m[0];
+        const startRaw = getAttr(tag, 'startDate');
+        const dateKey = startRaw.slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
+          workoutsByDay[dateKey] = (workoutsByDay[dateKey] || 0) + 1;
+          allDates.push(dateKey);
+        }
+      }
+
+      if (!allDates.length) {
+        ui.healthImportError = true;
+        ui.healthImportStatus = zh
+          ? '未能在檔案搵到步數、睡眠或運動紀錄，請確認係 Apple Health 匯出嘅 export.xml。'
+          : 'No steps, sleep, or workout records found. Please select an Apple Health export.xml.';
+        render();
+        return;
+      }
+
+      allDates.sort();
+      const minDateFound = allDates[0];
+      const maxDate = allDates[allDates.length - 1];
+      const winStart7 = addDays(maxDate, -6);
+      const winStart14 = addDays(maxDate, -13);
+
+      const pickRecent = (map) => {
+        let keys = Object.keys(map).filter((d) => d >= winStart7 && d <= maxDate);
+        if (!keys.length) keys = Object.keys(map).filter((d) => d >= winStart14 && d <= maxDate);
+        if (!keys.length) keys = Object.keys(map).slice(-7);
+        return keys;
+      };
+
+      const stepDays = pickRecent(stepsByDay);
+      const sleepMap = Object.keys(asleepByDay).length ? asleepByDay : inBedByDay;
+      const sleepDays = pickRecent(sleepMap);
+      const workoutDays7 = Object.keys(workoutsByDay).filter((d) => d >= winStart7 && d <= maxDate);
+
+      const nextSteps = stepDays.length
+        ? Math.round(stepDays.reduce((a, d) => a + stepsByDay[d], 0) / stepDays.length)
+        : state.profile.healthBaseline.steps;
+      const nextSleep = sleepDays.length
+        ? clamp(Math.round((sleepDays.reduce((a, d) => a + sleepMap[d], 0) / sleepDays.length) * 10) / 10, 2, 14)
+        : state.profile.healthBaseline.sleepHours;
+      const nextWorkouts = workoutDays7.length
+        ? clamp(workoutDays7.reduce((a, d) => a + workoutsByDay[d], 0), 0, 14)
+        : (Object.keys(workoutsByDay).length ? 1 : state.profile.healthBaseline.workoutsPerWeek);
+
+      const rangeStart = winStart7 > minDateFound ? winStart7 : minDateFound;
+      state.profile.healthBaseline = {
+        steps: nextSteps,
+        sleepHours: nextSleep,
+        workoutsPerWeek: nextWorkouts,
+        source: 'apple-health',
+        importedAt: todayStr(),
+        dataDateRange: `${rangeStart} ~ ${maxDate}`
+      };
+      saveState();
+
+      ui.healthImportError = false;
+      ui.healthImportStatus = zh
+        ? `已從 Apple Health 匯入（${rangeStart} ~ ${maxDate}）：日均 ${nextSteps} 步 · 睡眠 ${nextSleep}h · 週運動 ${nextWorkouts} 次${truncated ? '（大型檔案已掃描最後 4MB 近期紀錄）' : ''}。`
+        : `Imported Apple Health (${rangeStart} ~ ${maxDate}): ${nextSteps} steps/day · ${nextSleep}h sleep · ${nextWorkouts} workouts/wk${truncated ? ' (scanned latest 4MB tail)' : ''}.`;
+      render();
+      showToast(zh ? 'Apple Health 基線已更新！' : 'Apple Health baseline updated!');
+    } catch (err) {
+      ui.healthImportError = true;
+      ui.healthImportStatus = zh ? '讀取 XML 失敗，請確認檔案格式正確。' : 'Failed to read XML file.';
+      render();
+    }
+  }
+
+  function bytesToBase64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 8192) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function runByteTransform(bytes, streamInstance) {
+    const writer = streamInstance.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const reader = streamInstance.readable.getReader();
+    const chunks = [];
+    let total = 0;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      total += value.length;
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    chunks.forEach((c) => { merged.set(c, offset); offset += c.length; });
+    return merged;
+  }
+
+  async function encodeSyncCode(st) {
+    const clean = sanitizeStateForExport(st, { stripPhotos: true });
+    const json = JSON.stringify(clean);
+    if (typeof CompressionStream === 'function') {
+      try {
+        const rawBytes = new TextEncoder().encode(json);
+        const gz = await runByteTransform(rawBytes, new CompressionStream('gzip'));
+        return `LRS2-${bytesToBase64(gz)}`;
+      } catch (e) { /* fallback to LRS1 */ }
+    }
+    return `LRS1-${encodeBase64Utf8(json)}`;
+  }
+
+  async function decodeSyncCode(raw) {
+    const cleaned = String(raw || '').replace(/\s+/g, '');
+    let json = '';
+    if (cleaned.startsWith('LRS2-')) {
+      if (typeof DecompressionStream !== 'function') {
+        throw new Error('DecompressionStream unsupported');
+      }
+      const gzBytes = base64ToBytes(cleaned.slice(5));
+      const plainBytes = await runByteTransform(gzBytes, new DecompressionStream('gzip'));
+      json = new TextDecoder().decode(plainBytes);
+    } else if (cleaned.startsWith('LRS1-')) {
+      json = decodeBase64Utf8(cleaned.slice(5));
+    } else {
+      throw new Error('Invalid prefix');
+    }
+    const parsed = JSON.parse(json);
+    if (!parsed || typeof parsed !== 'object' || !('totalXp' in parsed) || !parsed.profile || typeof parsed.profile !== 'object') {
+      throw new Error('Invalid state payload');
+    }
+    return parsed;
+  }
+
   // Screen 13: Settings (iOS Grouped Square List)
   function renderSettingsScreen() {
     const zh = isZh();
     const notifSupported = typeof window !== 'undefined' && 'Notification' in window;
     const notifPerm = notifSupported ? Notification.permission : 'unsupported';
     const gender = getAvatar();
+    const hb = state.profile.healthBaseline || { steps: 5500, sleepHours: 7, workoutsPerWeek: 2, source: 'manual', dataDateRange: '' };
 
     return `
       ${renderToolHeader(t('settingsTitle'))}
@@ -3917,12 +4916,40 @@
         </div>
         <div class="settings-row">
           <label class="field-label" for="set-sleep" style="width:92px;">${zh ? '睡眠 (h)' : 'Sleep (h)'}</label>
-          <input id="set-sleep" class="input flex-1" type="number" step="0.5" name="sleepHours" value="${state.profile.healthBaseline.sleepHours}" style="min-height:38px;">
+          <input id="set-sleep" class="input flex-1" type="number" step="0.5" name="sleepHours" value="${hb.sleepHours}" style="min-height:38px;">
         </div>
+        <div class="settings-row">
+          <div class="row-start">
+            ${icon('heart-pulse', 17)}
+            <div>
+              <div style="font-weight:700;">${zh ? '匯入 Apple Health (export.xml)' : 'Import Apple Health (export.xml)'}</div>
+              <div class="muted-text">${hb.source === 'apple-health' && hb.dataDateRange ? `${zh ? '來源：Apple Health · ' : 'Source: Apple Health · '}${escapeHtml(hb.dataDateRange)}` : (zh ? '目前：手動輸入基線（支援大檔尾段掃描）' : 'Current: Manual baseline (safe large-file scan)')}</div>
+            </div>
+          </div>
+          <label class="btn btn-sm btn-cream" style="cursor:pointer;">
+            ${zh ? '匯入 XML' : 'Import XML'}
+            <input type="file" accept=".xml,text/xml,application/xml" data-import-health class="sr-only-input">
+          </label>
+        </div>
+        ${ui.healthImportStatus ? `<div style="padding:8px 14px;"><div class="ai-status-box ${ui.healthImportError ? 'warn' : 'ok'}">${escapeHtml(ui.healthImportStatus)}</div></div>` : ''}
         <div style="padding:12px 14px;">
           <button type="submit" class="cta-primary">${t('save')}</button>
         </div>
       </form>
+
+      <div class="eyebrow">${zh ? '訂閱方案與個人版' : 'SUBSCRIPTION & EDITION'}</div>
+      <div class="settings-group">
+        <div class="settings-row">
+          <div class="row-start">
+            ${icon('credit-card', 17)}
+            <div>
+              <div style="font-weight:700;">${zh ? '個人版已免費解鎖' : 'Personal Edition Unlocked'}</div>
+              <div class="muted-text">${zh ? `方案參考：${(state.subscription && state.subscription.plan === 'monthly') ? '月費 HK$88' : '年費 HK$288（7日試用）'} · 無真實收費` : `Plan ref: ${(state.subscription && state.subscription.plan === 'monthly') ? 'Monthly HK$88' : 'Annual HK$288 (7d trial)'} · Free`}</div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-cream" data-action="open-paywall">${zh ? '重睇方案' : 'View Plan'}</button>
+        </div>
+      </div>
 
       <div class="eyebrow">${zh ? '語言與規則' : 'LANGUAGE & RULES'}</div>
       <div class="settings-group">
@@ -3937,7 +4964,48 @@
           </div>
           <button class="toggle-sw ${state.settings.hardMode ? 'on' : ''}" data-action="toggle-hardmode" aria-label="${t('hardModeOn')}" aria-pressed="${state.settings.hardMode}"></button>
         </div>
+        <div class="settings-row">
+          <div class="row-start flex-1">
+            ${icon(state.settings.soundEnabled !== false ? 'volume' : 'volume-x', 17)}
+            <div>
+              <div style="font-weight:700;">${zh ? '音效回饋 (WebAudio)' : 'Sound Effects (WebAudio)'}</div>
+              <div class="muted-text">${zh ? '完成任務、升級、抽卡、跳過合成音效' : 'Synthesized chimes on quests, level-ups & cards'}</div>
+            </div>
+          </div>
+          <div class="row-start" style="gap:6px;">
+            <button class="btn btn-sm" data-action="test-sfx">${zh ? '試聽' : 'Test'}</button>
+            <button class="toggle-sw ${state.settings.soundEnabled !== false ? 'on' : ''}" data-action="toggle-sound" aria-label="Toggle Sound" aria-pressed="${state.settings.soundEnabled !== false}"></button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="row-start flex-1">
+            ${icon('smartphone', 17)}
+            <div>
+              <div style="font-weight:700;">${zh ? '震動回饋 (Haptics)' : 'Haptic Vibration'}</div>
+              <div class="muted-text">${zh ? '支援震動嘅手機瀏覽器提供觸覺提示' : 'Triggers navigator.vibrate on supported devices'}</div>
+            </div>
+          </div>
+          <button class="toggle-sw ${state.settings.hapticsEnabled !== false ? 'on' : ''}" data-action="toggle-haptics" aria-label="Toggle Haptics" aria-pressed="${state.settings.hapticsEnabled !== false}"></button>
+        </div>
       </div>
+
+      <div class="eyebrow">${zh ? 'AI 卡路里辨識 (GEMINI)' : 'AI CALORIE VISION (GEMINI)'}</div>
+      <form id="gemini-key-form" class="settings-group">
+        <div class="settings-row">
+          <div class="row-start">${icon('key', 17)}<span style="font-weight:700;">Gemini API Key</span></div>
+          <span class="badge-pill ${getGeminiApiKey() ? 'badge-success' : ''}">${getGeminiApiKey() ? (zh ? '已設定' : 'SAVED') : (zh ? '未設定 · 本地庫' : 'NONE · LOCAL DB')}</span>
+        </div>
+        <div class="settings-row">
+          <input id="set-gemini-key" class="input flex-1" type="password" name="apiKey" autocomplete="off" placeholder="AIza..." value="${escapeHtml(getGeminiApiKey())}" style="min-height:38px;">
+        </div>
+        <div class="settings-row">
+          <button type="submit" class="btn btn-sm btn-primary flex-1">${t('save')}</button>
+          <button type="button" class="btn btn-sm" data-action="clear-gemini-key">${zh ? '清除 Key' : 'Clear'}</button>
+        </div>
+        <div style="padding:10px 14px;">
+          <div class="muted-text">${zh ? '安全說明：API Key 只儲存於本機瀏覽器 localStorage（lifeResetGeminiKey），唔會寫入 JSON 匯出或同步碼。' : 'Security: Stored only in local browser localStorage; excluded from JSON backups & sync codes.'}</div>
+        </div>
+      </form>
 
       <div class="eyebrow">${zh ? '每日提醒' : 'REMINDERS'}</div>
       <div class="settings-group">
@@ -3955,6 +5023,29 @@
             <button class="btn btn-sm" data-action="test-notif">${zh ? '測試' : 'Test'}</button>
           </div>
         </div>
+      </div>
+
+      <div class="eyebrow">${zh ? '跨裝置同步碼' : 'DEVICE SYNC CODE'}</div>
+      <div class="settings-group">
+        <div style="padding:12px 14px;border-bottom:1px solid var(--line);" class="card-stack">
+          <div class="row-between">
+            <div class="row-start">${icon('refresh', 17)}<strong style="font-size:14px;">${zh ? '壓縮 Base64 同步碼' : 'Compressed Base64 Sync Code'}</strong></div>
+            <button type="button" class="btn btn-sm btn-cream" data-action="gen-sync-code">${zh ? '產生同步碼' : 'Generate'}</button>
+          </div>
+          <div class="muted-text">${zh ? '安全與體積說明：同步碼已排除本機 Gemini API Key 同餐食／日記相片，完整保留任務、XP、訓練、卡牌、筆記同賽季進度。' : 'Excludes Gemini API key and meal/journal photos to stay compact; syncs quests, XP, workouts, cards, notes & season data.'}</div>
+          ${ui.exportedSyncCode ? `
+            <div class="mono-box" style="max-height:92px;overflow-y:auto;">${escapeHtml(ui.exportedSyncCode)}</div>
+            <div class="row-between">
+              <span class="muted-text">${ui.exportedSyncCode.length} chars</span>
+              <button type="button" class="btn btn-sm btn-primary" data-action="copy-sync-code">${icon('copy', 14)} ${zh ? '複製／分享同步碼' : 'Copy / Share'}</button>
+            </div>
+          ` : ''}
+        </div>
+        <form id="import-sync-form" style="padding:12px 14px;" class="card-stack">
+          <label class="field-label" for="sync-code-in">${zh ? '貼上另一部裝置嘅同步碼' : 'Paste Sync Code from Another Device'}</label>
+          <textarea id="sync-code-in" class="textarea" name="code" rows="3" placeholder="LRS2-..." style="min-height:76px;font-family:ui-monospace,monospace;font-size:11px;">${escapeHtml(ui.syncCodeInput)}</textarea>
+          <button type="submit" class="btn btn-block">${icon('upload', 15)} ${zh ? '預覽並匯入同步碼' : 'Preview & Import Sync Code'}</button>
+        </form>
       </div>
 
       <div class="eyebrow">${zh ? '資料備份' : 'DATA & BACKUP'}</div>
@@ -3995,8 +5086,18 @@
     const root = document.getElementById('app');
     if (!root) return;
 
+    if (ui.showPaywall) {
+      root.innerHTML = renderPaywallScreen(Boolean(state.onboarded && state.paywallUnlocked));
+      return;
+    }
+
     if (!state.onboarded) {
       root.innerHTML = renderOnboarding();
+      return;
+    }
+
+    if (!state.paywallUnlocked) {
+      root.innerHTML = renderPaywallScreen(false);
       return;
     }
 
@@ -4150,12 +5251,18 @@
 
       // Onboarding actions
       case 'ob-next':
-        ui.onboardStep = Math.min(5, ui.onboardStep + 1);
+        ui.onboardStep = Math.min(9, ui.onboardStep + 1);
         render();
         break;
       case 'ob-prev':
         ui.onboardStep = Math.max(0, ui.onboardStep - 1);
         render();
+        break;
+      case 'ob-ans-pick':
+        if (ui.onboardDraft && ui.onboardDraft.answers && btn.dataset.key) {
+          ui.onboardDraft.answers[btn.dataset.key] = btn.dataset.val;
+          render();
+        }
         break;
       case 'ob-class':
         ui.onboardDraft.classId = btn.dataset.id;
@@ -4186,6 +5293,42 @@
         break;
       case 'ob-finish':
         finishOnboarding();
+        break;
+      case 'ob-to-paywall':
+        ui.onboardStep = 9;
+        ui.showPaywall = true;
+        render();
+        break;
+      case 'paywall-plan':
+        ui.paywallPlan = btn.dataset.plan === 'monthly' ? 'monthly' : 'annual';
+        render();
+        break;
+      case 'paywall-unlock':
+        if (state.onboarded) {
+          state.paywallUnlocked = true;
+          state.subscription = {
+            plan: ui.paywallPlan || 'annual',
+            unlockedAt: state.subscription && state.subscription.unlockedAt ? state.subscription.unlockedAt : todayStr(),
+            mode: 'personal-free'
+          };
+          ui.showPaywall = false;
+          saveState();
+          render();
+          showToast(isZh() ? '已免費解鎖個人版全部功能！' : 'All personal features unlocked!');
+        } else {
+          finishOnboarding();
+        }
+        break;
+      case 'open-paywall':
+        ui.showPaywall = true;
+        render();
+        break;
+      case 'close-paywall':
+        ui.showPaywall = false;
+        if (!state.onboarded && ui.onboardStep === 9) {
+          ui.onboardStep = 8;
+        }
+        render();
         break;
 
       // Home date & quests
@@ -4461,6 +5604,16 @@
         saveState();
         render();
         break;
+      case 'cal-ai-analyze':
+        if (ui.caloriePhotoPreview) analyzeMealPhotoWithGemini(ui.caloriePhotoPreview);
+        break;
+      case 'clear-gemini-key':
+        setGeminiApiKey('');
+        ui.calorieAiStatus = '';
+        ui.calorieAiError = false;
+        render();
+        showToast(isZh() ? '已清除 Gemini API Key（改用本地庫模式）' : 'Gemini API Key cleared');
+        break;
 
       // Tools: Pomodoro
       case 'pomo-preset':
@@ -4582,7 +5735,14 @@
       case 'lock-start':
         timers.focusLock.active = true;
         timers.focusLock.exitConfirm = false;
+        timers.focusLock.elapsedSec = 0;
+        timers.focusLock.startedAt = Date.now();
+        timers.focusLock.leaveCount = 0;
+        timers.focusLock.leaveEvents = [];
+        timers.focusLock.warnBanner = false;
         timers.focusLock.remainingSec = timers.focusLock.durationMin * 60;
+        enterFullscreenSafe();
+        syncWakeLock();
         render();
         break;
       case 'lock-ask-exit':
@@ -4594,10 +5754,7 @@
         render();
         break;
       case 'lock-confirm-exit':
-        timers.focusLock.active = false;
-        timers.focusLock.exitConfirm = false;
-        render();
-        showToast(isZh() ? '已提早退出專注鎖定' : 'Exited Focus Lock early');
+        finishFocusLockSession(false);
         break;
 
       // Tools: Counter
@@ -4707,6 +5864,7 @@
         state.cards.lastDrawDate = today;
         ui.cardFlipping = true;
         grantXp(freeToday ? 15 : 5, picked.stat, freeToday ? 10 : 4);
+        playSfx('card');
         saveState();
         render();
         setTimeout(() => { ui.cardFlipping = false; }, 450);
@@ -4720,6 +5878,22 @@
         saveState();
         render();
         showToast(state.settings.hardMode ? (isZh() ? '硬核模式已開啟' : 'Hard Mode enabled') : (isZh() ? '硬核模式已關閉' : 'Hard Mode disabled'));
+        break;
+      case 'toggle-sound':
+        state.settings.soundEnabled = state.settings.soundEnabled === false;
+        saveState();
+        if (state.settings.soundEnabled) playSfx('quest');
+        render();
+        break;
+      case 'toggle-haptics':
+        state.settings.hapticsEnabled = state.settings.hapticsEnabled === false;
+        saveState();
+        if (state.settings.hapticsEnabled) triggerHaptic([20]);
+        render();
+        break;
+      case 'test-sfx':
+        playSfx('levelup');
+        showToast(isZh() ? '已播放升級音效與震動回饋' : 'Played SFX & haptics test');
         break;
       case 'toggle-reminder':
         state.settings.reminderEnabled = !state.settings.reminderEnabled;
@@ -4739,8 +5913,44 @@
       case 'test-notif':
         triggerAppNotification('Life Reset', isZh() ? '通知測試成功！準備完成今日任務。' : 'Reminder test successful!');
         break;
+      case 'gen-sync-code':
+        encodeSyncCode(state).then((code) => {
+          ui.exportedSyncCode = code;
+          render();
+          showToast(isZh() ? `已產生同步碼 (${code.length} 字元)` : `Sync code generated (${code.length} chars)`);
+        }).catch(() => {
+          showToast(isZh() ? '產生同步碼失敗' : 'Could not generate sync code');
+        });
+        break;
+      case 'copy-sync-code':
+        if (ui.exportedSyncCode) {
+          shareText('Life Reset Sync Code', ui.exportedSyncCode).then((ok) =>
+            showToast(ok ? (isZh() ? '同步碼已複製／分享' : 'Sync code copied/shared') : (isZh() ? '請手動複製同步碼' : 'Copy sync code manually'))
+          );
+        }
+        break;
+      case 'confirm-import-sync': {
+        if (!ui.pendingSyncState) break;
+        const incoming = ui.pendingSyncState;
+        const merged = deepMerge(createEmptyState(), incoming);
+        if (merged.onboarded && incoming.paywallUnlocked === undefined) {
+          merged.paywallUnlocked = true;
+        }
+        state = merged;
+        ui.pendingSyncState = null;
+        ui.syncCodeInput = '';
+        ui.exportedSyncCode = '';
+        saveState();
+        closeModal();
+        ui.tab = 'home';
+        ui.subView = 'main';
+        render();
+        showToast(isZh() ? '同步碼已成功匯入並套用進度！' : 'Sync code imported!');
+        break;
+      }
       case 'export-json': {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const cleanExport = sanitizeStateForExport(state, { stripPhotos: false });
+        const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -4765,6 +5975,7 @@
         break;
       case 'confirm-reset-all':
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
         state = createEmptyState();
         ui.onboardStep = 0;
         ui.onboardDraft = null;
@@ -4854,6 +6065,55 @@
       return;
     }
 
+    if (form.id === 'import-sync-form') {
+      const fd = new FormData(form);
+      const raw = String(fd.get('code') || '').trim();
+      if (!raw) {
+        showToast(isZh() ? '請先貼上同步碼' : 'Paste a sync code first');
+        return;
+      }
+      decodeSyncCode(raw).then((parsed) => {
+        const zh = isZh();
+        const lvInfo = getLevelInfo(Number(parsed.totalXp) || 0);
+        const pName = (parsed.profile && parsed.profile.name) || 'Challenger';
+        const qCount = Array.isArray(parsed.quests) ? parsed.quests.length : 0;
+        const jCount = Array.isArray(parsed.journal) ? parsed.journal.length : 0;
+        ui.pendingSyncState = parsed;
+        openModal(`
+          <div class="row-between">
+            <span class="badge-pill badge-warn">${zh ? '確認匯入覆蓋' : 'CONFIRM SYNC IMPORT'}</span>
+            <button class="icon-btn sm" data-action="close-modal" aria-label="${t('close')}">${icon('x', 16)}</button>
+          </div>
+          <h3 class="rpg-heading" style="font-size:21px;">${zh ? '預覽同步碼內容' : 'Preview Sync Payload'}</h3>
+          <div class="stat-2x2">
+            <div class="card" style="padding:10px;"><div class="eyebrow">${zh ? '玩家' : 'PLAYER'}</div><div style="font-weight:800;margin-top:4px;">${escapeHtml(pName)}</div></div>
+            <div class="card" style="padding:10px;"><div class="eyebrow eyebrow-brand">LEVEL / XP</div><div style="font-weight:800;margin-top:4px;">LV.${lvInfo.level} · ${Number(parsed.totalXp) || 0} XP</div></div>
+            <div class="card" style="padding:10px;"><div class="eyebrow">${zh ? '任務數' : 'QUESTS'}</div><div style="font-weight:800;margin-top:4px;">${qCount}</div></div>
+            <div class="card" style="padding:10px;"><div class="eyebrow">${zh ? '日記數' : 'JOURNAL'}</div><div style="font-weight:800;margin-top:4px;">${jCount}</div></div>
+          </div>
+          <div class="ai-status-box warn">${zh ? '確認後會覆蓋本機現有進度（本機 Gemini API Key 會保留，且同步碼唔包含相片）。' : 'Confirming overwrites local progress (local Gemini API key stays untouched; photos are excluded).'}</div>
+          <div class="row-between">
+            <button type="button" class="btn flex-1" data-action="close-modal">${t('cancel')}</button>
+            <button type="button" class="cta-primary flex-1" style="min-height:46px;" data-action="confirm-import-sync">${zh ? '確認匯入並覆蓋' : 'Confirm Import'}</button>
+          </div>
+        `);
+      }).catch(() => {
+        showToast(isZh() ? '同步碼無效或已損毀（需以 LRS2- / LRS1- 開頭）' : 'Invalid or corrupted sync code (must start with LRS2- / LRS1-)');
+      });
+      return;
+    }
+
+    if (form.id === 'gemini-key-form') {
+      const fd = new FormData(form);
+      const val = String(fd.get('apiKey') || '').trim();
+      setGeminiApiKey(val);
+      render();
+      showToast(val
+        ? (isZh() ? 'Gemini API Key 已儲存（只留本機）' : 'Gemini API Key saved locally')
+        : (isZh() ? '已清空 Gemini API Key' : 'Gemini API Key cleared'));
+      return;
+    }
+
     if (form.id === 'calorie-manual-form') {
       const fd = new FormData(form);
       const name = String(fd.get('name') || '').trim();
@@ -4868,9 +6128,12 @@
         c: Number(fd.get('c')) || 0,
         f: Number(fd.get('f')) || 0,
         photoDataUrl: ui.caloriePhotoPreview || '',
-        source: 'manual'
+        source: (ui.calorieDraft && ui.calorieDraft.source) || 'manual'
       });
       ui.caloriePhotoPreview = '';
+      ui.calorieDraft = { name: '', kcal: '', p: '15', c: '30', f: '10', source: 'manual' };
+      ui.calorieAiStatus = '';
+      ui.calorieAiError = false;
       saveState();
       render();
       showToast(isZh() ? `已紀錄 ${name} (${kcal} kcal)` : `Logged ${name} (${kcal} kcal)`);
@@ -4970,6 +6233,8 @@
       state.tools.calorieTarget = clamp(Number(fd.get('calorieTarget')) || 2100, 1000, 5000);
       state.profile.healthBaseline.steps = Number(fd.get('steps')) || 5500;
       state.profile.healthBaseline.sleepHours = Number(fd.get('sleepHours')) || 7;
+      state.profile.healthBaseline.source = 'manual';
+      state.profile.healthBaseline.dataDateRange = '';
       saveState();
       render();
       showToast(isZh() ? '設定已儲存' : 'Settings saved');
@@ -4977,7 +6242,12 @@
   }
 
   function setupDelegatedEvents() {
+    const firstUnlock = () => { unlockAudioContext(); };
+    document.addEventListener('pointerdown', firstUnlock, { passive: true });
+    document.addEventListener('keydown', firstUnlock, { passive: true });
+
     document.addEventListener('click', (e) => {
+      unlockAudioContext();
       if (e.target.matches('.modal-backdrop')) {
         closeModal();
         return;
@@ -5019,6 +6289,9 @@
             if (typeof pos === 'number') el2.setSelectionRange(pos, pos);
           }
         }
+      } else if (tEl.dataset.calDraft) {
+        if (!ui.calorieDraft) ui.calorieDraft = { name: '', kcal: '', p: '15', c: '30', f: '10', source: 'manual' };
+        ui.calorieDraft[tEl.dataset.calDraft] = tEl.value;
       } else if (tEl.dataset.lockPledge !== undefined) {
         timers.focusLock.pledge = tEl.value;
       } else if (tEl.dataset.wkInput) {
@@ -5027,6 +6300,8 @@
         if (s) s[tEl.dataset.wkInput] = Number(tEl.value) || 0;
       } else if (tEl.id === 'friend-code-in') {
         ui.friendCodeInput = tEl.value;
+      } else if (tEl.id === 'sync-code-in') {
+        ui.syncCodeInput = tEl.value;
       }
     });
 
@@ -5042,13 +6317,22 @@
       } else if (tEl.dataset.photoTarget && tEl.files && tEl.files[0]) {
         const target = tEl.dataset.photoTarget;
         compressImageFile(tEl.files[0]).then((dataUrl) => {
-          if (target === 'calorie') ui.caloriePhotoPreview = dataUrl;
-          else ui.journalPhotoPreview = dataUrl;
-          render();
-          showToast(isZh() ? '相片已壓縮並載入' : 'Photo compressed & ready');
+          if (target === 'calorie') {
+            ui.caloriePhotoPreview = dataUrl;
+            ui.calorieAiStatus = '';
+            ui.calorieAiError = false;
+            render();
+            analyzeMealPhotoWithGemini(dataUrl);
+          } else {
+            ui.journalPhotoPreview = dataUrl;
+            render();
+            showToast(isZh() ? '相片已壓縮並載入' : 'Photo compressed & ready');
+          }
         }).catch(() => {
           showToast(isZh() ? '相片處理失敗或檔案過大' : 'Photo could not be processed');
         });
+      } else if (tEl.dataset.importHealth !== undefined && tEl.files && tEl.files[0]) {
+        parseAppleHealthXmlFile(tEl.files[0]);
       } else if (tEl.dataset.importJson !== undefined && tEl.files && tEl.files[0]) {
         const reader = new FileReader();
         reader.onload = () => {
@@ -5056,6 +6340,9 @@
             const parsed = JSON.parse(String(reader.result || ''));
             if (!parsed || typeof parsed !== 'object' || !('totalXp' in parsed)) throw new Error('Invalid');
             state = deepMerge(createEmptyState(), parsed);
+            if (state.onboarded && parsed.paywallUnlocked === undefined) {
+              state.paywallUnlocked = true;
+            }
             saveState();
             ui.tab = 'home';
             ui.subView = 'main';
@@ -5079,15 +6366,63 @@
     }
   }
 
+  function applyScreenDeepLink() {
+    try {
+      if (!state.onboarded || !state.paywallUnlocked) return;
+      const raw = new URLSearchParams(window.location.search).get('screen');
+      if (!raw) return;
+      const s = raw.trim().toLowerCase();
+      if (s === 'home') {
+        ui.tab = 'home'; ui.subView = 'main';
+      } else if (s === 'rating') {
+        ui.tab = 'rating'; ui.subView = 'main';
+      } else if (s === 'insight' || s === 'character' || s === 'achievements') {
+        ui.tab = 'rating'; ui.subView = s;
+      } else if (s === 'journal') {
+        ui.tab = 'journal'; ui.subView = 'main';
+      } else if (s === 'workout') {
+        ui.tab = 'workout'; ui.subView = 'templates';
+      } else if (s === 'season') {
+        ui.tab = 'season'; ui.subView = 'main';
+      } else if (s === 'profile') {
+        ui.tab = 'season'; ui.subView = 'profile';
+      } else if (s === 'tools') {
+        ui.tab = 'tools'; ui.subView = 'main';
+      } else if (['calories', 'pomodoro', 'books', 'meditation', 'focuslock', 'counter', 'cards', 'settings'].includes(s)) {
+        ui.tab = 'tools'; ui.subView = s;
+      } else if (s === 'paywall') {
+        ui.showPaywall = true;
+      }
+    } catch (e) { /* ignore malformed URL params */ }
+  }
+
   function init() {
     state = loadState();
     evaluateHardModeMissedDays();
+    applyScreenDeepLink();
     setupDelegatedEvents();
     ensureTicker();
     render();
     updateAppBadge();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { updateAppBadge(); syncWakeLock(); } });
+    document.addEventListener('visibilitychange', () => {
+      if (timers.focusLock.active) {
+        if (document.hidden || document.visibilityState === 'hidden') {
+          timers.focusLock.leaveCount += 1;
+          timers.focusLock.leaveEvents.push(new Date().toTimeString().slice(0, 8));
+          timers.focusLock.warnBanner = true;
+          updateLiveText('lock-leaves', String(timers.focusLock.leaveCount));
+        } else {
+          syncWakeLock();
+          render();
+        }
+        return;
+      }
+      if (!document.hidden) {
+        updateAppBadge();
+        syncWakeLock();
+      }
+    });
     registerServiceWorker();
   }
 
