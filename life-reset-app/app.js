@@ -1226,6 +1226,10 @@
     journalMoodFilter: 'all',
     journalPhotoPreview: '',
     journalPhotos: [],
+    journalTags: [],
+    journalTagFilter: 'all',
+    journalVoiceNote: '',
+    journalRecording: false,
     editingJournalId: null,
     cardFilter: 'all',
     cardRarityFilter: 'all',
@@ -1316,7 +1320,7 @@
         clone.tools.calorieEntries = clone.tools.calorieEntries.map((e) => Object.assign({}, e, { photoDataUrl: '' }));
       }
       if (Array.isArray(clone.journal)) {
-        clone.journal = clone.journal.map((j) => Object.assign({}, j, { photoDataUrl: '', photos: [] }));
+        clone.journal = clone.journal.map((j) => Object.assign({}, j, { photoDataUrl: '', photos: [], voiceNote: '' }));
       }
     }
     return clone;
@@ -5818,7 +5822,7 @@
           const dropCard = b.rewardCardId ? CARDS.find((c) => c.id === b.rewardCardId) : null;
           return `
             <div class="boss-card ${defeated ? 'defeated' : (!ready ? 'locked' : '')} ${isTarget ? 'is-active-target' : ''}">
-              <img class="boss-bg" src="./assets-v2/boss.jpg" alt="">
+              <img class="boss-bg" src="${getBossArt(b)[0]}" style="filter:hue-rotate(${getBossArt(b)[1]}deg) saturate(1.15);" alt="">
               <div class="boss-inner">
                 <div class="row-between" style="gap:6px;flex-wrap:wrap;">
                   <div class="row-start" style="gap:6px;">
@@ -7723,6 +7727,51 @@
     `;
   }
 
+  const JOURNAL_TAGS = [
+    { id: 'win', zh: '勝利', en: 'Win' }, { id: 'lesson', zh: '教訓', en: 'Lesson' },
+    { id: 'gratitude', zh: '感恩', en: 'Gratitude' }, { id: 'workout', zh: '訓練', en: 'Workout' },
+    { id: 'study', zh: '學習', en: 'Study' }, { id: 'social', zh: '社交', en: 'Social' },
+    { id: 'health', zh: '健康', en: 'Health' }, { id: 'idea', zh: '想法', en: 'Idea' }
+  ];
+  const BOSS_ART = {
+    boss_7: ['./assets-v2/quest-wake-water.jpg', 200], boss_1: ['./assets-v2/meditation.jpg', 160],
+    boss_2: ['./assets-v2/quest-focus-study.jpg', 260], boss_3: ['./assets-v2/workout.jpg', 320],
+    boss_4: ['./assets-v2/rating-side-character.jpg', 240], boss_5: ['./assets-v2/hero-night-city.jpg', 30],
+    boss_6: ['./assets-v2/insight-rogue-hero.jpg', 280], boss_8: ['./assets-v2/boss.jpg', 0]
+  };
+  function getBossArt(b) { return BOSS_ART[b.id] || ['./assets-v2/boss.jpg', 0]; }
+  function getCardArt(c) {
+    const byStat = { wisdom: './assets-v2/quest-reading.jpg', confidence: './assets-v2/quest-running.jpg',
+      strength: './assets-v2/quest-pushup.jpg', discipline: './assets-v2/quest-wake-water.jpg', focus: './assets-v2/quest-focus-study.jpg' };
+    if (c.rarity === 'legendary') return c.source === 'season' ? './assets-v2/season-badge.jpg' : './assets-v2/boss.jpg';
+    if (c.rarity === 'epic') return './assets-v2/insight-rogue-hero.jpg';
+    if (c.rarity === 'rare') return './assets-v2/hero-night-city.jpg';
+    return byStat[c.stat] || './assets-v2/hero-night-city.jpg';
+  }
+  let jrRecorder = null;
+  function toggleJournalVoiceNote() {
+    const zh = isZh();
+    if (jrRecorder && jrRecorder.state === 'recording') { jrRecorder.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { showToast(zh ? '此裝置不支援錄音，可用語音輸入。' : 'Recording unsupported here; use dictation.'); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      const chunks = []; const started = Date.now();
+      jrRecorder = new MediaRecorder(stream);
+      jrRecorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      jrRecorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        ui.journalRecording = false;
+        const blob = new Blob(chunks, { type: jrRecorder.mimeType || 'audio/mp4' });
+        if (blob.size > 900000) { showToast(zh ? '錄音太長未儲存（上限約 60 秒）。' : 'Voice note too long, not saved.'); render(); return; }
+        const rd = new FileReader();
+        rd.onload = () => { ui.journalVoiceNote = String(rd.result || ''); render(); showToast(zh ? '語音筆記已錄好，發佈時一齊儲存。' : 'Voice note ready.'); };
+        rd.readAsDataURL(blob);
+      };
+      jrRecorder.start(); ui.journalRecording = true; render();
+      showToast(zh ? '錄音中…再㩒一次停止（最多 60 秒）' : 'Recording… tap again to stop (max 60s)');
+      setTimeout(() => { if (jrRecorder && jrRecorder.state === 'recording' && Date.now() - started >= 59000) jrRecorder.stop(); }, 60000);
+    }).catch(() => showToast(zh ? '未獲咪高峰權限，可用語音輸入。' : 'Microphone permission denied.'));
+  }
+
   // Screen 11: Journal
   function renderJournalScreen(showBack = true) {
     const zh = isZh();
@@ -7731,7 +7780,8 @@
     const activeMood = editing ? editing.mood : (ui.journalMood || 'steady');
     const list = (state.journal || []).filter((j) => {
       if (ui.journalMoodFilter !== 'all' && j.mood !== ui.journalMoodFilter) return false;
-      if (q && !j.title.toLowerCase().includes(q) && !j.text.toLowerCase().includes(q)) return false;
+      if (ui.journalTagFilter !== 'all' && !(j.tags || []).includes(ui.journalTagFilter)) return false;
+      if (q && !j.title.toLowerCase().includes(q) && !j.text.toLowerCase().includes(q) && !(j.tags || []).join(' ').includes(q)) return false;
       return true;
     }).slice().reverse();
 
@@ -7773,6 +7823,17 @@
           </div>
           <textarea id="jr-text" class="textarea" name="text" required>${escapeHtml(editing ? editing.text : '')}</textarea>
         </div>
+        <div class="field">
+          <span class="field-label">${zh ? '標籤 Tags（可多選）' : 'Tags'}</span>
+          <div class="chip-row">
+            ${JOURNAL_TAGS.map((tg) => { const on = (ui.journalTags.length || !editing ? ui.journalTags : (editing.tags || [])).includes(tg.id); return `<button type="button" class="chip ${on ? 'active' : ''}" data-action="jr-toggle-tag" data-tag="${tg.id}">#${zh ? tg.zh : tg.en}</button>`; }).join('')}
+          </div>
+        </div>
+        <div class="row-between" style="gap:8px;">
+          <button type="button" class="btn flex-1 ${ui.journalRecording ? 'btn-danger' : ''}" data-action="jr-voice-note">${icon('mic', 15)} ${ui.journalRecording ? (zh ? '停止錄音' : 'Stop recording') : (zh ? '錄語音筆記' : 'Record voice note')}</button>
+          ${(ui.journalVoiceNote || (editing && editing.voiceNote)) ? `<button type="button" class="btn" data-action="jr-clear-voice">${zh ? '刪除錄音' : 'Remove'}</button>` : ''}
+        </div>
+        ${(ui.journalVoiceNote || (editing && editing.voiceNote)) ? `<audio controls preload="metadata" style="width:100%;" src="${ui.journalVoiceNote || editing.voiceNote}"></audio>` : ''}
         <label class="upload-drop" for="jr-photo">
           ${icon('camera', 20)}
           <span>${zh ? '點擊附上相片（最多 4 張，本地壓縮儲存）' : 'Tap to attach photos (up to 4, compressed)'}</span>
@@ -7790,6 +7851,10 @@
         <div class="chip-row">
           <button class="chip ${ui.journalMoodFilter === 'all' ? 'active' : ''}" data-action="jr-mood-filter" data-mood="all">${zh ? '全部' : 'All'}</button>
           ${moods.map((m) => `<button class="chip ${ui.journalMoodFilter === m.id ? 'active' : ''}" data-action="jr-mood-filter" data-mood="${m.id}">${icon(m.icon, 13)} ${m.label}</button>`).join('')}
+        </div>
+        <div class="chip-row">
+          <button class="chip ${ui.journalTagFilter === 'all' ? 'active' : ''}" data-action="jr-tag-filter" data-tag="all">${zh ? '全部標籤' : 'All tags'}</button>
+          ${JOURNAL_TAGS.map((tg) => `<button class="chip ${ui.journalTagFilter === tg.id ? 'active' : ''}" data-action="jr-tag-filter" data-tag="${tg.id}">#${zh ? tg.zh : tg.en}</button>`).join('')}
         </div>
       </div>
 
@@ -7816,6 +7881,8 @@
                 </div>
                 <h4 style="margin:2px 0 0;font-size:17px;font-weight:800;">${escapeHtml(j.title)}</h4>
                 <p style="margin:0;white-space:pre-wrap;color:var(--ink-2);font-size:14px;">${escapeHtml(j.text)}</p>
+                ${(j.tags && j.tags.length) ? `<div class="chip-row">${j.tags.map((tid) => { const tg = JOURNAL_TAGS.find((x) => x.id === tid); return tg ? `<span class="badge-pill">#${zh ? tg.zh : tg.en}</span>` : ''; }).join('')}</div>` : ''}
+                ${j.voiceNote ? `<audio controls preload="metadata" style="width:100%;" src="${j.voiceNote}"></audio>` : ''}
               </div>
             </article>
           `;
@@ -7844,7 +7911,7 @@
       ${renderToolHeader(t('cardsTitle'))}
       <div class="tarot-stage">
         <div class="tarot-card rar-${pinned.rarity} ${ui.cardFlipping ? 'flipping' : ''}" data-action="flip-tarot-preview">
-          <img class="tarot-card-bg" src="${getEquippedWallpaperSrc() || './assets-v2/hero-night-city.jpg'}" alt="">
+          <img class="tarot-card-bg" src="${(pinned.rarity === 'epic' || pinned.rarity === 'legendary') ? getCardArt(pinned) : (getEquippedWallpaperSrc() || getCardArt(pinned))}" alt="">
           <div class="row-between">
             <span class="img-chip" style="color:${STAT_META[pinned.stat].color};">${statIcon(pinned.stat, 13)} ${STAT_META[pinned.stat].en} · ${pinned.rarity.toUpperCase()}</span>
             <span class="img-chip">${collected.size}/${CARDS.length}</span>
@@ -7904,6 +7971,7 @@
                 <span class="eyebrow" style="color:${STAT_META[c.stat].color};font-size:10px;">${STAT_META[c.stat].short}</span>
                 <span class="muted-text" style="font-size:9px;text-transform:uppercase;color:${rarColors[c.rarity]};">${c.rarity}</span>
               </div>
+              <img class="card-art-thumb rar-thumb-${c.rarity}" src="${getCardArt(c)}" alt="" style="${own ? '' : 'filter:grayscale(1) brightness(0.45);'}">
               <div style="font-weight:800;font-size:12px;line-height:1.25;">${own ? escapeHtml(zh ? c.titleZh : c.titleEn) : '?'}</div>
               ${own
                 ? `<button class="btn btn-sm ${isPin ? 'btn-cream' : ''}" style="min-height:32px;padding:4px 8px;font-size:11px;" data-action="pin-card" data-id="${c.id}">${isPin ? (zh ? '已置頂' : 'Pinned') : (zh ? '置頂' : 'Pin')}</button>`
@@ -9485,6 +9553,26 @@
       }
 
       // Journal
+      case 'jr-toggle-tag': {
+        const cur = ui.journalTags.length ? ui.journalTags.slice() : ((ui.editingJournalId && (state.journal.find((j) => j.id === ui.editingJournalId) || {}).tags) || []).slice();
+        const i = cur.indexOf(btn.dataset.tag);
+        if (i >= 0) cur.splice(i, 1); else cur.push(btn.dataset.tag);
+        ui.journalTags = cur.length ? cur : ['__none__'];
+        btn.classList.toggle('active', cur.includes(btn.dataset.tag));
+        break;
+      }
+      case 'jr-tag-filter':
+        ui.journalTagFilter = btn.dataset.tag;
+        render();
+        break;
+      case 'jr-voice-note':
+        toggleJournalVoiceNote();
+        break;
+      case 'jr-clear-voice':
+        ui.journalVoiceNote = '';
+        if (ui.editingJournalId) { const je2 = state.journal.find((j) => j.id === ui.editingJournalId); if (je2) je2.voiceNote = ''; }
+        render();
+        break;
       case 'jr-mood-filter':
         ui.journalMoodFilter = btn.dataset.mood;
         render();
@@ -9494,6 +9582,8 @@
         const je = state.journal.find((j) => j.id === btn.dataset.id);
         ui.journalPhotos = je ? ((je.photos && je.photos.length) ? je.photos.slice(0, 4) : (je.photoDataUrl ? [je.photoDataUrl] : [])) : [];
         ui.journalPhotoPreview = ui.journalPhotos[0] || '';
+        ui.journalTags = je && je.tags && je.tags.length ? je.tags.slice() : ['__none__'];
+        ui.journalVoiceNote = '';
         render();
         break;
       }
@@ -9508,6 +9598,8 @@
         ui.editingJournalId = null;
         ui.journalPhotoPreview = '';
         ui.journalPhotos = [];
+        ui.journalTags = [];
+        ui.journalVoiceNote = '';
         render();
         break;
       case 'jr-delete':
@@ -10024,10 +10116,14 @@
           entry.text = text;
           entry.photos = (ui.journalPhotos || []).slice(0, 4);
           entry.photoDataUrl = entry.photos[0] || '';
+          entry.tags = (ui.journalTags || []).filter((x) => x !== '__none__');
+          if (ui.journalVoiceNote) entry.voiceNote = ui.journalVoiceNote;
         }
         ui.editingJournalId = null;
         ui.journalPhotoPreview = '';
         ui.journalPhotos = [];
+        ui.journalTags = [];
+        ui.journalVoiceNote = '';
         saveState();
         render();
         showToast(isZh() ? '日記已更新' : 'Journal updated');
@@ -10043,10 +10139,14 @@
         text,
         photoDataUrl: (ui.journalPhotos && ui.journalPhotos[0]) || ui.journalPhotoPreview || '',
         photos: (ui.journalPhotos || []).slice(0, 4),
+        tags: (ui.journalTags || []).filter((x) => x !== '__none__'),
+        voiceNote: ui.journalVoiceNote || '',
         createdAt: Date.now()
       });
       ui.journalPhotoPreview = '';
       ui.journalPhotos = [];
+      ui.journalTags = [];
+      ui.journalVoiceNote = '';
 
       // Automatically complete today's journal quest if present and not yet done
       const jrQuest = state.quests.find((q) => q.tag === 'journal' || q.id === 'q_journal');
