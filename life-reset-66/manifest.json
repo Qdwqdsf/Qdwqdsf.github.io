@@ -1,13 +1,13 @@
 {
   "name": "Life Reset：66日人生重啟",
   "short_name": "Life Reset",
-  "description": "66日暗黑科技 RPG 習慣重啟系統：任務養成、能力雷達、專注計時與獎勵商店",
+  "description": "66日暗黑科技 RPG 人生重啟系統：六維成長、習慣養成、專注心流與聯賽競技",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#09090B",
-  "theme_color": "#09090B",
+  "background_color": "#070709",
+  "theme_color": "#070709",
   "lang": "zh-Hant",
   "icons": [
     {

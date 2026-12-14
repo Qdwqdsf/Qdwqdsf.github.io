@@ -1,9 +1,9 @@
-const CACHE_NAME = 'life-reset-66-shell-v2.1';
+const CACHE_NAME = 'life-reset-66-v3.0.0';
 
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
