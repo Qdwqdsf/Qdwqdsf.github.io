@@ -1417,10 +1417,19 @@
     }
   }
 
+  let stateChannel = null;
+  try { if (typeof BroadcastChannel !== 'undefined') stateChannel = new BroadcastChannel('life-reset-state'); } catch (e) {}
+  if (stateChannel) {
+    stateChannel.onmessage = () => {
+      try { state = loadState(); render(); updateAppBadge(); } catch (e) {}
+    };
+  }
+
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateAppBadge();
+      if (stateChannel) { try { stateChannel.postMessage('saved'); } catch (e) {} }
       return true;
     } catch (e) {
       showToast(isZh() ? '儲存空間不足，請縮減相片或清理舊紀錄。' : 'Storage quota full. Remove large photos or export backup.');
@@ -1451,7 +1460,17 @@
     } catch (e) { /* wake lock unsupported or denied */ }
   }
 
+  function codeImportLink(text) {
+    try {
+      const code = String(text || '').trim();
+      if (!/^(LR1-|LRC1-|LRU1-|LRS[12]-)/.test(code)) return text;
+      const base = window.location.origin + window.location.pathname;
+      return code + '\n' + (isZh() ? '撳連結即刻匯入：' : 'Tap to import instantly: ') + base + '?code=' + encodeURIComponent(code);
+    } catch (e) { return text; }
+  }
+
   async function shareText(title, text) {
+    text = codeImportLink(text);
     try {
       if (navigator.share) { await navigator.share({ title, text }); return true; }
     } catch (e) { if (e && e.name === 'AbortError') return true; }
@@ -10767,10 +10786,37 @@
     } catch (e) { /* ignore malformed URL params */ }
   }
 
+  function applyCodeDeepLink() {
+    try {
+      const code = new URLSearchParams(window.location.search).get('code');
+      if (!code) return;
+      const c = code.trim();
+      if (!state.onboarded || !state.paywallUnlocked) {
+        ui.pendingImportCode = c;
+        return;
+      }
+      routeImportCode(c);
+    } catch (e) { /* ignore malformed code link */ }
+  }
+
+  function routeImportCode(c) {
+    if (c.startsWith('LR1-')) {
+      ui.friendCodeInput = c; ui.tab = 'season'; ui.subView = 'profile';
+    } else if (c.startsWith('LRC1-') || c.startsWith('LRU1-')) {
+      ui.challengeCodeInput = c; ui.tab = 'season'; ui.subView = 'main';
+      if (ui.seasonTab !== undefined) ui.seasonTab = 'friends';
+    } else if (c.startsWith('LRS2-') || c.startsWith('LRS1-')) {
+      ui.syncCodeInput = c; ui.tab = 'tools'; ui.subView = 'settings';
+    } else return;
+    setTimeout(() => showToast(isZh() ? '已自動填入代碼，㩒匯入就得' : 'Code auto-filled — tap Import'), 600);
+    try { window.history.replaceState({}, '', window.location.pathname); } catch (e) {}
+  }
+
   function init() {
     state = loadState();
     evaluateHardModeMissedDays();
     applyScreenDeepLink();
+    applyCodeDeepLink();
     setupDelegatedEvents();
     ensureTicker();
     scheduleReminders();
