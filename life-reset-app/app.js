@@ -175,27 +175,27 @@
   const QUEST_BLUEPRINTS = [
     // Core & Legacy 8 IDs preserved
     { id: 'q_morning', titleZh: '準時起床並飲一杯溫水', titleEn: 'Wake on target & hydrate', stat: 'discipline', difficulty: 'easy', xp: 20, statXp: 16, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'core' },
-    { id: 'q_workout', titleZh: '完成體能訓練時段', titleEn: 'Complete workout session', stat: 'strength', difficulty: 'medium', xp: 40, statXp: 28, target: 25, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'fitness' },
-    { id: 'q_focus', titleZh: '無干擾深度專注時段', titleEn: 'Distraction-free Focus block', stat: 'focus', difficulty: 'medium', xp: 35, statXp: 24, target: 25, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'focus' },
-    { id: 'q_reading', titleZh: '每日閱讀書籍頁數', titleEn: 'Daily book reading pages', stat: 'wisdom', difficulty: 'medium', xp: 30, statXp: 22, target: 15, step: 5, unitZh: '頁', unitEn: 'pages', tag: 'reading' },
-    { id: 'q_detox', titleZh: '睡前 45 分鐘離線減幕', titleEn: 'Screen detox 45m before bed', stat: 'discipline', difficulty: 'medium', xp: 30, statXp: 20, target: 45, step: 15, unitZh: '分鐘', unitEn: 'min', tag: 'screen' },
-    { id: 'q_journal', titleZh: '寫一篇今日覆盤日記', titleEn: 'Write daily reflection journal', stat: 'confidence', difficulty: 'medium', xp: 30, statXp: 22, target: 1, step: 1, unitZh: '篇', unitEn: 'entry', tag: 'journal' },
+    { id: 'q_workout', titleZh: '完成 25 分鐘體能訓練', titleEn: 'Train for 25 minutes', stat: 'strength', difficulty: 'medium', xp: 40, statXp: 28, target: 25, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'fitness' },
+    { id: 'q_focus', titleZh: '完成 1 節 25 分鐘無干擾專注', titleEn: 'One 25-min focus block, no phone', stat: 'focus', difficulty: 'medium', xp: 35, statXp: 24, target: 25, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'focus' },
+    { id: 'q_reading', titleZh: '閱讀 15 頁書', titleEn: 'Read 15 pages', stat: 'wisdom', difficulty: 'medium', xp: 30, statXp: 22, target: 15, step: 5, unitZh: '頁', unitEn: 'pages', tag: 'reading' },
+    { id: 'q_detox', titleZh: '睡前 45 分鐘唔睇手機', titleEn: 'Screen detox 45m before bed', stat: 'discipline', difficulty: 'medium', xp: 30, statXp: 20, target: 45, step: 15, unitZh: '分鐘', unitEn: 'min', tag: 'screen' },
+    { id: 'q_journal', titleZh: '寫一篇今日日記', titleEn: 'Write daily reflection journal', stat: 'confidence', difficulty: 'medium', xp: 30, statXp: 22, target: 1, step: 1, unitZh: '篇', unitEn: 'entry', tag: 'journal' },
     { id: 'q_posture', titleZh: '完成一件拖延事項＋整理桌面', titleEn: 'Clear 1 avoided task & reset desk', stat: 'confidence', difficulty: 'medium', xp: 35, statXp: 24, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'confidence' },
-    { id: 'q_walk', titleZh: '每日戶外步行打卡', titleEn: 'Daily outdoor step goal', stat: 'strength', difficulty: 'medium', xp: 30, statXp: 20, target: 7000, step: 1000, unitZh: '步', unitEn: 'steps', tag: 'steps' },
+    { id: 'q_walk', titleZh: '行 7,000 步', titleEn: 'Walk 7,000 steps', stat: 'strength', difficulty: 'medium', xp: 30, statXp: 20, target: 7000, step: 1000, unitZh: '步', unitEn: 'steps', tag: 'steps' },
     // Strength (+5 = 7 total)
-    { id: 'q_pushups', titleZh: '完成掌上壓累積組數', titleEn: 'Hit daily push-up reps', stat: 'strength', difficulty: 'medium', xp: 30, statXp: 22, target: 20, step: 5, unitZh: '下', unitEn: 'reps', tag: 'pushup' },
-    { id: 'q_squats', titleZh: '完成徒手深蹲累積組數', titleEn: 'Hit daily bodyweight squats', stat: 'strength', difficulty: 'easy', xp: 20, statXp: 16, target: 30, step: 10, unitZh: '下', unitEn: 'reps', tag: 'pushup' },
-    { id: 'q_run', titleZh: '戶外慢跑 / 心肺耐力跑', titleEn: 'Outdoor cardio run', stat: 'strength', difficulty: 'hard', xp: 60, statXp: 42, target: 3, step: 1, unitZh: '公里', unitEn: 'km', tag: 'run' },
+    { id: 'q_pushups', titleZh: '做 20 下掌上壓', titleEn: 'Do 20 push-ups', stat: 'strength', difficulty: 'medium', xp: 30, statXp: 22, target: 20, step: 5, unitZh: '下', unitEn: 'reps', tag: 'pushup' },
+    { id: 'q_squats', titleZh: '做 30 下深蹲', titleEn: 'Hit daily bodyweight squats', stat: 'strength', difficulty: 'easy', xp: 20, statXp: 16, target: 30, step: 10, unitZh: '下', unitEn: 'reps', tag: 'pushup' },
+    { id: 'q_run', titleZh: '跑 3 公里', titleEn: 'Run 3 km', stat: 'strength', difficulty: 'hard', xp: 60, statXp: 42, target: 3, step: 1, unitZh: '公里', unitEn: 'km', tag: 'run' },
     { id: 'q_stretch', titleZh: '全身拉伸與活動度放鬆', titleEn: 'Full-body mobility stretch', stat: 'strength', difficulty: 'easy', xp: 15, statXp: 12, target: 10, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'stretch' },
     { id: 'q_hiit', titleZh: '高強度間歇燃脂訓練', titleEn: 'HIIT conditioning session', stat: 'strength', difficulty: 'hard', xp: 55, statXp: 38, target: 20, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'fitness' },
     // Discipline (+5 = 7 total)
-    { id: 'q_water', titleZh: '補充足夠飲水量', titleEn: 'Daily hydration target', stat: 'discipline', difficulty: 'easy', xp: 15, statXp: 12, target: 8, step: 1, unitZh: '杯', unitEn: 'cups', tag: 'water' },
+    { id: 'q_water', titleZh: '飲 8 杯水', titleEn: 'Drink 8 cups of water', stat: 'discipline', difficulty: 'easy', xp: 15, statXp: 12, target: 8, step: 1, unitZh: '杯', unitEn: 'cups', tag: 'water' },
     { id: 'q_bedtime', titleZh: '目標時間前上床就寢', titleEn: 'In bed before target time', stat: 'discipline', difficulty: 'medium', xp: 35, statXp: 24, target: 1, step: 1, unitZh: '次', unitEn: 'done', tag: 'core' },
     { id: 'q_no_sugar', titleZh: '全日零含糖飲品與垃圾零食', titleEn: 'Zero sugary drinks & junk snacks', stat: 'discipline', difficulty: 'medium', xp: 35, statXp: 25, target: 1, step: 1, unitZh: '日', unitEn: 'day', tag: 'diet' },
     { id: 'q_cold_shower', titleZh: '冷水浴 / 末段冷水沖洗挑戰', titleEn: 'Cold shower finisher', stat: 'discipline', difficulty: 'hard', xp: 50, statXp: 36, target: 3, step: 1, unitZh: '分鐘', unitEn: 'min', tag: 'cold' },
     { id: 'q_clean_meal', titleZh: '記錄均衡高蛋白正餐', titleEn: 'Log balanced protein meals', stat: 'discipline', difficulty: 'easy', xp: 20, statXp: 15, target: 2, step: 1, unitZh: '餐', unitEn: 'meals', tag: 'diet' },
     // Focus (+6 = 7 total)
-    { id: 'q_meditation', titleZh: '靜坐冥想與呼吸練習', titleEn: 'Mindful meditation & breathing', stat: 'focus', difficulty: 'easy', xp: 20, statXp: 16, target: 10, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'meditation' },
+    { id: 'q_meditation', titleZh: '冥想 10 分鐘', titleEn: 'Meditate for 10 minutes', stat: 'focus', difficulty: 'easy', xp: 20, statXp: 16, target: 10, step: 5, unitZh: '分鐘', unitEn: 'min', tag: 'meditation' },
     { id: 'q_pomo_2', titleZh: '完成雙節番茄鐘衝刺', titleEn: 'Complete 2 Pomodoro cycles', stat: 'focus', difficulty: 'medium', xp: 40, statXp: 28, target: 2, step: 1, unitZh: '節', unitEn: 'blocks', tag: 'focus' },
     { id: 'q_no_phone_am', titleZh: '起床首 30 分鐘不碰社交媒體', titleEn: 'No social feeds first 30m awake', stat: 'focus', difficulty: 'medium', xp: 30, statXp: 22, target: 30, step: 10, unitZh: '分鐘', unitEn: 'min', tag: 'screen' },
     { id: 'q_deep_90', titleZh: '90 分鐘單一任務極限深度工作', titleEn: '90-min single-task deep work', stat: 'focus', difficulty: 'hard', xp: 75, statXp: 50, target: 90, step: 15, unitZh: '分鐘', unitEn: 'min', tag: 'focus' },
@@ -1357,6 +1357,23 @@
     }
     merged.metrics.earlyQuests = Math.max(0, Number(merged.metrics.earlyQuests) || 0);
     merged.metrics.socialSyncCount = Math.max(0, Number(merged.metrics.socialSyncCount) || 0);
+    // v10: concrete quest copy sync for untouched default quests
+    const QUEST_TITLE_SYNC = {
+      '完成體能訓練時段': ['完成 25 分鐘體能訓練', 'Train for 25 minutes'],
+      '無干擾深度專注時段': ['完成 1 節 25 分鐘無干擾專注', 'One 25-min focus block, no phone'],
+      '每日閱讀書籍頁數': ['閱讀 15 頁書', 'Read 15 pages'],
+      '每日戶外步行打卡': ['行 7,000 步', 'Walk 7,000 steps'],
+      '完成掌上壓累積組數': ['做 20 下掌上壓', 'Do 20 push-ups'],
+      '戶外慢跑 / 心肺耐力跑': ['跑 3 公里', 'Run 3 km'],
+      '補充足夠飲水量': ['飲 8 杯水', 'Drink 8 cups of water'],
+      '靜坐冥想與呼吸練習': ['冥想 10 分鐘', 'Meditate for 10 minutes']
+    };
+    if (Array.isArray(merged.quests)) {
+      merged.quests.forEach((q) => {
+        const sync = q && QUEST_TITLE_SYNC[q.titleZh];
+        if (sync) { q.titleZh = sync[0]; q.titleEn = sync[1]; }
+      });
+    }
     if (!merged.tools || typeof merged.tools !== 'object') {
       merged.tools = createEmptyState().tools;
     }
@@ -1828,6 +1845,7 @@
     const nextMs = STREAK_MILESTONES.find((m) => getStreak() < m);
     return `
       <section class="card journey-card">
+        <img src="./assets-v2/character-evolution.jpg" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:10px;">
         <div class="row-between">
           <div>
             <div class="eyebrow eyebrow-brand">${zh ? '66 日旅程地圖' : '66-DAY JOURNEY MAP'}</div>
@@ -1979,6 +1997,64 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       showToast(zh ? '分享圖已下載' : 'Progress card downloaded');
     }, 'image/png');
+  }
+
+
+  function renderSleepTool() {
+    const zh = isZh();
+    if (!state.tools.sleepLogs || typeof state.tools.sleepLogs !== 'object') state.tools.sleepLogs = {};
+    const today = todayStr();
+    const cur = state.tools.sleepLogs[today] || { hours: 0, quality: 0 };
+    const goalH = state.tools.sleepGoalHours || 8;
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = addDays(today, -i);
+      const rec = state.tools.sleepLogs[d];
+      days.push({ d, h: rec ? Number(rec.hours) || 0 : 0 });
+    }
+    const logged = days.filter((x) => x.h > 0);
+    const avg = logged.length ? (logged.reduce((a, x) => a + x.h, 0) / logged.length) : 0;
+    const hourChips = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 10].map((h) =>
+      `<button class="btn btn-sm ${cur.hours === h ? 'btn-active' : ''}" data-action="sleep-set-hours" data-hours="${h}">${h}h</button>`).join('');
+    const qualityChips = [1, 2, 3, 4, 5].map((q) =>
+      `<button class="btn btn-sm ${cur.quality === q ? 'btn-active' : ''}" data-action="sleep-set-quality" data-quality="${q}">${'★'.repeat(q)}</button>`).join('');
+    const bars = days.map((x) => {
+      const pct = Math.min(100, Math.round((x.h / 10) * 100));
+      const hit = x.h >= goalH;
+      return `<div style="flex:1;text-align:center;">
+        <div style="height:90px;display:flex;align-items:flex-end;justify-content:center;">
+          <div style="width:22px;height:${Math.max(4, pct)}%;border-radius:6px 6px 0 0;background:${hit ? 'linear-gradient(180deg,#FF8A3D,#FF6A00)' : 'linear-gradient(180deg,#6366f1,#3730a3)'};"></div>
+        </div>
+        <div class="muted-text" style="font-size:10px;margin-top:4px;">${x.d.slice(5)}</div>
+        <div style="font-size:11px;font-weight:800;">${x.h ? x.h + 'h' : '—'}</div>
+      </div>`;
+    }).join('');
+    return `
+      ${renderToolHeader(zh ? '睡眠追蹤' : 'Sleep Tracker')}
+      <section class="card" style="padding:0;overflow:hidden;">
+        <img src="./assets-v2/sleep-night.jpg" alt="" style="width:100%;height:150px;object-fit:cover;display:block;">
+        <div class="card-stack" style="padding:14px;align-items:center;text-align:center;">
+          <div class="eyebrow eyebrow-brand">SLEEP RECOVERY</div>
+          <div class="big-num" style="font-size:52px;">${cur.hours || '—'}<span style="font-size:22px;color:var(--ink-2);"> / ${goalH} ${zh ? '小時' : 'hrs'}</span></div>
+          <p class="sub-text" style="margin:0;">${cur.hours >= goalH ? (zh ? '昨晚睡眠達標，恢復完成。' : 'Sleep goal reached. Fully recovered.') : (zh ? '記錄昨晚瞓咗幾多個鐘，達標 +15 XP（每日一次）' : 'Log last night sleep. Hit goal for +15 XP (once daily)')}</p>
+          <div class="row-start" style="gap:6px;flex-wrap:wrap;justify-content:center;">${hourChips}</div>
+          <div class="row-start" style="gap:6px;flex-wrap:wrap;justify-content:center;">
+            <span class="muted-text" style="font-size:12px;">${zh ? '睡眠質素' : 'Quality'}:</span>${qualityChips}
+          </div>
+          <div class="row-start" style="gap:6px;flex-wrap:wrap;justify-content:center;">
+            <span class="muted-text" style="font-size:12px;">${zh ? '每晚目標' : 'Nightly goal'}:</span>
+            ${[7, 7.5, 8, 8.5, 9].map((g) => `<button class="btn btn-sm ${g === goalH ? 'btn-active' : ''}" data-action="sleep-goal" data-goal="${g}">${g}h</button>`).join('')}
+          </div>
+        </div>
+      </section>
+      <section class="card card-stack">
+        <div class="row-between">
+          <strong>${zh ? '最近 7 晚' : 'Last 7 nights'}</strong>
+          <span class="badge-pill badge-accent">${zh ? '平均' : 'Avg'} ${avg ? avg.toFixed(1) + 'h' : '—'}</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:flex-end;">${bars}</div>
+        <p class="muted-text" style="font-size:11px;margin:0;">${zh ? '橙色 = 達標夜晚。瞓得夠，聽日嘅任務先有力完成。' : 'Orange = goal reached. Sleep fuels tomorrow quests.'}</p>
+      </section>`;
   }
 
   function renderSeventyTrackerCard(compact = false) {
@@ -5487,24 +5563,6 @@
           </div>
         </section>
 
-        ${renderSeventyTrackerCard(true)}
-
-        ${renderJourneyMapCard()}
-
-        ${fx.equippedItems.length ? `
-          <button type="button" class="effects-strip" data-action="open-character">
-            <div class="row-between" style="width:100%;">
-              <span class="eyebrow eyebrow-brand">${icon('shield', 12)} ${zh ? `裝備生效中 (${fx.equippedItems.length})` : `ACTIVE GEAR (${fx.equippedItems.length})`}</span>
-              <span style="color:var(--ink-2);">${icon('chevron-right', 15)}</span>
-            </div>
-            <div class="chip-row" style="margin-top:6px;">
-              ${activeEffectsTags.map((tag) => `<span class="effect-chip">${escapeHtml(tag)}</span>`).join('')}
-            </div>
-          </button>
-        ` : ''}
-
-        ${renderAdaptiveCheckinCard(true)}
-
         ${isFuture ? `<div class="badge-pill badge-warn" style="justify-content:center;">${t('futureNotice')}</div>` : ''}
         ${isPast ? `<div class="row-between"><span class="badge-pill badge-accent">${t('backfillNotice')}</span><button class="btn btn-sm" data-action="select-date" data-date="${today}">${zh ? '返今日' : 'Today'}</button></div>` : ''}
 
@@ -5631,6 +5689,25 @@
             <span style="color:var(--ink-2);">${icon('chevron-right', 18)}</span>
           </div>
         </button>
+
+        ${renderSeventyTrackerCard(true)}
+
+        ${renderJourneyMapCard()}
+
+        ${fx.equippedItems.length ? `
+          <button type="button" class="effects-strip" data-action="open-character">
+            <div class="row-between" style="width:100%;">
+              <span class="eyebrow eyebrow-brand">${icon('shield', 12)} ${zh ? `裝備生效中 (${fx.equippedItems.length})` : `ACTIVE GEAR (${fx.equippedItems.length})`}</span>
+              <span style="color:var(--ink-2);">${icon('chevron-right', 15)}</span>
+            </div>
+            <div class="chip-row" style="margin-top:6px;">
+              ${activeEffectsTags.map((tag) => `<span class="effect-chip">${escapeHtml(tag)}</span>`).join('')}
+            </div>
+          </button>
+        ` : ''}
+
+        ${renderAdaptiveCheckinCard(true)}
+
       </main>
     `;
   }
@@ -7127,6 +7204,7 @@
     if (sub === 'focuslock') return `<main class="main-content">${renderFocusLockTool()}</main>`;
     if (sub === 'counter') return `<main class="main-content">${renderCounterTool()}</main>`;
     if (sub === 'water') return `<main class="main-content">${renderWaterTool()}</main>`;
+    if (sub === 'sleep') return `<main class="main-content">${renderSleepTool()}</main>`;
     if (sub === 'journal') return `<main class="main-content">${renderJournalScreen(true)}</main>`;
     if (sub === 'cards') return `<main class="main-content">${renderCardsScreen()}</main>`;
     if (sub === 'settings') return `<main class="main-content">${renderSettingsScreen()}</main>`;
@@ -7141,6 +7219,7 @@
       { id: 'focuslock', icon: 'shield', img: './assets-v2/insight-rogue-hero.jpg', titleZh: '專注鎖定 Focus Lock', titleEn: 'Focus Lock', descZh: '全螢幕專注誓約鎖定', descEn: 'Fullscreen pledge lock' },
       { id: 'counter', icon: 'hash', img: './assets-v2/quest-pushup.jpg', titleZh: '運動次數計數器', titleEn: 'Rep Counter', descZh: '大按鈕快速計次＋入帳', descEn: 'Tap counter + Strength XP' },
       { id: 'water', icon: 'droplet', img: './assets-v2/quest-wake-water.jpg', titleZh: '飲水追蹤', titleEn: 'Water Tracker', descZh: '每日 8 杯達標 +XP', descEn: 'Daily hydration goal +XP' },
+      { id: 'sleep', icon: 'moon', img: './assets-v2/sleep-night.jpg', titleZh: '睡眠追蹤', titleEn: 'Sleep Tracker', descZh: '每晚 8 小時達標 +XP', descEn: 'Nightly recovery goal +XP' },
       { id: 'journal', icon: 'book', img: './assets-v2/hero-night-city.jpg', titleZh: '覆盤日記 Journal', titleEn: 'Daily Journal', descZh: '相片、心情、完成任務', descEn: 'Mood, photo, quest log' },
       { id: 'cards', icon: 'layers', img: './assets-v2/character-female.jpg', titleZh: '勵志卡牌圖鑑', titleEn: 'Motivational Cards', descZh: '抽取並收藏 60 張卡牌', descEn: 'Draw & collect 60 cards' }
     ];
@@ -7936,7 +8015,7 @@
     boss_7: ['./assets-v2/quest-wake-water.jpg', 200], boss_1: ['./assets-v2/meditation.jpg', 160],
     boss_2: ['./assets-v2/quest-focus-study.jpg', 260], boss_3: ['./assets-v2/workout.jpg', 320],
     boss_4: ['./assets-v2/rating-side-character.jpg', 240], boss_5: ['./assets-v2/hero-night-city.jpg', 30],
-    boss_6: ['./assets-v2/insight-rogue-hero.jpg', 280], boss_8: ['./assets-v2/boss.jpg', 0]
+    boss_6: ['./assets-v2/insight-rogue-hero.jpg', 280], boss_8: ['./assets-v2/boss-void.jpg', 0]
   };
   function getBossArt(b) { return BOSS_ART[b.id] || ['./assets-v2/boss.jpg', 0]; }
   function getCardArt(c) {
@@ -8810,6 +8889,39 @@
 
       case 'water-goal':
         state.tools.waterGoal = Number(btn.dataset.goal) || 8;
+        saveState(); render();
+        break;
+
+      case 'sleep-set-hours': {
+        if (!state.tools.sleepLogs || typeof state.tools.sleepLogs !== 'object') state.tools.sleepLogs = {};
+        const tdS = todayStr();
+        const prevS = state.tools.sleepLogs[tdS] || { hours: 0, quality: 0 };
+        prevS.hours = Number(btn.dataset.hours) || 0;
+        state.tools.sleepLogs[tdS] = prevS;
+        const goalS = state.tools.sleepGoalHours || 8;
+        if (prevS.hours >= goalS && state.tools.sleepXpDate !== tdS) {
+          state.tools.sleepXpDate = tdS;
+          state.totalXp += 15;
+          state.statXp.discipline = (state.statXp.discipline || 0) + 10;
+          playSfx('quest');
+          showToast(isZh() ? '睡眠達標 +15 XP' : 'Sleep goal +15 XP');
+        }
+        saveState(); render();
+        break;
+      }
+
+      case 'sleep-set-quality': {
+        if (!state.tools.sleepLogs || typeof state.tools.sleepLogs !== 'object') state.tools.sleepLogs = {};
+        const tdQ = todayStr();
+        const prevQ = state.tools.sleepLogs[tdQ] || { hours: 0, quality: 0 };
+        prevQ.quality = Number(btn.dataset.quality) || 0;
+        state.tools.sleepLogs[tdQ] = prevQ;
+        saveState(); render();
+        break;
+      }
+
+      case 'sleep-goal':
+        state.tools.sleepGoalHours = Number(btn.dataset.goal) || 8;
         saveState(); render();
         break;
 
