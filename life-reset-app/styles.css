@@ -3587,10 +3587,13 @@ img, svg {
 
 /* v7: avatar variety, exercise demo animation, journal multi-photo */
 .avatar-pick-grid-6 { grid-template-columns: repeat(3, 1fr); }
-.avatar-thumb { display:flex; flex-direction:column; align-items:center; gap:4px; background:var(--card-2,#1A1A1E); border:1px solid var(--border,#2A2A2F); border-radius:var(--r-md); padding:6px 4px; color:var(--ink-2); font-size:10px; min-height:44px; cursor:pointer; }
+.avatar-picker-grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; width:100%; }
+.settings-avatar-row { flex-direction:column; align-items:stretch; gap:10px; }
+.avatar-picker-row-6 { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; width:100%; }
+.avatar-thumb { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:var(--card-2,#1A1A1E); border:1px solid var(--border,#2A2A2F); border-radius:var(--r-md); padding:6px 4px; color:var(--ink-2); font-size:10px; min-height:44px; min-width:44px; cursor:pointer; }
 .avatar-thumb img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
 .avatar-thumb.active { border-color:var(--brand,#FF6A00); color:var(--ink); box-shadow:0 0 0 1px var(--brand,#FF6A00); }
-.avatar-thumb.sm { padding:3px; border-radius:50%; }
+.avatar-thumb.sm { padding:4px; border-radius:12px; min-width:44px; min-height:44px; width:100%; }
 .avatar-thumb.sm img { width:34px; height:34px; }
 .ex-demo { background:linear-gradient(180deg,#141417,#0B0B0D); border:1px solid var(--border,#2A2A2F); border-radius:var(--r-md); padding:8px 10px 6px; overflow:hidden; }
 .ex-demo-svg { width:100%; height:110px; display:block; }
