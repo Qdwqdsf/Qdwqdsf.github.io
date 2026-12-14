@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-reset-v2';
+const CACHE_NAME = 'life-reset-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,7 +8,22 @@ const APP_SHELL = [
   './icons/icon.svg',
   './icons/icon-180.png',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './assets-v2/hero-night-city.jpg',
+  './assets-v2/character-male.jpg',
+  './assets-v2/character-female.jpg',
+  './assets-v2/quest-running.jpg',
+  './assets-v2/quest-pushup.jpg',
+  './assets-v2/quest-reading.jpg',
+  './assets-v2/quest-wake-water.jpg',
+  './assets-v2/quest-meditation.jpg',
+  './assets-v2/quest-focus-study.jpg',
+  './assets-v2/workout-hero.jpg',
+  './assets-v2/season-badge.jpg',
+  './assets-v2/rating-side-character.jpg',
+  './assets-v2/insight-rogue-hero.jpg',
+  './assets-v2/profile-avatar-male.jpg',
+  './assets-v2/profile-avatar-female.jpg'
 ];
 
 self.addEventListener('install', (event) => {
