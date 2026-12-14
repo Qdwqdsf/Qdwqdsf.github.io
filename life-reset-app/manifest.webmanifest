@@ -6,13 +6,43 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#08080a",
-  "theme_color": "#08080a",
+  "background_color": "#070708",
+  "theme_color": "#070708",
   "categories": [
     "health",
     "fitness",
     "productivity",
     "lifestyle"
+  ],
+  "shortcuts": [
+    {
+      "name": "今日任務 Quests",
+      "short_name": "Quests",
+      "description": "Open today's 66-day quests",
+      "url": "./?screen=home",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "AI 卡路里追蹤",
+      "short_name": "Calories",
+      "description": "Log a meal or snap food photo",
+      "url": "./?screen=calories",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "專注鎖定 Focus Lock",
+      "short_name": "Focus Lock",
+      "description": "Enter fullscreen focus lock",
+      "url": "./?screen=focuslock",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "覆盤日記 Journal",
+      "short_name": "Journal",
+      "description": "Write today's reflection",
+      "url": "./?screen=journal",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ],
   "icons": [
     {
