@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-reset-v13';
+const CACHE_NAME = 'life-reset-v14';
 const APP_SHELL = [
   './',
   './index.html',
